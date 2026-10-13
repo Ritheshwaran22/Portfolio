@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowDown, BrainCircuit, ArrowUpRight } from 'lucide-react';
+import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import {
   PERSONAL_INFO,
   PROFILE_IMAGE,
@@ -49,10 +49,10 @@ export const Hero: React.FC<HeroProps> = () => {
       <div className="absolute top-1/3 left-10 w-72 h-72 bg-[radial-gradient(circle,rgba(184,141,68,0.05)_0%,transparent_70%)] pointer-events-none blur-2xl" />
 
       <div className="relative max-w-7xl mx-auto px-5 sm:px-8 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className={`grid grid-cols-1 ${PROFILE_IMAGE ? 'lg:grid-cols-12 gap-12 lg:gap-8' : 'max-w-4xl'} items-center`}>
           
-          {/* Left Column: Hero Content & Typography */}
-          <div className="lg:col-span-7 flex flex-col items-start z-10 text-left">
+          {/* Hero Content & Typography */}
+          <div className={`${PROFILE_IMAGE ? 'lg:col-span-7' : 'w-full'} flex flex-col items-start z-10 text-left`}>
             
             {/* Status Pill */}
             <motion.div
@@ -138,7 +138,7 @@ export const Hero: React.FC<HeroProps> = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.28 }}
-              className="text-base sm:text-lg text-slate-300/90 max-w-xl leading-relaxed mb-8 font-light"
+              className="text-base sm:text-lg text-slate-300/90 max-w-2xl leading-relaxed mb-8 font-light"
             >
               {PERSONAL_INFO.heroDescription}
             </motion.p>
@@ -169,50 +169,32 @@ export const Hero: React.FC<HeroProps> = () => {
 
           </div>
 
-          {/* Right Column: Visual Stage / Profile Container */}
-          <div className="lg:col-span-5 flex items-center justify-center relative">
-            
-            {/* FUTURE PROFILE IMAGE
-                Add profile image here later.
-                When PROFILE_IMAGE is empty, this container displays an elegant
-                geometric architectural visual with subtle 3D rotational depth.
-                When PROFILE_IMAGE is set, the image automatically renders within
-                the curved luxury arch frame.
-            */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="relative w-full max-w-[380px] sm:max-w-[420px] aspect-[4/5] rounded-[36px] p-2 bg-gradient-to-b from-[#e5c17d]/25 via-white/[0.06] to-transparent shadow-[0_20px_60px_rgba(0,0,0,0.8)]"
-            >
-              {/* Inner Frame */}
-              <div className="relative w-full h-full rounded-[30px] bg-[#0c0d14] border border-white/[0.08] overflow-hidden flex flex-col items-center justify-center p-6 text-center">
-                
-                {/* Background Ambient Aura */}
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,rgba(229,193,125,0.12)_0%,transparent_75%)] pointer-events-none" />
-
-                {PROFILE_IMAGE ? (
-                  /* Profile Image Render Area (active only when PROFILE_IMAGE is set) */
-                  <div className="relative w-full h-full overflow-hidden rounded-[24px]">
-                    <img
-                      src={PROFILE_IMAGE}
-                      alt={PERSONAL_INFO.name}
-                      className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
-                      loading="eager"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0c0d14] via-transparent to-transparent opacity-40 pointer-events-none" />
-                  </div>
-                ) : (
-                  /* Static Architectural Element (Active when image is empty) */
-                  <div className="relative w-full h-full flex flex-col items-center justify-center">
-                    <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-[#1c1f2e] to-[#0e1018] border border-[#e5c17d]/30 flex items-center justify-center shadow-[0_0_30px_rgba(229,193,125,0.08)]">
-                      <BrainCircuit className="w-10 h-10 text-[#e5c17d]" />
-                    </div>
-                  </div>
-                )}
-              </div>
-            </motion.div>
-          </div>
+          {/* FUTURE PROFILE IMAGE
+              Add profile image here later.
+              When PROFILE_IMAGE is empty, this box is completely removed.
+              When PROFILE_IMAGE is set (e.g. "/profile.png"), the image container
+              automatically renders with curved luxury presentation and responsive sizing.
+          */}
+          {PROFILE_IMAGE && (
+            <div className="lg:col-span-5 flex items-center justify-center relative">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+                className="relative w-full max-w-[380px] sm:max-w-[420px] aspect-[4/5] rounded-[36px] p-2 bg-gradient-to-b from-[#e5c17d]/25 via-white/[0.06] to-transparent shadow-[0_20px_60px_rgba(0,0,0,0.8)]"
+              >
+                <div className="relative w-full h-full rounded-[30px] bg-[#0c0d14] border border-white/[0.08] overflow-hidden">
+                  <img
+                    src={PROFILE_IMAGE}
+                    alt={PERSONAL_INFO.name}
+                    className="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
+                    loading="eager"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0c0d14] via-transparent to-transparent opacity-40 pointer-events-none" />
+                </div>
+              </motion.div>
+            </div>
+          )}
 
         </div>
       </div>

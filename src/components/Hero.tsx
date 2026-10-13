@@ -203,41 +203,10 @@ export const Hero: React.FC<HeroProps> = () => {
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0c0d14] via-transparent to-transparent opacity-40 pointer-events-none" />
                   </div>
                 ) : (
-                  /* Abstract 3D Geometric Architectural Element (Active when image is empty) */
+                  /* Static Architectural Element (Active when image is empty) */
                   <div className="relative w-full h-full flex flex-col items-center justify-center">
-                    
-                    {/* Layered Orbital Concentric Rings */}
-                    <div className="relative w-64 h-64 sm:w-72 sm:h-72 flex items-center justify-center">
-                      
-                      {/* Outer Ring */}
-                      <motion.div
-                        animate={{ rotate: 360 }}
-                        transition={{ duration: 40, repeat: Infinity, ease: 'linear' }}
-                        className="absolute inset-0 rounded-full border border-dashed border-[#e5c17d]/25"
-                      />
-
-                      {/* Middle Ring with Metallic Node Accents */}
-                      <motion.div
-                        animate={{ rotate: -360 }}
-                        transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
-                        className="absolute inset-6 rounded-full border border-[#e5c17d]/20 flex items-start justify-center"
-                      >
-                        <div className="w-2.5 h-2.5 rounded-full bg-[#e5c17d] shadow-[0_0_10px_#e5c17d] -translate-y-1" />
-                      </motion.div>
-
-                      {/* Inner Ring */}
-                      <motion.div
-                        animate={{ rotate: 360 }}
-                        transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-                        className="absolute inset-14 rounded-full border border-white/10 flex items-end justify-center"
-                      >
-                        <div className="w-2 h-2 rounded-full bg-white/60 -translate-y-[-2px]" />
-                      </motion.div>
-
-                      {/* Center Core Glyph */}
-                      <div className="relative z-10 w-24 h-24 rounded-2xl bg-gradient-to-br from-[#1c1f2e] to-[#0e1018] border border-[#e5c17d]/40 flex flex-col items-center justify-center shadow-[0_0_30px_rgba(229,193,125,0.15)] group">
-                        <BrainCircuit className="w-9 h-9 text-[#e5c17d] group-hover:scale-110 transition-transform" />
-                      </div>
+                    <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-[#1c1f2e] to-[#0e1018] border border-[#e5c17d]/30 flex items-center justify-center shadow-[0_0_30px_rgba(229,193,125,0.08)]">
+                      <BrainCircuit className="w-10 h-10 text-[#e5c17d]" />
                     </div>
                   </div>
                 )}

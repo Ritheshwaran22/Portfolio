@@ -17,7 +17,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onNotify }) => {
       if (project.githubUrl) {
         window.open(project.githubUrl, '_blank', 'noopener,noreferrer');
       } else {
-        onNotify(`Source code link for "${project.title}" will be attached once published.`);
+        onNotify(`Source code repository for "${project.title}" will be connected once published.`);
       }
     } else {
       if (project.liveUrl) {
@@ -79,7 +79,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onNotify }) => {
                     {project.description}
                   </p>
 
-                  {/* Technologies */}
+                  {/* Concise Technology Tags */}
                   <div className="flex flex-wrap gap-2 sm:gap-2.5 mb-8">
                     {project.technologies.map((tech) => (
                       <span
@@ -112,16 +112,11 @@ export const Projects: React.FC<ProjectsProps> = ({ onNotify }) => {
 
                 </div>
 
-                {/* Right Side: Clean Visual Card Stage (Without clutter) */}
+                {/* Right Side: Clean Visual Box without Redundant Labels */}
                 <div className="lg:col-span-4 flex items-center justify-center">
                   <div className="w-full aspect-[4/3] rounded-2xl bg-[#11131d] border border-white/[0.06] p-6 flex flex-col items-center justify-center relative overflow-hidden group-hover:border-[#e5c17d]/25 transition-colors">
-                    
-                    <div className="w-16 h-16 rounded-2xl bg-[#181b28] border border-[#e5c17d]/20 flex items-center justify-center mb-3 group-hover:scale-105 group-hover:border-[#e5c17d]/50 transition-all">
+                    <div className="w-16 h-16 rounded-2xl bg-[#181b28] border border-[#e5c17d]/20 flex items-center justify-center group-hover:scale-105 group-hover:border-[#e5c17d]/50 transition-all">
                       <Layers className="w-7 h-7 text-[#e5c17d]" />
-                    </div>
-
-                    <div className="text-xs font-mono text-[#e5c17d]/80 uppercase tracking-widest mt-1">
-                      Project #{project.number}
                     </div>
                   </div>
                 </div>
@@ -170,7 +165,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onNotify }) => {
 
               <div className="mb-6">
                 <h4 className="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2">
-                  Technologies Used
+                  Technologies
                 </h4>
                 <div className="flex flex-wrap gap-2">
                   {activeModalProject.technologies.map((t) => (

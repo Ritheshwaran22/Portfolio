@@ -51,7 +51,7 @@ export const SECONDARY_DEV_TITLES = [
 ];
 
 export const PERSONAL_INFO = {
-  name: "Ritheswaran M.",
+  name: "Ritheshwaran M.",
   badge: "AI & MACHINE LEARNING",
   mainTitle: "AI & MACHINE LEARNING",
   supportingHeadline: "Building Intelligent Solutions.",

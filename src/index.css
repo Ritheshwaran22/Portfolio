@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --gold-primary: #e5c17d;
+    --gold-bright: #f3d498;
+    --gold-dark: #b88d44;
+    --gold-muted: rgba(229, 193, 125, 0.15);
+    --gold-border: rgba(229, 193, 125, 0.22);
+    --dark-base: #060709;
+    --dark-surface: #0e1017;
+    --dark-card: #13151f;
+  }
+
+  body {
+    background-color: #060709;
+    color: #e2e8f0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Syne', sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Custom Gold Ambient and Metallic Gradients */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #ffffff 15%, #f6deb3 55%, #cfa054 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-gradient-text-pure {
+  background: linear-gradient(135deg, #f7dfb0 0%, #e5c17d 50%, #b88a38 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-border-glow {
+  position: relative;
+}
+
+.gold-border-glow::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, rgba(229, 193, 125, 0.35), transparent 60%, rgba(229, 193, 125, 0.1));
+  border-radius: inherit;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Subtle background grid pattern */
+.bg-subtle-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+}
+
+.bg-radial-vignette {
+  background: radial-gradient(circle at 50% 20%, rgba(229, 193, 125, 0.05) 0%, transparent 70%);
+}
+
+/* Smooth custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060709;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(229, 193, 125, 0.25);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(229, 193, 125, 0.45);
+}

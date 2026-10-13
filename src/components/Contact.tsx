@@ -12,28 +12,20 @@ interface ContactProps {
 export const Contact: React.FC<ContactProps> = ({ onNotify }) => {
   const [copied, setCopied] = React.useState(false);
 
-  const handleLinkClick = (type: 'email' | 'linkedin' | 'github') => {
+  const handleLinkClick = (type: 'linkedin' | 'github') => {
     const url = SOCIAL_LINKS[type];
     if (url && url.trim().length > 0) {
-      if (type === 'email') {
-        window.location.href = `mailto:${url}`;
-      } else {
-        window.open(url, '_blank', 'noopener,noreferrer');
-      }
+      window.open(url, '_blank', 'noopener,noreferrer');
     } else {
-      onNotify(`${type.charAt(0).toUpperCase() + type.slice(1)} link can be configured in src/data/portfolioData.ts`);
+      onNotify(`${type.charAt(0).toUpperCase() + type.slice(1)} profile link can be configured in src/data/portfolioData.ts`);
     }
   };
 
   const handleCopyEmail = () => {
-    if (SOCIAL_LINKS.email) {
-      navigator.clipboard.writeText(SOCIAL_LINKS.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-      onNotify('Email address copied to clipboard');
-    } else {
-      onNotify('Add your email in src/data/portfolioData.ts to enable 1-click copying');
-    }
+    navigator.clipboard.writeText(SOCIAL_LINKS.email);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+    onNotify('Email address copied to clipboard');
   };
 
   return (
@@ -79,14 +71,14 @@ export const Contact: React.FC<ContactProps> = ({ onNotify }) => {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="flex flex-wrap items-center justify-center gap-4 sm:gap-5 mb-14"
         >
-          {/* Email Me Button */}
-          <button
-            onClick={() => handleLinkClick('email')}
-            className="group px-7 py-3.5 rounded-full text-sm font-semibold tracking-wide text-[#0a0a0c] bg-gradient-to-r from-[#f7dfb0] via-[#e5c17d] to-[#cfa054] hover:shadow-[0_0_28px_rgba(229,193,125,0.45)] transition-all transform active:scale-95 flex items-center justify-center gap-2.5 cursor-pointer"
+          {/* Functional Email Link */}
+          <a
+            href={`mailto:${SOCIAL_LINKS.email}`}
+            className="group px-7 py-3.5 rounded-full text-sm font-semibold tracking-wide text-[#0a0a0c] bg-gradient-to-r from-[#f7dfb0] via-[#e5c17d] to-[#cfa054] hover:shadow-[0_0_28px_rgba(229,193,125,0.45)] transition-all transform active:scale-95 flex items-center justify-center gap-2.5 cursor-pointer no-underline"
           >
             <Mail className="w-4 h-4" />
             <span>Email Me</span>
-          </button>
+          </a>
 
           {/* LinkedIn Button */}
           <button
@@ -118,9 +110,12 @@ export const Contact: React.FC<ContactProps> = ({ onNotify }) => {
           className="inline-flex items-center gap-3 px-5 py-3 rounded-2xl bg-[#0c0d14] border border-white/[0.08] text-xs font-mono text-slate-400"
         >
           <span>Direct Contact:</span>
-          <span className="text-slate-200">
-            {SOCIAL_LINKS.email || 'ritheswaran.dev@gmail.com'}
-          </span>
+          <a
+            href={`mailto:${SOCIAL_LINKS.email}`}
+            className="text-slate-200 hover:text-[#e5c17d] transition-colors"
+          >
+            {SOCIAL_LINKS.email}
+          </a>
           <button
             onClick={handleCopyEmail}
             aria-label="Copy email address"

@@ -3,31 +3,27 @@
 export const PROFILE_IMAGE = "";
 
 // Social Links Configuration
-// Add actual URLs when available; when empty, clicking buttons will trigger a polite notification rather than a broken link
 export const SOCIAL_LINKS = {
   github: "",
   linkedin: "",
-  email: ""
+  email: "ritheshwaran22@gmail.com"
 };
 
 export interface ProjectItem {
   id: string;
   number: string;
   title: string;
-  tagline: string;
   description: string;
   technologies: string[];
   githubUrl?: string;
   liveUrl?: string;
   category: string;
-  accent: string;
 }
 
 export interface SkillCategory {
   title: string;
   iconName: string;
   skills: string[];
-  description: string;
 }
 
 export interface JourneyItem {
@@ -39,131 +35,138 @@ export interface JourneyItem {
   type: 'education' | 'tech' | 'ai';
 }
 
+export const PRIMARY_AI_TITLES = [
+  "AI Engineer",
+  "Machine Learning Engineer",
+  "Generative AI Developer",
+  "LLM Application Developer",
+  "AI Agent Developer"
+];
+
+export const SECONDARY_DEV_TITLES = [
+  "Full-Stack Enthusiast",
+  "Python Developer",
+  "Backend Developer",
+  "Full-Stack Developer"
+];
+
 export const PERSONAL_INFO = {
-  name: "Ritheswaran M",
-  badge: "AI & DATA SCIENCE",
-  mainTitle: "AI & DATA SCIENCE",
-  secondaryTitle: "FULL-STACK DEVELOPER",
-  roleHeadline: "AI & Data Science Student & Full-Stack Developer",
-  shortDescription: "AI & Data Science student building intelligent applications, modern web experiences, and practical solutions with Python and AI.",
-  heroDescription: "Building intelligent applications and modern web experiences with Python, Django, React and AI.",
+  name: "Ritheswaran M.",
+  badge: "AI & MACHINE LEARNING",
+  mainTitle: "AI & MACHINE LEARNING",
+  supportingHeadline: "Building Intelligent Solutions.",
+  heroDescription: "Exploring machine learning and modern AI to build intelligent applications that solve practical problems.",
   status: "Open to opportunities",
   location: "India",
-  aboutSummary: [
-    "I'm an Artificial Intelligence & Data Science student with a strong interest in building practical software using Python, AI, and modern web technologies.",
-    "I enjoy learning by building real projects and exploring how AI can be combined with full-stack development to create useful applications."
-  ],
+  aboutText: "I'm an Artificial Intelligence and Data Science student interested in machine learning and building practical AI applications. I enjoy learning by developing projects and exploring how intelligent systems can solve real-world problems.",
   infoCards: [
     {
       title: "Education",
-      primary: "B.Tech Artificial Intelligence & Data Science",
+      primary: "B.Tech — Artificial Intelligence and Data Science",
       secondary: "Peri Institute of Technology",
       icon: "GraduationCap"
     },
     {
-      title: "Focus",
-      primary: "AI / ML + Full-Stack Development",
-      secondary: "Intelligent systems & web architecture",
-      icon: "Target"
+      title: "Specialization",
+      primary: "AI & Machine Learning Focus",
+      secondary: "Intelligent systems & practical problem solving",
+      icon: "BrainCircuit"
     },
     {
-      title: "Currently Learning",
-      primary: "AI Engineering & LLM Applications",
-      secondary: "APIs and Modern Web Development",
-      icon: "Sparkles"
+      title: "Learning & Practice",
+      primary: "Hands-on Project Development",
+      secondary: "Building real applications with Python & AI",
+      icon: "Target"
     }
   ]
 };
 
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
-    title: "Programming",
-    iconName: "Code2",
-    description: "Core algorithmic thinking & software foundations",
-    skills: ["Python", "JavaScript", "TypeScript"]
-  },
-  {
     title: "AI / ML",
     iconName: "BrainCircuit",
-    description: "Intelligent models, generative tech & data pipelines",
     skills: ["Machine Learning", "AI Applications", "LLM APIs", "RAG", "AI Agents"]
+  },
+  {
+    title: "Programming",
+    iconName: "Code2",
+    skills: ["Python", "JavaScript", "TypeScript"]
   },
   {
     title: "Backend",
     iconName: "Server",
-    description: "Robust services, routing & scalable APIs",
     skills: ["Django", "Django REST Framework", "FastAPI"]
   },
   {
     title: "Frontend",
     iconName: "Layout",
-    description: "Responsive interfaces, fluid interactions & design systems",
     skills: ["HTML", "CSS", "React", "Tailwind CSS"]
   },
   {
     title: "Database",
     iconName: "Database",
-    description: "Data persistence, querying & relational structuring",
     skills: ["MySQL", "PostgreSQL"]
   }
 ];
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: "smart-file-organiser",
+    id: "neural-hallucination-mirror",
     number: "01",
-    title: "Smart File Organiser",
-    tagline: "Intelligent Automated File Lifecycle Management",
-    description: "A Django-based application that automatically organizes files into folders based on file types, dates and other rules.",
-    technologies: ["Python", "Django", "pathlib", "shutil"],
-    category: "Automation & Backend",
-    accent: "from-amber-400/20 to-yellow-600/10"
-  },
-  {
-    id: "resume-agent",
-    number: "02",
-    title: "Resume Agent",
-    tagline: "AI-Powered Career Document Synthesis",
-    description: "An AI-powered resume application designed to help users manage and work with their resumes through a modern web interface.",
-    technologies: ["Django", "Django REST Framework", "React", "JWT", "AI"],
-    category: "AI & Full-Stack",
-    accent: "from-amber-500/20 to-orange-600/10"
+    title: "Neural Hallucination Mirror",
+    description: "An application for examining AI-generated responses and identifying potential hallucinations and inconsistencies.",
+    technologies: ["Python", "AI / NLP", "LLMs"],
+    category: "AI & Machine Learning"
   },
   {
     id: "adaptive-quiz-generator",
-    number: "03",
+    number: "02",
     title: "Adaptive Quiz Generator",
-    tagline: "Dynamic Question Tuning Powered by ML",
-    description: "An adaptive quiz platform designed to generate questions and adjust the learning experience based on user performance.",
+    description: "A quiz application that uses machine-learning concepts to adapt the learning experience based on user performance.",
     technologies: ["Python", "FastAPI", "React", "PostgreSQL", "Machine Learning"],
-    category: "Machine Learning & Web",
-    accent: "from-yellow-400/20 to-amber-600/10"
+    category: "Machine Learning"
+  },
+  {
+    id: "resume-agent",
+    number: "03",
+    title: "Resume Agent",
+    description: "An AI-assisted application for working with resumes through a web interface.",
+    technologies: ["Django", "Django REST Framework", "React", "JWT", "AI"],
+    category: "AI Application"
+  },
+  {
+    id: "smart-file-organiser",
+    number: "04",
+    title: "Smart File Organiser",
+    description: "A Python and Django application that organizes files according to file types and supported organization rules.",
+    technologies: ["Python", "Django", "pathlib", "shutil"],
+    category: "Python & Backend"
   }
 ];
 
 export const JOURNEY: JourneyItem[] = [
   {
     id: "journey-1",
-    title: "B.Tech — Artificial Intelligence & Data Science",
-    subtitle: "Peri Institute of Technology",
-    details: "Foundational education in algorithms, computational statistics, linear algebra, artificial intelligence paradigms, and engineering fundamentals.",
-    badge: "Academic Foundation",
+    title: "Education",
+    subtitle: "B.Tech — Artificial Intelligence and Data Science",
+    details: "Peri Institute of Technology. Coursework and foundational study in machine learning principles, algorithms, computational mathematics, and computer science foundations.",
+    badge: "Academic Background",
     type: "education"
   },
   {
     id: "journey-2",
-    title: "Full-Stack Development",
-    subtitle: "Python · Django · React · APIs",
-    details: "Architecting end-to-end full stack web platforms, crafting RESTful APIs, implementing robust authentication, relational database modeling, and building dynamic user interfaces.",
-    badge: "Core Engineering",
+    title: "Development Experience Through Projects",
+    subtitle: "Python · Django · FastAPI · React · APIs",
+    details: "Building practical web projects, developing REST APIs, handling data persistence, and connecting backend logic to interactive user interfaces.",
+    badge: "Software Foundations",
     type: "tech"
   },
   {
     id: "journey-3",
-    title: "AI Engineering",
+    title: "AI and Machine Learning Focus",
     subtitle: "Machine Learning · LLM APIs · RAG · AI Agents",
-    details: "Diving deep into modern AI applications: implementing retrieval-augmented generation (RAG), autonomous AI agent workflows, prompt orchestration, and intelligent software integration.",
-    badge: "Advanced Specialization",
+    details: "Developing AI-assisted tools, experimenting with retrieval-augmented generation (RAG), integrating LLM APIs, and exploring intelligent decision-making systems.",
+    badge: "Primary Focus",
     type: "ai"
   }
 ];

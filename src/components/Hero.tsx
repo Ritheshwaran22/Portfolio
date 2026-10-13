@@ -1,13 +1,37 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowDown, Sparkles, Terminal, Code2, Cpu, ArrowUpRight } from 'lucide-react';
-import { PERSONAL_INFO, PROFILE_IMAGE } from '../data/portfolioData';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowDown, Sparkles, BrainCircuit, ArrowUpRight } from 'lucide-react';
+import {
+  PERSONAL_INFO,
+  PROFILE_IMAGE,
+  PRIMARY_AI_TITLES,
+  SECONDARY_DEV_TITLES
+} from '../data/portfolioData';
 
 interface HeroProps {
   onNotify: (msg: string) => void;
 }
 
 export const Hero: React.FC<HeroProps> = () => {
+  const [aiTitleIndex, setAiTitleIndex] = useState(0);
+  const [devTitleIndex, setDevTitleIndex] = useState(0);
+
+  // Independent rotation for primary AI/ML titles
+  useEffect(() => {
+    const aiInterval = setInterval(() => {
+      setAiTitleIndex((prev) => (prev + 1) % PRIMARY_AI_TITLES.length);
+    }, 2800);
+    return () => clearInterval(aiInterval);
+  }, []);
+
+  // Independent rotation for secondary development titles
+  useEffect(() => {
+    const devInterval = setInterval(() => {
+      setDevTitleIndex((prev) => (prev + 1) % SECONDARY_DEV_TITLES.length);
+    }, 3600);
+    return () => clearInterval(devInterval);
+  }, []);
+
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
@@ -30,7 +54,7 @@ export const Hero: React.FC<HeroProps> = () => {
           {/* Left Column: Hero Content & Typography */}
           <div className="lg:col-span-7 flex flex-col items-start z-10 text-left">
             
-            {/* Status & Eyebrow Pill */}
+            {/* Status Pill */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -44,30 +68,72 @@ export const Hero: React.FC<HeroProps> = () => {
               <span>{PERSONAL_INFO.status}</span>
             </motion.div>
 
-            {/* Sub-headline Titles */}
+            {/* Primary Name & AI/ML Focused Headline */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-400 font-mono text-xs sm:text-sm tracking-wider uppercase mb-3"
-            >
-              <span className="text-[#e5c17d] font-semibold">AI & DATA SCIENCE STUDENT</span>
-              <span className="text-slate-600">/</span>
-              <span className="text-slate-300">FULL-STACK DEVELOPER</span>
-            </motion.div>
-
-            {/* Giant Architectural Headline */}
-            <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.18 }}
-              className="text-4xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl font-display font-extrabold tracking-tight uppercase leading-[0.95] mb-6"
+              transition={{ duration: 0.7, delay: 0.15 }}
+              className="mb-4"
             >
-              <span className="block text-white">RITHESWARAN</span>
-              <span className="block gold-gradient-text">AI & DATA</span>
-            </motion.h1>
+              <div className="text-sm sm:text-base font-mono text-[#e5c17d] tracking-widest uppercase mb-2">
+                {PERSONAL_INFO.name}
+              </div>
+              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl font-display font-extrabold tracking-tight uppercase leading-[0.95]">
+                <span className="block gold-gradient-text">{PERSONAL_INFO.mainTitle}</span>
+              </h1>
+              <p className="mt-3 text-xl sm:text-2xl font-display text-slate-200 font-semibold tracking-tight">
+                {PERSONAL_INFO.supportingHeadline}
+              </p>
+            </motion.div>
 
-            {/* Description Paragraph */}
+            {/* Distinct Career Title Rotations */}
+            <div className="w-full my-5 py-3 px-4 rounded-2xl bg-[#0e1017]/90 border border-white/[0.07] backdrop-blur-sm max-w-xl">
+              
+              {/* 1. Primary AI/ML Rotation (Prominent & Central) */}
+              <div className="flex items-center gap-3">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-[#e5c17d] shrink-0">
+                  Specialization:
+                </span>
+                <div className="h-7 sm:h-8 flex items-center overflow-hidden flex-1 relative">
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={PRIMARY_AI_TITLES[aiTitleIndex]}
+                      initial={{ opacity: 0, y: 12 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -12 }}
+                      transition={{ duration: 0.35, ease: 'easeOut' }}
+                      className="absolute inset-x-0 font-display font-bold text-base sm:text-lg text-white"
+                    >
+                      {PRIMARY_AI_TITLES[aiTitleIndex]}
+                    </motion.span>
+                  </AnimatePresence>
+                </div>
+              </div>
+
+              {/* 2. Secondary Development Rotation (Smaller, Independent Line) */}
+              <div className="flex items-center gap-3 pt-2 mt-2 border-t border-white/[0.05]">
+                <span className="text-[11px] font-mono text-slate-400 shrink-0">
+                  Supporting:
+                </span>
+                <div className="h-6 flex items-center overflow-hidden flex-1 relative">
+                  <AnimatePresence mode="wait">
+                    <motion.span
+                      key={SECONDARY_DEV_TITLES[devTitleIndex]}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -10 }}
+                      transition={{ duration: 0.35, ease: 'easeOut' }}
+                      className="absolute inset-x-0 font-mono text-xs sm:text-sm text-slate-300"
+                    >
+                      {SECONDARY_DEV_TITLES[devTitleIndex]}
+                    </motion.span>
+                  </AnimatePresence>
+                </div>
+              </div>
+
+            </div>
+
+            {/* Concise Description Paragraph */}
             <motion.p
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -101,23 +167,6 @@ export const Hero: React.FC<HeroProps> = () => {
               </button>
             </motion.div>
 
-            {/* Quick Tech Highlights Badge Row */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.5 }}
-              className="mt-10 pt-6 border-t border-white/[0.08] flex items-center gap-6 text-xs text-slate-400 font-mono"
-            >
-              <div className="flex items-center gap-2">
-                <Code2 className="w-4 h-4 text-[#e5c17d]" />
-                <span>Python · Django</span>
-              </div>
-              <div className="w-1 h-1 rounded-full bg-slate-700" />
-              <div className="flex items-center gap-2">
-                <Cpu className="w-4 h-4 text-[#e5c17d]" />
-                <span>React · AI/ML</span>
-              </div>
-            </motion.div>
           </div>
 
           {/* Right Column: Visual Stage / Profile Container */}
@@ -187,25 +236,17 @@ export const Hero: React.FC<HeroProps> = () => {
 
                       {/* Center Core Glyph */}
                       <div className="relative z-10 w-24 h-24 rounded-2xl bg-gradient-to-br from-[#1c1f2e] to-[#0e1018] border border-[#e5c17d]/40 flex flex-col items-center justify-center shadow-[0_0_30px_rgba(229,193,125,0.15)] group">
-                        <Terminal className="w-8 h-8 text-[#e5c17d] mb-1 group-hover:scale-110 transition-transform" />
-                        <span className="font-mono text-[10px] text-slate-400 font-semibold tracking-wider">AI_SYS</span>
+                        <BrainCircuit className="w-9 h-9 text-[#e5c17d] group-hover:scale-110 transition-transform" />
                       </div>
                     </div>
 
-                    {/* Architectural Metric Badges */}
-                    <div className="mt-6 flex flex-col items-center gap-2">
-                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141724] border border-[#e5c17d]/20 text-[11px] font-mono text-slate-300">
+                    {/* Clean Subtitle */}
+                    <div className="mt-6 flex flex-col items-center gap-1.5">
+                      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141724] border border-[#e5c17d]/20 text-xs font-mono text-slate-300">
                         <Sparkles className="w-3 h-3 text-[#e5c17d]" />
-                        <span>INTELLIGENT SYSTEMS · FULL-STACK</span>
+                        <span>AI & Machine Learning Focus</span>
                       </div>
-                      <p className="text-[11px] text-slate-500 font-mono tracking-widest uppercase">
-                        FOUNDATIONAL ARCHITECTURE
-                      </p>
                     </div>
-
-                    {/* Subtle decorative edge markers */}
-                    <div className="absolute top-3 left-3 text-[9px] font-mono text-slate-600">01 // CORE</div>
-                    <div className="absolute bottom-3 right-3 text-[9px] font-mono text-[#e5c17d]/50">SYS.ONLINE</div>
                   </div>
                 )}
               </div>
@@ -218,11 +259,11 @@ export const Hero: React.FC<HeroProps> = () => {
                 className="absolute -bottom-4 -left-4 sm:-left-6 px-4 py-2.5 rounded-2xl bg-[#141622]/95 border border-[#e5c17d]/30 backdrop-blur-md shadow-2xl flex items-center gap-3"
               >
                 <div className="w-7 h-7 rounded-lg bg-[#e5c17d]/10 border border-[#e5c17d]/30 flex items-center justify-center">
-                  <Cpu className="w-3.5 h-3.5 text-[#e5c17d]" />
+                  <BrainCircuit className="w-3.5 h-3.5 text-[#e5c17d]" />
                 </div>
                 <div className="text-left">
                   <div className="text-[10px] text-slate-400 font-mono uppercase tracking-wider leading-tight">Focus</div>
-                  <div className="text-xs font-semibold text-white">AI + Web Engineering</div>
+                  <div className="text-xs font-semibold text-white">Machine Learning & AI</div>
                 </div>
               </motion.div>
             </motion.div>

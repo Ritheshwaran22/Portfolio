@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { GraduationCap, Target, Sparkles, Compass } from 'lucide-react';
+import { GraduationCap, Target, BrainCircuit } from 'lucide-react';
 import { SectionHeading } from './ui/SectionHeading';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
@@ -9,12 +9,12 @@ export const About: React.FC = () => {
     switch (iconName) {
       case 'GraduationCap':
         return <GraduationCap className="w-5 h-5 text-[#e5c17d]" />;
+      case 'BrainCircuit':
+        return <BrainCircuit className="w-5 h-5 text-[#e5c17d]" />;
       case 'Target':
         return <Target className="w-5 h-5 text-[#e5c17d]" />;
-      case 'Sparkles':
-        return <Sparkles className="w-5 h-5 text-[#e5c17d]" />;
       default:
-        return <Compass className="w-5 h-5 text-[#e5c17d]" />;
+        return <BrainCircuit className="w-5 h-5 text-[#e5c17d]" />;
     }
   };
 
@@ -25,13 +25,13 @@ export const About: React.FC = () => {
         {/* Section Heading */}
         <SectionHeading
           title="ABOUT ME"
-          subtitle="Combining computational intelligence with robust full-stack engineering."
+          subtitle="Focused on machine learning, intelligent applications, and practical problem solving."
         />
 
         {/* Content Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           
-          {/* Main Narrative Paragraphs */}
+          {/* Main Narrative Paragraph */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -44,25 +44,21 @@ export const About: React.FC = () => {
               
               <div className="font-mono text-xs uppercase tracking-widest text-[#e5c17d] mb-4 flex items-center gap-2">
                 <span className="w-2 h-0.5 bg-[#e5c17d]" />
-                Profile Narrative
+                Background & Direction
               </div>
 
-              <p className="text-slate-200 text-lg leading-relaxed mb-5 font-normal">
-                {PERSONAL_INFO.aboutSummary[0]}
-              </p>
-
-              <p className="text-slate-400 text-base leading-relaxed">
-                {PERSONAL_INFO.aboutSummary[1]}
+              <p className="text-slate-200 text-lg sm:text-xl leading-relaxed font-light">
+                {PERSONAL_INFO.aboutText}
               </p>
 
               <div className="mt-8 pt-6 border-t border-white/[0.07] flex items-center justify-between text-xs font-mono text-slate-400">
-                <span>Specialization</span>
-                <span className="text-[#e5c17d]">AI + Web Architecture</span>
+                <span>Core Interest</span>
+                <span className="text-[#e5c17d]">Applied Machine Learning</span>
               </div>
             </div>
           </motion.div>
 
-          {/* Key Information Cards */}
+          {/* Structured Information Cards */}
           <div className="lg:col-span-6 flex flex-col gap-4">
             {PERSONAL_INFO.infoCards.map((card, index) => (
               <motion.div

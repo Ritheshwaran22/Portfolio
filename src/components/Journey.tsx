@@ -23,7 +23,7 @@ export const Journey: React.FC = () => {
         {/* Section Heading */}
         <SectionHeading
           title="MY JOURNEY"
-          subtitle="A progression of academic foundations, engineering practice, and artificial intelligence exploration."
+          subtitle="Academic background and progression through software development and machine learning projects."
         />
 
         {/* Timeline Structure */}

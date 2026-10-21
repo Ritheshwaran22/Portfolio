@@ -1,37 +1,13 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React from 'react';
+import { motion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import {
-  PERSONAL_INFO,
-  PROFILE_IMAGE,
-  PRIMARY_AI_TITLES,
-  SECONDARY_DEV_TITLES
-} from '../data/portfolioData';
+import { PERSONAL_INFO, PROFILE_IMAGE } from '../data/portfolioData';
 
 interface HeroProps {
   onNotify: (msg: string) => void;
 }
 
 export const Hero: React.FC<HeroProps> = () => {
-  const [aiTitleIndex, setAiTitleIndex] = useState(0);
-  const [devTitleIndex, setDevTitleIndex] = useState(0);
-
-  // Independent rotation for primary AI/ML titles
-  useEffect(() => {
-    const aiInterval = setInterval(() => {
-      setAiTitleIndex((prev) => (prev + 1) % PRIMARY_AI_TITLES.length);
-    }, 2800);
-    return () => clearInterval(aiInterval);
-  }, []);
-
-  // Independent rotation for secondary development titles
-  useEffect(() => {
-    const devInterval = setInterval(() => {
-      setDevTitleIndex((prev) => (prev + 1) % SECONDARY_DEV_TITLES.length);
-    }, 3600);
-    return () => clearInterval(devInterval);
-  }, []);
-
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
     if (el) {
@@ -42,148 +18,105 @@ export const Hero: React.FC<HeroProps> = () => {
   return (
     <section
       id="home"
-      className="relative min-h-[100dvh] pt-24 pb-16 flex items-center justify-center overflow-hidden bg-subtle-grid"
+      className="relative min-h-[calc(100dvh-4.5rem)] pt-36 sm:pt-40 md:pt-48 pb-20 sm:pb-28 flex items-center justify-center overflow-hidden bg-subtle-grid"
     >
-      {/* Ambient background lighting */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-[radial-gradient(ellipse_at_center,rgba(229,193,125,0.08)_0%,transparent_70%)] pointer-events-none blur-3xl" />
-      <div className="absolute top-1/3 left-10 w-72 h-72 bg-[radial-gradient(circle,rgba(184,141,68,0.05)_0%,transparent_70%)] pointer-events-none blur-2xl" />
+      {/* Restrained background ambient glow */}
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[450px] bg-[radial-gradient(ellipse_at_center,rgba(229,193,125,0.07)_0%,transparent_70%)] pointer-events-none blur-3xl" />
 
-      <div className="relative max-w-7xl mx-auto px-5 sm:px-8 w-full">
-        <div className={`grid grid-cols-1 ${PROFILE_IMAGE ? 'lg:grid-cols-12 gap-12 lg:gap-8' : 'max-w-4xl'} items-center`}>
-          
-          {/* Hero Content & Typography */}
-          <div className={`${PROFILE_IMAGE ? 'lg:col-span-7' : 'w-full'} flex flex-col items-start z-10 text-left`}>
-            
-            {/* Status Pill */}
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#12141c] border border-[#e5c17d]/30 text-xs font-mono text-[#e5c17d] tracking-wide mb-6 shadow-[0_2px_12px_rgba(229,193,125,0.08)]"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#e5c17d] opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#e5c17d]"></span>
-              </span>
-              <span>{PERSONAL_INFO.status}</span>
-            </motion.div>
+      <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        {PROFILE_IMAGE ? (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center text-center sm:text-left">
+            {/* Left Column: Hero Content */}
+            <div className="lg:col-span-7 flex flex-col items-center sm:items-start z-10">
+              {/* Eyebrow & Status */}
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 mb-5 sm:mb-6">
+                <motion.div
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4 }}
+                  className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#12141c] border border-[#e5c17d]/30 text-[11px] font-mono uppercase tracking-wider text-[#e5c17d]"
+                >
+                  <span>{PERSONAL_INFO.eyebrow}</span>
+                </motion.div>
 
-            {/* Primary Name & AI/ML Focused Headline */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.15 }}
-              className="mb-4"
-            >
-              <div className="text-sm sm:text-base font-mono text-[#e5c17d] tracking-widest uppercase mb-2">
-                {PERSONAL_INFO.name}
-              </div>
-              <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-7xl xl:text-8xl font-display font-extrabold tracking-tight uppercase leading-[0.95]">
-                <span className="block gold-gradient-text">{PERSONAL_INFO.mainTitle}</span>
-              </h1>
-              <p className="mt-3 text-xl sm:text-2xl font-display text-slate-200 font-semibold tracking-tight">
-                {PERSONAL_INFO.supportingHeadline}
-              </p>
-            </motion.div>
-
-            {/* Distinct Career Title Rotations */}
-            <div className="w-full my-5 py-3 px-4 rounded-2xl bg-[#0e1017]/90 border border-white/[0.07] backdrop-blur-sm max-w-xl">
-              
-              {/* 1. Primary AI/ML Rotation (Prominent & Central) */}
-              <div className="flex items-center gap-3">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-[#e5c17d] shrink-0">
-                  Specialization:
-                </span>
-                <div className="h-7 sm:h-8 flex items-center overflow-hidden flex-1 relative">
-                  <AnimatePresence mode="wait">
-                    <motion.span
-                      key={PRIMARY_AI_TITLES[aiTitleIndex]}
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -12 }}
-                      transition={{ duration: 0.35, ease: 'easeOut' }}
-                      className="absolute inset-x-0 font-display font-bold text-base sm:text-lg text-white"
-                    >
-                      {PRIMARY_AI_TITLES[aiTitleIndex]}
-                    </motion.span>
-                  </AnimatePresence>
-                </div>
+                <motion.div
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: 0.08 }}
+                  className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#10121a] border border-white/10 text-xs font-mono text-slate-300"
+                >
+                  <span className="relative flex h-2 w-2">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                  </span>
+                  <span>{PERSONAL_INFO.status}</span>
+                </motion.div>
               </div>
 
-              {/* 2. Secondary Development Rotation (Smaller, Independent Line) */}
-              <div className="flex items-center gap-3 pt-2 mt-2 border-t border-white/[0.05]">
-                <span className="text-[11px] font-mono text-slate-400 shrink-0">
-                  Supporting:
-                </span>
-                <div className="h-6 flex items-center overflow-hidden flex-1 relative">
-                  <AnimatePresence mode="wait">
-                    <motion.span
-                      key={SECONDARY_DEV_TITLES[devTitleIndex]}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
-                      transition={{ duration: 0.35, ease: 'easeOut' }}
-                      className="absolute inset-x-0 font-mono text-xs sm:text-sm text-slate-300"
-                    >
-                      {SECONDARY_DEV_TITLES[devTitleIndex]}
-                    </motion.span>
-                  </AnimatePresence>
-                </div>
-              </div>
+              {/* Headline */}
+              <motion.h1
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.14 }}
+                className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-white leading-[1.1] max-w-2xl"
+              >
+                <span className="gold-gradient-text">{PERSONAL_INFO.headline}</span>
+              </motion.h1>
 
+              {/* Subheading */}
+              <motion.p
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="mt-3 text-lg sm:text-xl md:text-2xl font-display font-semibold text-slate-200 tracking-tight"
+              >
+                {PERSONAL_INFO.subheading}
+              </motion.p>
+
+              {/* Description */}
+              <motion.p
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.26 }}
+                className="mt-4 sm:mt-5 text-sm sm:text-base md:text-lg text-slate-300/90 leading-relaxed font-light max-w-2xl"
+              >
+                {PERSONAL_INFO.heroDescription}
+              </motion.p>
+
+              {/* Action Buttons */}
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.32 }}
+                className="mt-8 sm:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 w-full sm:w-auto"
+              >
+                <button
+                  onClick={() => scrollTo('projects')}
+                  className="group h-12 px-7 rounded-full text-sm font-semibold tracking-wide text-[#0a0a0c] bg-gradient-to-r from-[#f7dfb0] via-[#e5c17d] to-[#cfa054] hover:shadow-[0_0_24px_rgba(229,193,125,0.4)] transition-all transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer shrink-0"
+                >
+                  <span>View Projects</span>
+                  <ArrowDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
+                </button>
+
+                <button
+                  onClick={() => scrollTo('contact')}
+                  className="group h-12 px-7 rounded-full text-sm font-medium tracking-wide text-white bg-[#10121a] hover:bg-[#151822] border border-[#e5c17d]/30 hover:border-[#e5c17d] transition-all transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer shadow-[0_4px_16px_rgba(0,0,0,0.4)] shrink-0"
+                >
+                  <span>Contact Me</span>
+                  <ArrowUpRight className="w-4 h-4 text-[#e5c17d] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </button>
+              </motion.div>
             </div>
 
-            {/* Concise Description Paragraph */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.28 }}
-              className="text-base sm:text-lg text-slate-300/90 max-w-2xl leading-relaxed mb-8 font-light"
-            >
-              {PERSONAL_INFO.heroDescription}
-            </motion.p>
-
-            {/* Dual CTA Buttons */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.38 }}
-              className="flex flex-wrap items-center gap-4 w-full sm:w-auto"
-            >
-              <button
-                onClick={() => scrollTo('projects')}
-                className="group relative px-7 py-3.5 rounded-full text-sm font-semibold tracking-wide text-[#0a0a0c] bg-gradient-to-r from-[#f7dfb0] via-[#e5c17d] to-[#cfa054] hover:shadow-[0_0_28px_rgba(229,193,125,0.45)] transition-all transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>View Projects</span>
-                <ArrowDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
-              </button>
-
-              <button
-                onClick={() => scrollTo('contact')}
-                className="group px-7 py-3.5 rounded-full text-sm font-medium tracking-wide text-white bg-[#10121a] hover:bg-[#151822] border border-[#e5c17d]/30 hover:border-[#e5c17d] transition-all transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer shadow-[0_4px_16px_rgba(0,0,0,0.4)]"
-              >
-                <span>Contact Me</span>
-                <ArrowUpRight className="w-4 h-4 text-[#e5c17d] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </button>
-            </motion.div>
-
-          </div>
-
-          {/* FUTURE PROFILE IMAGE
-              Add profile image here later.
-              When PROFILE_IMAGE is empty, this box is completely removed.
-              When PROFILE_IMAGE is set (e.g. "/profile.png"), the image container
-              automatically renders with curved luxury presentation and responsive sizing.
-          */}
-          {PROFILE_IMAGE && (
-            <div className="lg:col-span-5 flex items-center justify-center relative">
+            {/* Right Column: Profile Image */}
+            <div className="lg:col-span-5 flex items-center justify-center relative mt-8 lg:mt-0">
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                className="relative w-full max-w-[380px] sm:max-w-[420px] aspect-[4/5] rounded-[36px] p-2 bg-gradient-to-b from-[#e5c17d]/25 via-white/[0.06] to-transparent shadow-[0_20px_60px_rgba(0,0,0,0.8)]"
+                transition={{ duration: 0.7, delay: 0.2 }}
+                className="relative w-full max-w-[340px] aspect-[4/5] rounded-[28px] p-2 bg-gradient-to-b from-[#e5c17d]/20 via-white/[0.05] to-transparent shadow-[0_20px_50px_rgba(0,0,0,0.7)]"
               >
-                <div className="relative w-full h-full rounded-[30px] bg-[#0c0d14] border border-white/[0.08] overflow-hidden">
+                <div className="relative w-full h-full rounded-[22px] bg-[#0c0d14] border border-white/[0.08] overflow-hidden">
                   <img
                     src={PROFILE_IMAGE}
                     alt={PERSONAL_INFO.name}
@@ -194,9 +127,90 @@ export const Hero: React.FC<HeroProps> = () => {
                 </div>
               </motion.div>
             </div>
-          )}
+          </div>
+        ) : (
+          /* Centered Majestic Layout when PROFILE_IMAGE is empty */
+          <div className="max-w-4xl mx-auto flex flex-col items-center text-center z-10">
+            {/* 1. Eyebrow & Status Row */}
+            <div className="flex flex-wrap items-center justify-center gap-2.5 mb-6">
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4 }}
+                className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#12141c] border border-[#e5c17d]/30 text-[11px] font-mono uppercase tracking-wider text-[#e5c17d]"
+              >
+                <span>{PERSONAL_INFO.eyebrow}</span>
+              </motion.div>
 
-        </div>
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.08 }}
+                className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#10121a] border border-white/10 text-xs font-mono text-slate-300"
+              >
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+                </span>
+                <span>{PERSONAL_INFO.status}</span>
+              </motion.div>
+            </div>
+
+            {/* 2. Main Headline */}
+            <motion.h1
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.14 }}
+              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-extrabold tracking-tight text-white leading-[1.12] max-w-4xl mx-auto"
+            >
+              <span className="gold-gradient-text">{PERSONAL_INFO.headline}</span>
+            </motion.h1>
+
+            {/* 3. Subheading */}
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="mt-4 sm:mt-5 text-xl sm:text-2xl md:text-3xl font-display font-semibold text-slate-200 tracking-tight"
+            >
+              {PERSONAL_INFO.subheading}
+            </motion.p>
+
+            {/* 4. Description */}
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.26 }}
+              className="mt-5 text-base sm:text-lg md:text-xl text-slate-300/90 leading-relaxed font-light max-w-2xl mx-auto"
+            >
+              {PERSONAL_INFO.heroDescription}
+            </motion.p>
+
+            {/* 5. Clean Action Buttons */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.32 }}
+              className="mt-9 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto"
+            >
+              <button
+                onClick={() => scrollTo('projects')}
+                className="group h-12 px-8 rounded-full text-sm font-semibold tracking-wide text-[#0a0a0c] bg-gradient-to-r from-[#f7dfb0] via-[#e5c17d] to-[#cfa054] hover:shadow-[0_0_24px_rgba(229,193,125,0.4)] transition-all transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer shrink-0"
+              >
+                <span>View Projects</span>
+                <ArrowDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
+              </button>
+
+              <button
+                onClick={() => scrollTo('contact')}
+                className="group h-12 px-8 rounded-full text-sm font-medium tracking-wide text-white bg-[#10121a] hover:bg-[#151822] border border-[#e5c17d]/30 hover:border-[#e5c17d] transition-all transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer shadow-[0_4px_16px_rgba(0,0,0,0.4)] shrink-0"
+              >
+                <span>Contact Me</span>
+                <ArrowUpRight className="w-4 h-4 text-[#e5c17d] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </button>
+            </motion.div>
+          </div>
+        )}
       </div>
     </section>
   );

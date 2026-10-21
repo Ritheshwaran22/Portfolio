@@ -9,22 +9,22 @@ export const Footer: React.FC = () => {
 
   return (
     <footer className="border-t border-white/[0.08] bg-[#050608] py-12 relative">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
         
         {/* Name & Role */}
         <div>
           <div className="font-display font-bold text-lg text-white tracking-wider uppercase mb-1">
             {PERSONAL_INFO.name}
           </div>
-          <div className="text-xs font-mono text-slate-400">
-            AI & Machine Learning · Software Development
+          <div className="text-xs font-mono text-[#e5c17d]">
+            AI Engineer · LLM Application Developer
           </div>
         </div>
 
         {/* Copyright & Back to Top */}
         <div className="flex items-center gap-6">
           <div className="text-xs font-mono text-slate-500">
-            © 2026 {PERSONAL_INFO.name}
+            © 2026 {PERSONAL_INFO.name}. All rights reserved.
           </div>
 
           <button

@@ -13,7 +13,6 @@ const NAV_ITEMS = [
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
   { label: 'Journey', href: '#journey' },
-  { label: 'Contact', href: '#contact' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = () => {
@@ -60,21 +59,21 @@ export const Navbar: React.FC<NavbarProps> = () => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'py-3.5 bg-[#060709]/85 backdrop-blur-md border-b border-[#e5c17d]/15 shadow-[0_4px_24px_rgba(0,0,0,0.5)]'
+          ? 'py-3.5 bg-[#060709]/90 backdrop-blur-md border-b border-[#e5c17d]/15 shadow-[0_4px_24px_rgba(0,0,0,0.5)]'
           : 'py-5 bg-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
         {/* Brand / Name Logo */}
         <a
           href="#home"
           onClick={(e) => handleNavClick(e, '#home')}
-          className="group flex items-center gap-2.5 text-white tracking-wider font-display font-bold text-lg sm:text-xl uppercase transition-colors"
+          className="group flex items-center gap-2 sm:gap-2.5 text-white tracking-wider font-display font-bold text-sm sm:text-base md:text-lg uppercase transition-colors shrink-0"
         >
-          <span className="w-8 h-8 rounded-lg bg-[#141620] border border-[#e5c17d]/30 flex items-center justify-center text-[#e5c17d] text-xs font-mono group-hover:border-[#e5c17d] transition-all">
+          <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#141620] border border-[#e5c17d]/30 flex items-center justify-center text-[#e5c17d] text-[11px] sm:text-xs font-mono group-hover:border-[#e5c17d] transition-all shrink-0">
             RM
           </span>
-          <span className="tracking-widest">{PERSONAL_INFO.name}</span>
+          <span className="tracking-wider sm:tracking-widest whitespace-nowrap">{PERSONAL_INFO.name}</span>
         </a>
 
         {/* Desktop Navigation */}
@@ -163,7 +162,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
                   onClick={(e) => handleNavClick(e, '#contact')}
                   className="w-full py-3 rounded-xl text-center text-xs font-semibold uppercase tracking-wider text-[#0a0a0c] bg-gradient-to-r from-[#f3d498] via-[#e5c17d] to-[#c79a48] flex items-center justify-center gap-2"
                 >
-                  <span>Let's Build Something</span>
+                  <span>Let's Talk</span>
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
               </div>

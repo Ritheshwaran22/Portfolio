@@ -18,22 +18,22 @@ export const Journey: React.FC = () => {
 
   return (
     <section id="journey" className="py-20 md:py-28 relative">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
         <SectionHeading
-          title="MY JOURNEY"
-          subtitle="Academic background and progression through software development and machine learning projects."
+          title="My Journey"
+          subtitle="My academic background and progression through AI engineering and software development."
         />
 
         {/* Timeline Structure */}
         <div className="relative max-w-4xl mx-auto mt-12">
           
           {/* Vertical Central Line */}
-          <div className="absolute left-6 md:left-1/2 top-4 bottom-4 -translate-x-1/2 w-[2px] bg-gradient-to-b from-[#e5c17d]/40 via-white/10 to-[#e5c17d]/20" />
+          <div className="absolute left-5 sm:left-6 md:left-1/2 top-4 bottom-4 -translate-x-1/2 w-[2px] bg-gradient-to-b from-[#e5c17d]/40 via-white/10 to-[#e5c17d]/20" />
 
-          {/* Timeline Milestones */}
-          <div className="space-y-12">
+          {/* 3 Compact Milestones */}
+          <div className="space-y-10 sm:space-y-12">
             {JOURNEY.map((item, index) => {
               const isEven = index % 2 === 0;
               return (
@@ -45,11 +45,11 @@ export const Journey: React.FC = () => {
                 >
                   
                   {/* Timeline Center Node Icon */}
-                  <div className="absolute left-6 md:left-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-[#0d0f17] border-2 border-[#e5c17d] flex items-center justify-center z-10 shadow-[0_0_20px_rgba(229,193,125,0.3)]">
+                  <div className="absolute left-5 sm:left-6 md:left-1/2 -translate-x-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#0d0f17] border-2 border-[#e5c17d] flex items-center justify-center z-10 shadow-[0_0_20px_rgba(229,193,125,0.3)]">
                     {getIcon(item.type)}
                   </div>
 
-                  {/* Spacer for the other column on desktop */}
+                  {/* Spacer for other column on desktop */}
                   <div className="hidden md:block w-1/2" />
 
                   {/* Milestone Card */}
@@ -58,11 +58,11 @@ export const Journey: React.FC = () => {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, amount: 0.3 }}
                     transition={{ duration: 0.6, delay: index * 0.1 }}
-                    className={`pl-16 md:pl-0 w-full md:w-1/2 ${
+                    className={`pl-12 sm:pl-16 md:pl-0 w-full md:w-1/2 ${
                       isEven ? 'md:pr-12' : 'md:pl-12'
                     }`}
                   >
-                    <div className="p-6 sm:p-8 rounded-2xl bg-[#0d0f17] border border-white/[0.08] hover:border-[#e5c17d]/35 transition-all group shadow-[0_8px_30px_rgba(0,0,0,0.3)]">
+                    <div className="p-5 sm:p-7 rounded-2xl bg-[#0d0f17] border border-white/[0.08] hover:border-[#e5c17d]/35 transition-all group shadow-[0_8px_30px_rgba(0,0,0,0.3)]">
                       
                       {/* Badge */}
                       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#151824] border border-[#e5c17d]/20 text-[11px] font-mono text-[#e5c17d] mb-3">
@@ -71,17 +71,17 @@ export const Journey: React.FC = () => {
                       </div>
 
                       {/* Title */}
-                      <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-[#f3d498] transition-colors mb-2">
+                      <h3 className="text-xl sm:text-2xl font-bold text-white group-hover:text-[#f3d498] transition-colors mb-1.5">
                         {item.title}
                       </h3>
 
-                      {/* Subtitle / Institution or Tech list */}
-                      <div className="text-sm font-mono text-slate-300 font-medium mb-3">
+                      {/* Subtitle */}
+                      <div className="text-xs sm:text-sm font-mono text-[#e5c17d] font-medium mb-3">
                         {item.subtitle}
                       </div>
 
                       {/* Factual Details */}
-                      <p className="text-sm text-slate-400 leading-relaxed font-light">
+                      <p className="text-sm text-slate-300/90 leading-relaxed font-light">
                         {item.details}
                       </p>
 

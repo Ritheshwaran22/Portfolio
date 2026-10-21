@@ -1,13 +1,22 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Code2, BrainCircuit, Server, Layout, Database, Sparkles } from 'lucide-react';
+import {
+  Code2,
+  BrainCircuit,
+  Sparkles,
+  Server,
+  Eye,
+  BarChart3,
+  Database,
+  Terminal
+} from 'lucide-react';
 import { SectionHeading } from './ui/SectionHeading';
 import { SKILL_CATEGORIES } from '../data/portfolioData';
 
 export const Skills: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
 
-  const categories = ['All', 'AI / ML', 'Programming', 'Backend', 'Frontend', 'Database'];
+  const categories = ['All', ...SKILL_CATEGORIES.map((c) => c.title)];
 
   const filteredCategories =
     selectedCategory === 'All'
@@ -18,14 +27,20 @@ export const Skills: React.FC = () => {
     switch (iconName) {
       case 'BrainCircuit':
         return <BrainCircuit className="w-5 h-5 text-[#e5c17d]" />;
+      case 'Sparkles':
+        return <Sparkles className="w-5 h-5 text-[#e5c17d]" />;
       case 'Code2':
         return <Code2 className="w-5 h-5 text-[#e5c17d]" />;
       case 'Server':
         return <Server className="w-5 h-5 text-[#e5c17d]" />;
-      case 'Layout':
-        return <Layout className="w-5 h-5 text-[#e5c17d]" />;
+      case 'Eye':
+        return <Eye className="w-5 h-5 text-[#e5c17d]" />;
+      case 'BarChart3':
+        return <BarChart3 className="w-5 h-5 text-[#e5c17d]" />;
       case 'Database':
         return <Database className="w-5 h-5 text-[#e5c17d]" />;
+      case 'Terminal':
+        return <Terminal className="w-5 h-5 text-[#e5c17d]" />;
       default:
         return <Sparkles className="w-5 h-5 text-[#e5c17d]" />;
     }
@@ -33,16 +48,16 @@ export const Skills: React.FC = () => {
 
   return (
     <section id="skills" className="py-20 md:py-28 relative">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Heading */}
         <SectionHeading
-          title="SKILLS & TECHNOLOGIES"
-          subtitle="Applied capabilities prioritizing machine learning and AI applications, supported by full-stack engineering."
+          title="Skills & Technologies"
+          subtitle="Technologies I use to build AI applications, machine learning systems, and practical software solutions."
         />
 
         {/* Category Filters */}
-        <div className="flex flex-wrap items-center gap-2 mb-10">
+        <div className="flex flex-wrap items-center gap-2 mb-10" role="toolbar" aria-label="Skill category filter">
           {categories.map((cat) => {
             const isSelected = selectedCategory === cat;
             return (
@@ -50,9 +65,9 @@ export const Skills: React.FC = () => {
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-full text-xs font-mono transition-all cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e5c17d] ${
                   isSelected
-                    ? 'bg-[#e5c17d] text-[#0a0b0f] font-semibold shadow-[0_0_15px_rgba(229,193,125,0.3)]'
+                    ? 'bg-[#e5c17d] text-[#0a0b0f] font-semibold shadow-[0_0_15px_rgba(229,193,125,0.25)]'
                     : 'bg-[#10121a] text-slate-300 hover:text-white border border-white/[0.08] hover:border-[#e5c17d]/30'
                 }`}
                 aria-pressed={isSelected}
@@ -63,67 +78,51 @@ export const Skills: React.FC = () => {
           })}
         </div>
 
-        {/* Verified Skills Grid with Smooth Transitions */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Clean, Uniform Grid without Artificial Counters */}
+        <div
+          className={`grid gap-5 ${
+            selectedCategory === 'All'
+              ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
+              : 'grid-cols-1 sm:grid-cols-2 max-w-2xl'
+          }`}
+        >
           <AnimatePresence mode="popLayout">
-            {filteredCategories.map((cat, idx) => {
-              const isAi = cat.title === 'AI / ML';
-              return (
-                <motion.div
-                  key={cat.title}
-                  layout
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.35, delay: idx * 0.04 }}
-                  className={`p-6 sm:p-7 rounded-2xl bg-[#0d0f17] border transition-all duration-300 flex flex-col justify-between group shadow-[0_4px_20px_rgba(0,0,0,0.3)] ${
-                    isAi
-                      ? 'border-[#e5c17d]/50 bg-gradient-to-b from-[#141724] to-[#0d0f17] shadow-[0_4px_30px_rgba(229,193,125,0.12)] md:col-span-2 lg:col-span-1'
-                      : 'border-white/[0.08] hover:border-[#e5c17d]/30 hover:bg-[#10131e]'
-                  }`}
-                  data-category={cat.title}
-                >
-                  <div>
-                    {/* Category Header */}
-                    <div className="flex items-center gap-3 mb-5">
-                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
-                        isAi
-                          ? 'bg-[#e5c17d]/15 border border-[#e5c17d]/40'
-                          : 'bg-[#151824] border border-white/[0.08] group-hover:border-[#e5c17d]/30'
-                      }`}>
-                        {getCategoryIcon(cat.iconName)}
-                      </div>
-                      <div>
-                        <h3 className="text-lg font-bold text-white group-hover:text-[#f3d498] transition-colors">
-                          {cat.title}
-                        </h3>
-                        {isAi && (
-                          <span className="text-[10px] font-mono text-[#e5c17d] uppercase tracking-wider font-semibold">
-                            Primary Focus
-                          </span>
-                        )}
-                      </div>
+            {filteredCategories.map((cat, idx) => (
+              <motion.div
+                key={cat.title}
+                layout
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.35, delay: idx * 0.03 }}
+                className="p-5 sm:p-6 rounded-2xl bg-[#0d0f17] border border-white/[0.08] hover:border-[#e5c17d]/30 hover:bg-[#10121b] transition-all duration-300 flex flex-col justify-between group shadow-[0_4px_20px_rgba(0,0,0,0.25)]"
+                data-category={cat.title}
+              >
+                <div>
+                  {/* Category Header */}
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-10 h-10 rounded-xl bg-[#151824] border border-white/[0.08] group-hover:border-[#e5c17d]/30 flex items-center justify-center transition-colors shrink-0">
+                      {getCategoryIcon(cat.iconName)}
                     </div>
+                    <h3 className="text-base font-bold text-white group-hover:text-[#f3d498] transition-colors leading-snug">
+                      {cat.title}
+                    </h3>
                   </div>
+                </div>
 
-                  {/* Skill Tags */}
-                  <div className="flex flex-wrap gap-2 pt-3 border-t border-white/[0.06]">
-                    {cat.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors ${
-                          isAi
-                            ? 'bg-[#191d2c] border border-[#e5c17d]/30 text-white font-medium'
-                            : 'bg-[#141724] border border-white/[0.06] text-slate-300 group-hover:border-[#e5c17d]/20 hover:text-white'
-                        }`}
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </motion.div>
-              );
-            })}
+                {/* Skill Chips */}
+                <div className="flex flex-wrap gap-2 pt-3 border-t border-white/[0.06]">
+                  {cat.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-2.5 py-1 rounded-lg text-xs font-mono bg-[#141724] border border-white/[0.06] text-slate-300 group-hover:border-[#e5c17d]/20 hover:text-white hover:border-[#e5c17d]/40 transition-colors"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </motion.div>
+            ))}
           </AnimatePresence>
         </div>
 

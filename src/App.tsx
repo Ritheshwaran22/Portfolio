@@ -8,6 +8,7 @@ import { Journey } from './components/Journey';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { Toast } from './components/ui/Toast';
+import { Chatbot } from './components/Chatbot';
 
 export function App() {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -36,6 +37,9 @@ export function App() {
 
       {/* Footer */}
       <Footer />
+
+      {/* Floating RAG AI Chatbot */}
+      <Chatbot onNotify={showToast} />
 
       {/* Global Toast Feedback */}
       <Toast message={toastMessage} onClose={() => setToastMessage(null)} />

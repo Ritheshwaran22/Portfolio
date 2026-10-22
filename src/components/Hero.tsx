@@ -18,18 +18,18 @@ export const Hero: React.FC<HeroProps> = () => {
   return (
     <section
       id="home"
-      className="relative min-h-[calc(100dvh-4.5rem)] pt-36 sm:pt-40 md:pt-48 pb-20 sm:pb-28 flex items-center justify-center overflow-hidden bg-subtle-grid"
+      className="relative min-h-[calc(100dvh-4.5rem)] pt-28 sm:pt-32 md:pt-36 pb-14 sm:pb-16 md:pb-20 flex items-center justify-center overflow-hidden bg-subtle-grid"
     >
       {/* Restrained background ambient glow */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[450px] bg-[radial-gradient(ellipse_at_center,rgba(229,193,125,0.07)_0%,transparent_70%)] pointer-events-none blur-3xl" />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] sm:w-[900px] h-[450px] bg-[radial-gradient(ellipse_at_center,rgba(229,193,125,0.07)_0%,transparent_70%)] pointer-events-none blur-3xl" />
 
-      <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div className="relative max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8 w-full">
         {PROFILE_IMAGE ? (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center text-center sm:text-left">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center text-center sm:text-left">
             {/* Left Column: Hero Content */}
             <div className="lg:col-span-7 flex flex-col items-center sm:items-start z-10">
               {/* Eyebrow & Status */}
-              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 mb-5 sm:mb-6">
+              <div className="flex flex-col sm:flex-row items-center sm:items-start gap-2.5 mb-4 sm:mb-5">
                 <motion.div
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -58,7 +58,7 @@ export const Hero: React.FC<HeroProps> = () => {
                 initial={{ opacity: 0, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.14 }}
-                className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-white leading-[1.1] max-w-2xl"
+                className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-display font-extrabold tracking-tight text-white leading-[1.14] max-w-2xl"
               >
                 <span className="gold-gradient-text">{PERSONAL_INFO.headline}</span>
               </motion.h1>
@@ -68,7 +68,7 @@ export const Hero: React.FC<HeroProps> = () => {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
-                className="mt-3 text-lg sm:text-xl md:text-2xl font-display font-semibold text-slate-200 tracking-tight"
+                className="mt-2.5 sm:mt-3 text-base sm:text-lg md:text-xl font-display font-semibold text-slate-200 tracking-tight"
               >
                 {PERSONAL_INFO.subheading}
               </motion.p>
@@ -78,7 +78,7 @@ export const Hero: React.FC<HeroProps> = () => {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.26 }}
-                className="mt-4 sm:mt-5 text-sm sm:text-base md:text-lg text-slate-300/90 leading-relaxed font-light max-w-2xl"
+                className="mt-3.5 sm:mt-4 text-sm sm:text-base text-slate-300/90 leading-relaxed font-light max-w-xl"
               >
                 {PERSONAL_INFO.heroDescription}
               </motion.p>
@@ -88,11 +88,11 @@ export const Hero: React.FC<HeroProps> = () => {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.32 }}
-                className="mt-8 sm:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 w-full sm:w-auto"
+                className="mt-6 sm:mt-7 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 w-full sm:w-auto"
               >
                 <button
                   onClick={() => scrollTo('projects')}
-                  className="group h-12 px-7 rounded-full text-sm font-semibold tracking-wide text-[#0a0a0c] bg-gradient-to-r from-[#f7dfb0] via-[#e5c17d] to-[#cfa054] hover:shadow-[0_0_24px_rgba(229,193,125,0.4)] transition-all transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer shrink-0"
+                  className="group h-11 sm:h-12 px-7 rounded-full text-sm font-semibold tracking-wide text-[#0a0a0c] bg-gradient-to-r from-[#f7dfb0] via-[#e5c17d] to-[#cfa054] hover:shadow-[0_0_24px_rgba(229,193,125,0.4)] transition-all transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer shrink-0"
                 >
                   <span>View Projects</span>
                   <ArrowDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
@@ -100,7 +100,7 @@ export const Hero: React.FC<HeroProps> = () => {
 
                 <button
                   onClick={() => scrollTo('contact')}
-                  className="group h-12 px-7 rounded-full text-sm font-medium tracking-wide text-white bg-[#10121a] hover:bg-[#151822] border border-[#e5c17d]/30 hover:border-[#e5c17d] transition-all transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer shadow-[0_4px_16px_rgba(0,0,0,0.4)] shrink-0"
+                  className="group h-11 sm:h-12 px-7 rounded-full text-sm font-medium tracking-wide text-white bg-[#10121a] hover:bg-[#151822] border border-[#e5c17d]/30 hover:border-[#e5c17d] transition-all transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer shadow-[0_4px_16px_rgba(0,0,0,0.4)] shrink-0"
                 >
                   <span>Contact Me</span>
                   <ArrowUpRight className="w-4 h-4 text-[#e5c17d] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -129,15 +129,15 @@ export const Hero: React.FC<HeroProps> = () => {
             </div>
           </div>
         ) : (
-          /* Centered Majestic Layout when PROFILE_IMAGE is empty */
-          <div className="max-w-4xl mx-auto flex flex-col items-center text-center z-10">
+          /* Centered Professional Layout when PROFILE_IMAGE is empty */
+          <div className="w-full max-w-[1140px] mx-auto flex flex-col items-center text-center z-10">
             {/* 1. Eyebrow & Status Row */}
-            <div className="flex flex-wrap items-center justify-center gap-2.5 mb-6">
+            <div className="flex flex-col items-center gap-2 sm:gap-2.5 mb-4 sm:mb-5">
               <motion.div
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.4 }}
-                className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#12141c] border border-[#e5c17d]/30 text-[11px] font-mono uppercase tracking-wider text-[#e5c17d]"
+                className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#12141c] border border-[#e5c17d]/30 text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[#e5c17d]"
               >
                 <span>{PERSONAL_INFO.eyebrow}</span>
               </motion.div>
@@ -161,7 +161,7 @@ export const Hero: React.FC<HeroProps> = () => {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.14 }}
-              className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-display font-extrabold tracking-tight text-white leading-[1.12] max-w-4xl mx-auto"
+              className="text-[clamp(1.85rem,4.2vw,3.35rem)] font-display font-extrabold tracking-tight text-white leading-[1.14] w-full max-w-[1140px] mx-auto"
             >
               <span className="gold-gradient-text">{PERSONAL_INFO.headline}</span>
             </motion.h1>
@@ -171,7 +171,7 @@ export const Hero: React.FC<HeroProps> = () => {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.2 }}
-              className="mt-4 sm:mt-5 text-xl sm:text-2xl md:text-3xl font-display font-semibold text-slate-200 tracking-tight"
+              className="mt-2.5 sm:mt-3 text-base sm:text-lg md:text-xl font-display font-medium text-slate-300 tracking-tight"
             >
               {PERSONAL_INFO.subheading}
             </motion.p>
@@ -181,7 +181,7 @@ export const Hero: React.FC<HeroProps> = () => {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.26 }}
-              className="mt-5 text-base sm:text-lg md:text-xl text-slate-300/90 leading-relaxed font-light max-w-2xl mx-auto"
+              className="mt-3.5 sm:mt-4 text-sm sm:text-base md:text-lg text-slate-300/90 leading-relaxed font-light max-w-[700px] mx-auto"
             >
               {PERSONAL_INFO.heroDescription}
             </motion.p>
@@ -191,11 +191,11 @@ export const Hero: React.FC<HeroProps> = () => {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.32 }}
-              className="mt-9 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto"
+              className="mt-6 sm:mt-7 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 w-full sm:w-auto"
             >
               <button
                 onClick={() => scrollTo('projects')}
-                className="group h-12 px-8 rounded-full text-sm font-semibold tracking-wide text-[#0a0a0c] bg-gradient-to-r from-[#f7dfb0] via-[#e5c17d] to-[#cfa054] hover:shadow-[0_0_24px_rgba(229,193,125,0.4)] transition-all transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer shrink-0"
+                className="group h-11 sm:h-12 px-7 sm:px-8 rounded-full text-sm font-semibold tracking-wide text-[#0a0a0c] bg-gradient-to-r from-[#f7dfb0] via-[#e5c17d] to-[#cfa054] hover:shadow-[0_0_24px_rgba(229,193,125,0.4)] transition-all transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer shrink-0 w-full sm:w-auto"
               >
                 <span>View Projects</span>
                 <ArrowDown className="w-4 h-4 transition-transform group-hover:translate-y-0.5" />
@@ -203,7 +203,7 @@ export const Hero: React.FC<HeroProps> = () => {
 
               <button
                 onClick={() => scrollTo('contact')}
-                className="group h-12 px-8 rounded-full text-sm font-medium tracking-wide text-white bg-[#10121a] hover:bg-[#151822] border border-[#e5c17d]/30 hover:border-[#e5c17d] transition-all transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer shadow-[0_4px_16px_rgba(0,0,0,0.4)] shrink-0"
+                className="group h-11 sm:h-12 px-7 sm:px-8 rounded-full text-sm font-medium tracking-wide text-white bg-[#10121a] hover:bg-[#151822] border border-[#e5c17d]/30 hover:border-[#e5c17d] transition-all transform active:scale-95 flex items-center justify-center gap-2 cursor-pointer shadow-[0_4px_16px_rgba(0,0,0,0.4)] shrink-0 w-full sm:w-auto"
               >
                 <span>Contact Me</span>
                 <ArrowUpRight className="w-4 h-4 text-[#e5c17d] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

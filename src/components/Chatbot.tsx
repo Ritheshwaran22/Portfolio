@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, type KeyboardEvent } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Bot, Sparkles, X, Send, AlertCircle, RefreshCw, MessageSquare } from 'lucide-react';
+import ReactMarkdown from 'react-markdown';
 import { sendChatMessage } from '../services/api';
 
 interface ChatMessage {
@@ -188,7 +189,28 @@ export function Chatbot({ onNotify }: ChatbotProps) {
                         <span>Failed to send</span>
                       </div>
                     )}
-                    <p className="whitespace-pre-wrap">{msg.text}</p>
+                    {msg.sender === 'user' ? (
+                      <p className="whitespace-pre-wrap">{msg.text}</p>
+                    ) : (
+                      <div className="text-slate-200 text-xs sm:text-sm">
+                        <ReactMarkdown
+                          components={{
+                            p: ({ children }) => <p className="mb-2 last:mb-0 leading-relaxed text-slate-200">{children}</p>,
+                            strong: ({ children }) => <strong className="font-semibold text-[#f5dfb8]">{children}</strong>,
+                            ul: ({ children }) => <ul className="list-disc pl-4 space-y-1.5 my-2 text-slate-300">{children}</ul>,
+                            ol: ({ children }) => <ol className="list-decimal pl-4 space-y-1.5 my-2 text-slate-300">{children}</ol>,
+                            li: ({ children }) => <li className="leading-relaxed pl-0.5">{children}</li>,
+                            h1: ({ children }) => <h1 className="text-sm font-bold text-[#e5c17d] mt-2 mb-1">{children}</h1>,
+                            h2: ({ children }) => <h2 className="text-sm font-semibold text-[#e5c17d] mt-2 mb-1">{children}</h2>,
+                            h3: ({ children }) => <h3 className="text-xs font-semibold text-[#e5c17d] mt-1.5 mb-0.5">{children}</h3>,
+                            code: ({ children }) => <code className="px-1.5 py-0.5 rounded bg-white/[0.08] text-[#e5c17d] font-mono text-[11px]">{children}</code>,
+                            a: ({ href, children }) => <a href={href} target="_blank" rel="noopener noreferrer" className="text-[#e5c17d] underline hover:text-[#faeed1] transition-colors">{children}</a>,
+                          }}
+                        >
+                          {msg.text}
+                        </ReactMarkdown>
+                      </div>
+                    )}
 
                     {/* Sources section */}
                     {msg.sources && msg.sources.length > 0 && (

@@ -16,9 +16,11 @@ export interface HealthResponse {
   ready: boolean;
 }
 
-// Fallback to local FastAPI server if VITE_API_BASE_URL is not set
+// When deployed on Vercel, API is served from the same domain (relative paths).
+// In local dev, Vite proxy forwards /api and /health to http://127.0.0.1:8000.
+// VITE_API_BASE_URL can still be set optionally if an external backend is used.
 export const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000'
+  import.meta.env.VITE_API_BASE_URL || ''
 ).replace(/\/$/, '');
 
 /**

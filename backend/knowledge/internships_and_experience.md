@@ -1,9 +1,9 @@
 # Work Experience and Internships
 
 ## Internship Experience Summary
-Ritheshwaran M. has completed two professional Python engineering internships:
-1. **Python Programming Intern** at **InternPe** (July 2026)
-2. **Python Intern** at **Skiez Technologies India Pvt. Ltd.** (December 2023)
+Ritheshwaran M. has completed two verified professional Python engineering internships:
+1. **Python Programming Intern — InternPe (Remote), July 2026**
+2. **Python Intern — Skiez Technologies India Pvt. Ltd., Chengalpattu, Tamil Nadu, December 2023**
 
 He is actively **Open to Opportunities**, specifically seeking internship and junior full-time roles in AI Engineering, LLM Application Development, and Python Backend Development.
 
@@ -11,9 +11,10 @@ He is actively **Open to Opportunities**, specifically seeking internship and ju
 
 ## Detailed Internship Records
 
-### 1. InternPe — Python Programming Intern
+### 1. Python Programming Intern — InternPe (Remote), July 2026
 - **Company**: InternPe
 - **Role**: Python Programming Intern
+- **Location**: Remote
 - **Period**: July 2026
 - **Domain**: Python Application Development, Algorithm Logic & CLI Systems
 - **Key Responsibilities & Deliverables**:
@@ -22,9 +23,10 @@ He is actively **Open to Opportunities**, specifically seeking internship and ju
   - Followed strict PEP 8 coding standards, conducted systematic edge-case testing, and utilized Git and GitHub for version control and repository management.
 - **Technologies Used**: Python, OOP, File I/O, Algorithms, Git, GitHub, CLI Development.
 
-### 2. Skiez Technologies India Pvt. Ltd. — Python Intern
+### 2. Python Intern — Skiez Technologies India Pvt. Ltd., Chengalpattu, Tamil Nadu, December 2023
 - **Company**: Skiez Technologies India Pvt. Ltd.
 - **Role**: Python Intern
+- **Location**: Chengalpattu, Tamil Nadu, India
 - **Period**: December 2023
 - **Domain**: Python Scripting, Data Handling & Backend Utilities
 - **Key Responsibilities & Deliverables**:

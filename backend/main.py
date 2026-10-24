@@ -10,21 +10,22 @@ from backend.rag import rag_service
 
 app = FastAPI(
     title="Ritheshwaran Portfolio AI Assistant API",
-    description="RAG-powered conversational API for portfolio queries using Gemini and ChromaDB",
-    version="1.0.0"
+    description="RAG-powered conversational API for portfolio queries using Gemini and Supabase pgvector",
+    version="1.1.0"
 )
 
-# CORS Middleware setup
+# Production-ready CORS Middleware setup
+# Allows local dev origins + any Vercel preview or production deployment (*.vercel.app)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.frontend_origins,
-    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1|0\.0\.0\.0|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+)(:[0-9]+)?$",
+    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1|0\.0\.0\.0)(:[0-9]+)?$|^https://.*\.vercel\.app$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
 
-# Practical in-memory IP rate limiter
+# In-memory IP rate limiter (serverless compatible)
 class IPRateLimiter:
     def __init__(self, max_requests: int = 20, window_seconds: int = 60):
         self.max_requests = max_requests
@@ -33,7 +34,6 @@ class IPRateLimiter:
 
     def is_allowed(self, ip: str) -> bool:
         now = time.time()
-        # Clean timestamps older than window
         self.requests[ip] = [t for t in self.requests[ip] if now - t < self.window_seconds]
         if len(self.requests[ip]) >= self.max_requests:
             return False
@@ -66,22 +66,24 @@ class HealthResponse(BaseModel):
     ready: bool
 
 @app.get("/health", response_model=HealthResponse)
+@app.get("/api/health", response_model=HealthResponse)
 def health_check():
-    """Health check endpoint without leaking secrets or credentials."""
+    """Readiness probe without leaking secrets or making unnecessary external API calls."""
     is_ready = bool(settings.GEMINI_API_KEY)
+    v_store = "Supabase pgvector" if settings.is_supabase_configured else "ChromaDB (Local Fallback)"
     return HealthResponse(
         status="healthy",
-        version="1.0.0",
-        vector_store="ChromaDB (Persistent)",
+        version="1.1.0",
+        vector_store=v_store,
         ready=is_ready
     )
 
 @app.post("/api/chat", response_model=ChatResponse)
+@app.post("/chat", response_model=ChatResponse)
 async def chat(payload: ChatRequest, request: Request):
     """Chat endpoint for querying Ritheshwaran's portfolio."""
     # Rate limit check
     client_ip = request.client.host if request.client else "unknown"
-    # Respect X-Forwarded-For if behind a reverse proxy/load balancer
     forwarded_for = request.headers.get("x-forwarded-for")
     if forwarded_for:
         client_ip = forwarded_for.split(",")[0].strip()

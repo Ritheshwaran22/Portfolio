@@ -16,10 +16,24 @@ def test_chat_valid_request(client):
         assert data["sources"] == ["project_evalops.md"]
         assert data.get("error") is None
 
+def test_chat_alias_route(client):
+    with patch("backend.main.rag_service.answer_query") as mock_answer:
+        mock_answer.return_value = {
+            "answer": "Ritheshwaran is an AI engineer and developer.",
+            "sources": ["summary_and_bio.md"]
+        }
+        response = client.post(
+            "/chat",
+            json={"message": "Who is Ritheshwaran?"}
+        )
+        assert response.status_code == 200
+        data = response.json()
+        assert "Ritheshwaran" in data["answer"]
+
 def test_chat_internship_query(client):
     with patch("backend.main.rag_service.answer_query") as mock_answer:
         mock_answer.return_value = {
-            "answer": "Yes, Ritheshwaran interned as a Python Programming Intern at InternPe and Python Intern at Skiez Technologies.",
+            "answer": "Yes, Ritheshwaran completed internships as a Python Programming Intern at InternPe (Remote) in July 2026 and Python Intern at Skiez Technologies India Pvt. Ltd. (Chengalpattu, Tamil Nadu) in December 2023.",
             "sources": ["internships_and_experience.md"]
         }
         response = client.post(
@@ -47,6 +61,13 @@ def test_chat_blank_payload(client):
     )
     assert response.status_code == 422
 
+def test_chat_missing_message_field(client):
+    response = client.post(
+        "/api/chat",
+        json={"wrong_field": "hello"}
+    )
+    assert response.status_code == 422
+
 def test_chat_excessive_length(client):
     long_msg = "a" * 1500
     response = client.post(
@@ -63,3 +84,27 @@ def test_chat_rate_limiting(client):
         )
         assert response.status_code == 429
         assert "Rate limit exceeded" in response.json()["detail"]
+
+def test_chat_cors_preflight_and_origin(client):
+    # Test CORS preflight (OPTIONS)
+    response = client.options(
+        "/api/chat",
+        headers={
+            "Origin": "https://ritheshwaran-portfolio.vercel.app",
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "content-type"
+        }
+    )
+    assert response.status_code == 200
+    assert response.headers.get("access-control-allow-origin") == "https://ritheshwaran-portfolio.vercel.app"
+
+    # Test POST with Vercel preview domain regex match
+    with patch("backend.main.rag_service.answer_query") as mock_answer:
+        mock_answer.return_value = {"answer": "Hello!", "sources": []}
+        post_resp = client.post(
+            "/api/chat",
+            json={"message": "Hi"},
+            headers={"Origin": "https://preview-deploy-123.vercel.app"}
+        )
+        assert post_resp.status_code == 200
+        assert post_resp.headers.get("access-control-allow-origin") == "https://preview-deploy-123.vercel.app"

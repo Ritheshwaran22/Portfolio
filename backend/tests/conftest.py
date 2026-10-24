@@ -7,7 +7,8 @@ from fastapi.testclient import TestClient
 # Set test environment
 os.environ["GEMINI_API_KEY"] = "mock-test-key-12345"
 os.environ["GEMINI_MODEL"] = "gemini-2.5-flash"
-os.environ["GEMINI_EMBEDDING_MODEL"] = "text-embedding-004"
+os.environ["GEMINI_EMBEDDING_MODEL"] = "gemini-embedding-001"
+os.environ["EMBEDDING_DIMENSION"] = "768"
 
 @pytest.fixture(scope="session")
 def test_temp_dir():

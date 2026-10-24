@@ -18,8 +18,18 @@ class Settings:
     GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
     GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
     GEMINI_EMBEDDING_MODEL: str = os.getenv("GEMINI_EMBEDDING_MODEL", "gemini-embedding-001")
+    EMBEDDING_DIMENSION: int = int(os.getenv("EMBEDDING_DIMENSION", "768"))
 
-    # ChromaDB Vector Store Settings
+    # Supabase Vector Store Settings (PostgreSQL + pgvector)
+    SUPABASE_URL: str = os.getenv("SUPABASE_URL", "")
+    SUPABASE_SERVICE_ROLE_KEY: str = os.getenv("SUPABASE_SERVICE_ROLE_KEY", os.getenv("SUPABASE_KEY", ""))
+    SUPABASE_TABLE_NAME: str = os.getenv("SUPABASE_TABLE_NAME", "portfolio_knowledge_chunks")
+
+    @property
+    def is_supabase_configured(self) -> bool:
+        return bool(self.SUPABASE_URL and self.SUPABASE_SERVICE_ROLE_KEY)
+
+    # ChromaDB Vector Store Settings (Local fallback)
     CHROMA_PERSIST_DIR: str = os.getenv("CHROMA_PERSIST_DIR", str(DEFAULT_DATA_DIR))
     CHROMA_COLLECTION_NAME: str = os.getenv("CHROMA_COLLECTION_NAME", "portfolio_knowledge_base")
 

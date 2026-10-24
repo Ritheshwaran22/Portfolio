@@ -11,6 +11,6 @@
 3. **03 — Software Development (Core Engineering):** Developing practical web platforms, REST APIs, backend microservices, and database systems with Python, Django, FastAPI, React, and PostgreSQL.
 
 ## Internships & Work Experience
-- **Python Programming Intern — InternPe (July 2026):** Built a Tic-Tac-Toe CLI game and a rule-based chatbot using object-oriented Python, state evaluation, pattern matching, file I/O, PEP 8 standards, and Git.
-- **Python Intern — Skiez Technologies India Pvt. Ltd. (December 2023):** Developed modular Python scripts using OOP principles, data handling for .txt and .csv files, input validation, and defensive exception handling.
+- **Python Programming Intern — InternPe (Remote), July 2026:** Built a Tic-Tac-Toe CLI game and an automated rule-based chatbot using object-oriented Python, state evaluation logic, pattern matching, file I/O, PEP 8 standards, and Git.
+- **Python Intern — Skiez Technologies India Pvt. Ltd., Chengalpattu, Tamil Nadu, December 2023:** Developed modular Python scripts using OOP principles, data handling for .txt and .csv files, input validation, and defensive exception handling.
 - Actively open to AI Engineering, LLM Application Development, and Python Backend Developer internship and full-time opportunities.

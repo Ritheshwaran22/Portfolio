@@ -9,11 +9,21 @@ import {
   Clock,
   Sparkles,
   Check,
-  Cpu
+  Cpu,
+  SlidersHorizontal,
+  TrendingUp
 } from 'lucide-react';
 
 interface ProjectVisualProps {
-  type: 'evalops' | 'resume-agent' | 'hallucination-mirror' | 'sentiment-classifier' | 'foodflow' | 'file-organiser';
+  type:
+    | 'evalops'
+    | 'contextflow'
+    | 'resume-agent'
+    | 'hallucination-mirror'
+    | 'sentiment-classifier'
+    | 'stock-prediction'
+    | 'foodflow'
+    | 'file-organiser';
   featured?: boolean;
 }
 
@@ -112,6 +122,78 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ type, featured = f
             <span className="font-mono text-slate-500 uppercase tracking-wider text-[9px]">
               Illustrative Mockup
             </span>
+          </div>
+        </div>
+      );
+
+    case 'contextflow':
+      return (
+        <div className="w-full h-full flex flex-col justify-between bg-[#0a0c13] rounded-2xl border border-white/[0.08] p-4 sm:p-5 relative overflow-hidden font-mono text-xs select-none">
+          {/* Header Bar */}
+          <div className="flex items-center justify-between border-b border-white/[0.08] pb-3 mb-3">
+            <div className="flex items-center gap-2">
+              <SlidersHorizontal className="w-4 h-4 text-[#e5c17d]" />
+              <span className="text-white font-semibold tracking-wide">ContextFlow Pipeline</span>
+            </div>
+            <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#181c2c] border border-white/10 text-slate-300 font-medium">
+              FastAPI · Cross-Encoder
+            </span>
+          </div>
+
+          {/* Optimization Flow Preview */}
+          <div className="space-y-2 flex-1 mb-3">
+            <div className="grid grid-cols-3 gap-2">
+              <div className="bg-[#121522] rounded-lg p-2 border border-white/[0.05]">
+                <div className="text-[10px] text-slate-400">Retrieved</div>
+                <div className="text-sm font-bold text-white">10 Chunks</div>
+              </div>
+              <div className="bg-[#121522] rounded-lg p-2 border border-white/[0.05]">
+                <div className="text-[10px] text-slate-400">Pruned</div>
+                <div className="text-sm font-bold text-slate-400">6 Low-Signal</div>
+              </div>
+              <div className="bg-[#121522] rounded-lg p-2 border border-white/[0.05]">
+                <div className="text-[10px] text-slate-400">Sent to LLM</div>
+                <div className="text-sm font-bold text-[#e5c17d]">Top 4 Reranked</div>
+              </div>
+            </div>
+
+            <div className="space-y-1.5 text-[11px]">
+              <div className="flex items-center justify-between p-2 rounded-lg bg-[#111420] border border-emerald-500/20">
+                <div className="flex items-center gap-2 truncate pr-2">
+                  <span className="text-[#e5c17d] font-bold">#1</span>
+                  <span className="text-slate-200 truncate">chunk_04: direct_policy_match</span>
+                </div>
+                <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 font-semibold shrink-0">
+                  RETAINED
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between p-2 rounded-lg bg-[#111420] border border-emerald-500/20">
+                <div className="flex items-center gap-2 truncate pr-2">
+                  <span className="text-[#e5c17d] font-bold">#2</span>
+                  <span className="text-slate-200 truncate">chunk_07: architecture_spec</span>
+                </div>
+                <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 font-semibold shrink-0">
+                  RETAINED
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between p-2 rounded-lg bg-[#0e111a] border border-white/[0.04] opacity-75">
+                <div className="flex items-center gap-2 truncate pr-2">
+                  <span className="text-slate-500 font-bold">--</span>
+                  <span className="text-slate-400 line-through truncate">chunk_02: tangential_footer</span>
+                </div>
+                <span className="text-[10px] px-2 py-0.5 rounded bg-white/[0.05] text-slate-400 font-semibold shrink-0">
+                  PRUNED
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Footer */}
+          <div className="pt-2 border-t border-white/[0.06] flex items-center justify-between text-[10px] text-slate-500">
+            <span className="text-slate-300">Mitigates Lost-in-the-Middle Context Noise</span>
+            <span className="uppercase tracking-wider text-[9px]">Illustrative Mockup</span>
           </div>
         </div>
       );
@@ -269,6 +351,84 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ type, featured = f
           {/* Footer */}
           <div className="pt-2 border-t border-white/[0.06] flex items-center justify-between text-[10px] text-slate-500">
             <span>UCI Sentiment Dataset Architecture</span>
+            <span className="uppercase tracking-wider text-[9px]">Illustrative Mockup</span>
+          </div>
+        </div>
+      );
+
+    case 'stock-prediction':
+      return (
+        <div className="w-full h-full flex flex-col justify-between bg-[#0a0c13] rounded-2xl border border-white/[0.08] p-4 sm:p-5 relative overflow-hidden font-mono text-xs select-none">
+          {/* Header */}
+          <div className="flex items-center justify-between border-b border-white/[0.08] pb-3 mb-3">
+            <div className="flex items-center gap-2">
+              <TrendingUp className="w-4 h-4 text-[#e5c17d]" />
+              <span className="text-white font-semibold">BiLSTM Forecast View</span>
+            </div>
+            <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-[#181c2c] border border-white/10 text-slate-300 font-medium">
+              Streamlit · Keras
+            </span>
+          </div>
+
+          {/* Chart Preview */}
+          <div className="space-y-2.5 flex-1 mb-3">
+            <div className="p-3 rounded-xl bg-[#111420] border border-white/[0.05]">
+              <div className="flex items-center justify-between text-[10px] text-slate-400 mb-2">
+                <span>Actual vs. Predicted Trend</span>
+                <div className="flex items-center gap-3">
+                  <span className="flex items-center gap-1 text-slate-300">
+                    <span className="w-2 h-0.5 bg-slate-300 inline-block" /> Actual
+                  </span>
+                  <span className="flex items-center gap-1 text-[#e5c17d]">
+                    <span className="w-2 h-0.5 bg-[#e5c17d] inline-block" /> BiLSTM
+                  </span>
+                </div>
+              </div>
+
+              <svg
+                viewBox="0 0 260 88"
+                className="w-full h-22 overflow-visible"
+                role="img"
+                aria-label="Illustrative time series chart comparing actual and BiLSTM predicted price trends"
+              >
+                <line x1="0" y1="22" x2="260" y2="22" stroke="rgba(255,255,255,0.06)" strokeDasharray="3 3" />
+                <line x1="0" y1="48" x2="260" y2="48" stroke="rgba(255,255,255,0.06)" strokeDasharray="3 3" />
+                <line x1="0" y1="74" x2="260" y2="74" stroke="rgba(255,255,255,0.06)" strokeDasharray="3 3" />
+                <polyline
+                  fill="none"
+                  stroke="#94a3b8"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  points="6,66 38,58 72,62 104,44 138,49 170,32 204,36 238,20 254,16"
+                />
+                <polyline
+                  fill="none"
+                  stroke="#e5c17d"
+                  strokeWidth="2"
+                  strokeDasharray="4 3"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  points="6,68 38,60 72,59 104,47 138,45 170,34 204,33 238,22 254,18"
+                />
+              </svg>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2 text-[11px]">
+              <div className="p-2 rounded-lg bg-[#121522] border border-white/[0.05]">
+                <div className="text-[10px] text-slate-400">Data Source</div>
+                <div className="text-slate-200 font-semibold">yfinance OHLCV</div>
+              </div>
+              <div className="p-2 rounded-lg bg-[#121522] border border-white/[0.05]">
+                <div className="text-[10px] text-slate-400">Sequence Model</div>
+                <div className="text-[#e5c17d] font-semibold">Bidirectional LSTM</div>
+              </div>
+            </div>
+          </div>
+
+          {/* Footer */}
+          <div className="pt-2 border-t border-white/[0.06] flex items-center justify-between text-[10px] text-slate-500">
+            <span>Pandas · NumPy · Matplotlib</span>
             <span className="uppercase tracking-wider text-[9px]">Illustrative Mockup</span>
           </div>
         </div>

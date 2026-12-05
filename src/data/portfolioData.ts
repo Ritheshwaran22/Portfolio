@@ -19,7 +19,15 @@ export interface ProjectItem {
   githubUrl?: string;
   liveUrl?: string;
   featured?: boolean;
-  visualType: 'evalops' | 'resume-agent' | 'hallucination-mirror' | 'sentiment-classifier' | 'foodflow' | 'file-organiser';
+  visualType:
+    | 'evalops'
+    | 'contextflow'
+    | 'resume-agent'
+    | 'hallucination-mirror'
+    | 'sentiment-classifier'
+    | 'stock-prediction'
+    | 'foodflow'
+    | 'file-organiser';
   imageAlt: string;
   detailedInfo: {
     overview: string;
@@ -189,8 +197,31 @@ export const PROJECTS: ProjectItem[] = [
     }
   },
   {
-    id: "resume-agent",
+    id: "contextflow",
     number: "02",
+    title: "ContextFlow",
+    category: "AI Engineering · RAG Optimization",
+    description: "ContextFlow is a context optimization system designed to improve Retrieval-Augmented Generation (RAG) pipelines. It identifies and removes less relevant context before sending information to a language model using semantic relevance scoring and Cross-Encoder-based reranking to prioritize useful information and address the lost-in-the-middle problem.",
+    technologies: ["Python", "FastAPI", "Sentence Transformers", "Cross-Encoder", "RAG", "Pytest", "Ruff"],
+    visualType: "contextflow",
+    imageAlt: "ContextFlow RAG context optimization and Cross-Encoder reranking pipeline visual",
+    detailedInfo: {
+      overview: "A modular RAG context optimization service that filters noisy retrieved chunks and reranks high-value context before LLM generation, reducing prompt clutter and mitigating the lost-in-the-middle effect.",
+      verifiedCapabilities: [
+        "Semantic relevance-based context selection using Sentence Transformers",
+        "Cross-Encoder pairwise query-context scoring and high-precision reranking",
+        "Context pruning to remove low-signal chunks from existing RAG pipelines",
+        "FastAPI REST API integration with typed request and response schemas",
+        "Automated testing with Pytest and code quality checks with Ruff"
+      ],
+      scopeNotes: [
+        "Repository link will be published once made publicly available."
+      ]
+    }
+  },
+  {
+    id: "resume-agent",
+    number: "03",
     title: "Resume Agent",
     category: "AI Application · Full-Stack Development",
     description: "An AI-assisted resume application that analyzes candidate resumes against target job descriptions using Google ADK and Gemini. It provides structured feedback, qualification-overlap analysis, and interview preparation questions through a web interface.",
@@ -213,7 +244,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "neural-hallucination-mirror",
-    number: "03",
+    number: "04",
     title: "Neural Hallucination Mirror",
     category: "Computer Vision · Generative Studio",
     description: "An interactive, motion-responsive generative mirror that transforms real-time webcam video into evolving visual hallucinations using OpenCV, MediaPipe, optical flow advection, and neural person segmentation.",
@@ -233,7 +264,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "customer-review-sentiment-classifier",
-    number: "04",
+    number: "05",
     title: "Customer Review Sentiment Classifier",
     category: "Machine Learning · Natural Language Processing",
     description: "A machine learning project that classifies customer reviews as positive or negative using text preprocessing, TF-IDF feature extraction, and supervised machine-learning models.",
@@ -254,8 +285,32 @@ export const PROJECTS: ProjectItem[] = [
     }
   },
   {
+    id: "stock-market-price-prediction",
+    number: "06",
+    title: "Stock Market Price Prediction",
+    category: "Machine Learning · Time Series Forecasting",
+    description: "A machine learning project that analyzes historical stock market data and predicts stock price trends using a Bidirectional LSTM (BiLSTM) neural network. It processes historical financial data and visualizes predicted versus actual stock movements.",
+    technologies: ["Python", "Streamlit", "TensorFlow / Keras", "BiLSTM", "Pandas", "NumPy", "Matplotlib", "yfinance"],
+    visualType: "stock-prediction",
+    imageAlt: "Stock Market Price Prediction BiLSTM time series forecast and Streamlit visualization visual",
+    detailedInfo: {
+      overview: "A time-series forecasting application that retrieves historical market prices via yfinance, trains a Bidirectional LSTM (BiLSTM) sequence model in TensorFlow/Keras, and compares actual versus predicted price movements inside an interactive Streamlit interface.",
+      verifiedCapabilities: [
+        "Historical stock data retrieval and OHLCV preprocessing using yfinance, Pandas, and NumPy",
+        "Sequence window preparation for sequential stock price trend analysis",
+        "Bidirectional LSTM (BiLSTM) neural network modeling with TensorFlow / Keras",
+        "Actual versus predicted stock movement plotting using Matplotlib",
+        "Interactive Streamlit interface for exploring tickers, trends, and model forecasts"
+      ],
+      scopeNotes: [
+        "Designed for historical trend modeling and educational forecasting rather than live financial trading.",
+        "Repository link will be published once made publicly available."
+      ]
+    }
+  },
+  {
     id: "foodflow",
-    number: "05",
+    number: "07",
     title: "FoodFlow",
     category: "Full-Stack Development · Food Pre-Booking",
     description: "A food pre-booking and order management platform designed around a street-food business selling momos, waffles, and buns. The concept focuses on menu browsing, order customization, pickup scheduling, and reducing customer waiting time.",
@@ -279,7 +334,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: "smart-file-organiser",
-    number: "06",
+    number: "08",
     title: "Smart File Organiser",
     category: "Python · Automation",
     description: "A Python application that organizes files by identifying their types and moving them into appropriate folders according to predefined rules.",

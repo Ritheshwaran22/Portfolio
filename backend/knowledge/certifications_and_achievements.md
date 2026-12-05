@@ -12,9 +12,11 @@
 
 ## Professional & Practical Engineering Achievements
 1. **EvalOps:** Architected an end-to-end continuous LLM evaluation and regression testing framework that executes deterministic checks (JSON Schema, exact match, latency/token budgets) and automated release gates before model deployment.
-2. **Resume Agent:** Built a full-stack AI career assistant leveraging Google ADK and Gemini API with strict anti-hallucination prompting, PyMuPDF extraction, and Pydantic validation.
-3. **Neural Hallucination Mirror:** Developed a real-time computer vision generative studio combining dense optical flow, MediaPipe hand tracking, and person segmentation across five visual modes.
-4. **Professional Engineering Internships:**
+2. **ContextFlow:** Built a RAG context optimization system using semantic relevance scoring (Sentence Transformers), Cross-Encoder reranking, and FastAPI to prune low-relevance context and mitigate the lost-in-the-middle problem.
+3. **Resume Agent:** Built a full-stack AI career assistant leveraging Google ADK and Gemini API with strict anti-hallucination prompting, PyMuPDF extraction, and Pydantic validation.
+4. **Neural Hallucination Mirror:** Developed a real-time computer vision generative studio combining dense optical flow, MediaPipe hand tracking, and person segmentation across five visual modes.
+5. **Stock Market Price Prediction:** Built a Bidirectional LSTM (BiLSTM) time-series forecasting application with TensorFlow/Keras, `yfinance`, Matplotlib, and an interactive Streamlit interface.
+6. **Professional Engineering Internships:**
    - Completed Python Programming Internship at InternPe (Remote, July 2026), building CLI games and rule-based chatbots.
    - Completed Python Internship at Skiez Technologies India Pvt. Ltd. (Chengalpattu, Tamil Nadu, December 2023), engineering modular data parsing pipelines.
 

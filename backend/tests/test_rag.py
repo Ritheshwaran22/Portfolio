@@ -329,3 +329,52 @@ def test_rag_followup_history_expands_retrieval():
         retrieval_arg = service.retrieve.call_args[0][0]
         assert "EvalOps" in retrieval_arg
 
+
+def test_new_projects_in_knowledge_base():
+    docs = load_documents(KNOWLEDGE_DIR)
+    filenames = [d["source"] for d in docs]
+    assert "project_contextflow.md" in filenames
+    assert "project_stock_market_prediction.md" in filenames
+
+    contextflow_doc = next(d for d in docs if d["source"] == "project_contextflow.md")
+    assert "Cross-Encoder" in contextflow_doc["content"]
+    assert "lost-in-the-middle" in contextflow_doc["content"].lower()
+    assert "FastAPI" in contextflow_doc["content"]
+
+    stock_doc = next(d for d in docs if d["source"] == "project_stock_market_prediction.md")
+    assert "BiLSTM" in stock_doc["content"]
+    assert "yfinance" in stock_doc["content"]
+    assert "Streamlit" in stock_doc["content"]
+
+    overview_doc = next(d for d in docs if d["source"] == "projects_overview.md")
+    assert "1. **EvalOps**" in overview_doc["content"]
+    assert "2. **ContextFlow**" in overview_doc["content"]
+    assert "6. **Stock Market Price Prediction**" in overview_doc["content"]
+
+
+def test_rag_retrieves_contextflow_and_stock_prediction(test_temp_dir):
+    service = RAGService(persist_dir=test_temp_dir, collection_name="new_proj_fallback_col")
+
+    mock_gemini = MagicMock()
+    mock_emb_resp = MagicMock()
+    mock_emb_resp.embeddings = [MagicMock(values=[0.1] * 768)]
+    mock_gemini.models.embed_content.return_value = mock_emb_resp
+    service._gemini_client = mock_gemini
+    service._retrieve_chroma = MagicMock(return_value=([], []))
+
+    with patch.object(settings, "SUPABASE_URL", ""), \
+         patch.object(settings, "SUPABASE_SERVICE_ROLE_KEY", ""):
+        docs_cf, metas_cf = service.retrieve("What is the lost-in-the-middle problem in ContextFlow?")
+        assert any(m.get("source") == "project_contextflow.md" for m in metas_cf)
+        assert any("Cross-Encoder" in d for d in docs_cf)
+
+        docs_st, metas_st = service.retrieve("How does the BiLSTM stock prediction project work?")
+        assert any(m.get("source") == "project_stock_market_prediction.md" for m in metas_st)
+        assert any("yfinance" in d for d in docs_st)
+
+        docs_cmp, metas_cmp = service.retrieve("What is the difference between EvalOps and ContextFlow?")
+        cmp_sources = {m.get("source") for m in metas_cmp}
+        assert "project_evalops.md" in cmp_sources
+        assert "project_contextflow.md" in cmp_sources
+
+

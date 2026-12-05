@@ -19,10 +19,10 @@ interface ChatbotProps {
 
 const SUGGESTED_QUESTIONS = [
   "Tell me about EvalOps.",
+  "What is ContextFlow?",
+  "Explain his Stock Market Price Prediction project.",
   "What are Ritheshwaran's technical skills?",
-  "Explain the Resume Agent project.",
-  "What internships has he completed?",
-  "How can I contact him?"
+  "What internships has he completed?"
 ];
 
 export function Chatbot({ onNotify }: ChatbotProps) {

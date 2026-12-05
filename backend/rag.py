@@ -39,8 +39,8 @@ SYSTEM_INSTRUCTION = (
     "   - Python Intern — Skiez Technologies India Pvt. Ltd., Chengalpattu, Tamil Nadu, December 2023\n"
     "   Never state that Ritheshwaran lacks internship experience when the knowledge records exist.\n"
     "4. Professional Distinctions: Clearly differentiate between completed internships, featured/independent projects (EvalOps, Resume Agent, etc.), and academic studies.\n"
-    "5. Exact Details: When sharing links, email, or project names, copy them verbatim from the portfolio records (e.g., ritheshwaran22@gmail.com, https://github.com/Ritheshwaran22).\n"
-    "6. Truthfulness: If details on a topic are missing from the portfolio, clearly state that you don't have enough verified information and suggest exploring his projects or contacting him.\n\n"
+    "5. Exact Details: When sharing links, email, or project names, copy them verbatim from the portfolio records (e.g., ritheshwaran22@gmail.com, https://github.com/Ritheshwaran22). Never invent repository URLs, live demo links, accuracy scores, or benchmark metrics.\n"
+    "6. Truthfulness & Clarity: Explain technical concepts (such as RAG reranking, lost-in-the-middle, BiLSTM, or deterministic evaluation) clearly and in an interview-friendly way grounded in the portfolio. If specific details (like unpublished URLs or unmeasured metrics) are missing from the portfolio, state that transparently.\n\n"
     "ChatGPT-Style Structural Guidelines (CRITICAL):\n"
     "- High Readability: Structure every response with clean visual hierarchy using Markdown:\n"
     "  * Opening: Begin with a brief, clear introductory sentence or summary.\n"
@@ -53,13 +53,15 @@ SYSTEM_INSTRUCTION = (
 # Entity/topic routing rules to guarantee exact-match recall alongside vector search
 ENTITY_SOURCE_RULES: List[Tuple[Tuple[str, ...], str]] = [
     (("evalops", "eval ops", "release gate", "prompt drift"), "project_evalops.md"),
+    (("contextflow", "context flow", "cross-encoder", "cross encoder", "lost-in-the-middle", "lost in the middle", "context pruning", "rerank", "sentence transformer", "rag optimization", "rag pipeline", "focuses on rag", "rag"), "project_contextflow.md"),
     (("resume agent", "resume-agent", "google adk", "pymupdf", "fitz"), "project_resume_agent.md"),
     (("hallucination mirror", "neural hallucination", "optical flow", "mediapipe", "opencv", "liquid ink", "cosmic drift"), "project_neural_hallucination_mirror.md"),
-    (("sentiment", "tf-idf", "tfidf", "naive bayes", "linear svm", "review classifier"), "project_sentiment_classifier.md"),
-    (("foodflow", "stuff-and-puff", "stuff and puff", "momo", "waffle", "pre-booking"), "project_foodflow.md"),
+    (("sentiment", "tf-idf", "tfidf", "naive bayes", "linear svm", "review classifier", "customer classification"), "project_sentiment_classifier.md"),
+    (("stock", "stock market", "stock price", "bilstm", "bidirectional lstm", "lstm", "yfinance", "time series", "forecasting", "streamlit", "tensorflow", "keras"), "project_stock_market_prediction.md"),
+    (("foodflow", "food flow", "stuff-and-puff", "stuff and puff", "momo", "waffle", "pre-booking"), "project_foodflow.md"),
     (("smart file", "file organiser", "file organizer", "shutil", "pathlib"), "project_smart_file_organiser.md"),
-    (("all projects", "list projects", "what projects", "which projects", "his projects", "projects built", "projects has he"), "projects_overview.md"),
-    (("this chatbot", "this assistant", "rithesh's ai", "this portfolio", "this website", "this site", "how were you built"), "portfolio_website.md"),
+    (("all projects", "list projects", "what projects", "which projects", "his projects", "projects built", "projects has he", "focuses on rag", "difference between"), "projects_overview.md"),
+    (("this chatbot", "this assistant", "rithesh's ai", "this portfolio", "this website", "this site", "how were you built", "focuses on rag"), "portfolio_website.md"),
     (("intern", "internship", "internships", "experience", "work history", "internpe", "skiez"), "internships_and_experience.md"),
     (("skill", "skills", "tech stack", "technologies", "programming language", "frameworks", "databases"), "technical_skills.md"),
     (("education", "college", "university", "degree", "b.tech", "btech", "peri", "journey", "study"), "education_and_journey.md"),
@@ -76,8 +78,9 @@ GREETING_PATTERNS = {
 
 FOLLOWUP_MARKERS = (
     "it", "its", "this", "that", "those", "them", "they", "he", "his",
-    "more", "details", "elaborate", "explain further", "tell me more",
-    "tech stack", "technologies", "github", "link", "first one", "second one",
+    "more", "details", "elaborate", "explain", "example", "why", "choose", "chose",
+    "previous", "earlier", "above", "tech stack", "technologies", "github", "link",
+    "first one", "second one", "difference", "compare",
 )
 
 STOPWORDS = {
@@ -86,6 +89,15 @@ STOPWORDS = {
     "on", "or", "tell", "that", "the", "this", "to", "what", "which", "who",
     "with", "you", "your", "about", "can", "could", "give", "know", "please",
 }
+
+
+EXACT_WORD_KEYWORDS = {"rag", "peri", "lstm", "bio"}
+
+
+def _keyword_matches(keyword: str, query_lower: str) -> bool:
+    if keyword in EXACT_WORD_KEYWORDS:
+        return bool(re.search(rf"\b{re.escape(keyword)}\b", query_lower))
+    return keyword in query_lower
 
 
 def _tokenize(text: str) -> List[str]:
@@ -264,7 +276,7 @@ class RAGService:
         # Matched entity target sources
         matched_sources = set()
         for keywords, target_source in ENTITY_SOURCE_RULES:
-            if any(kw in query_lower for kw in keywords):
+            if any(_keyword_matches(kw, query_lower) for kw in keywords):
                 matched_sources.add(target_source)
 
         scored: List[Tuple[float, int]] = []
@@ -324,7 +336,7 @@ class RAGService:
         needed_sources: List[str] = []
 
         for keywords, target_source in ENTITY_SOURCE_RULES:
-            if any(kw in query_lower for kw in keywords) and target_source not in existing_sources:
+            if any(_keyword_matches(kw, query_lower) for kw in keywords) and target_source not in existing_sources:
                 if target_source not in needed_sources:
                     needed_sources.append(target_source)
 
@@ -411,16 +423,24 @@ class RAGService:
         if not needs_context:
             return user_message
 
-        # Grab last 1-2 user messages from history for topic continuity
+        # Grab last 2 user messages and latest assistant snippet from history for topic continuity
         recent_user_msgs = [
             item.get("text", "").strip()
-            for item in history[-4:]
+            for item in history[-6:]
             if item.get("sender") == "user" and item.get("text", "").strip()
         ]
-        if not recent_user_msgs:
+        recent_assistant_msgs = [
+            item.get("text", "").strip()
+            for item in history[-4:]
+            if item.get("sender") == "assistant" and item.get("text", "").strip()
+        ]
+        if not recent_user_msgs and not recent_assistant_msgs:
             return user_message
 
-        return f"{recent_user_msgs[-1]} {user_message}"
+        context_parts = recent_user_msgs[-2:]
+        if recent_assistant_msgs:
+            context_parts.append(recent_assistant_msgs[-1][:200])
+        return " ".join(context_parts) + f" {user_message}"
 
     def _handle_greeting(self, user_message: str) -> Optional[Dict[str, Any]]:
         """Respond cleanly to simple greetings or gratitude without triggering empty-context errors."""

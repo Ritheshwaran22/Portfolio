@@ -114,23 +114,23 @@ export function Chatbot({ onNotify }: ChatbotProps) {
   return (
     <>
       {/* Floating Chat Trigger Button */}
-      <div className="fixed bottom-6 right-6 z-40">
+      <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40">
         <motion.button
           onClick={() => setIsOpen(!isOpen)}
           aria-expanded={isOpen}
           aria-label={isOpen ? "Close AI chat assistant" : "Chat with my AI Portfolio Assistant"}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="relative group flex items-center gap-2.5 px-4 py-3 rounded-full bg-gradient-to-r from-[#171a26] via-[#1b1f2e] to-[#252014] text-slate-100 border border-[#e5c17d]/40 shadow-[0_8px_30px_rgba(0,0,0,0.6)] hover:border-[#e5c17d] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#e5c17d] focus:ring-offset-2 focus:ring-offset-[#060709]"
+          className="relative group flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-gradient-to-r from-[#171a26] via-[#1b1f2e] to-[#252014] text-slate-100 border border-[#e5c17d]/40 shadow-[0_8px_30px_rgba(0,0,0,0.6)] hover:border-[#e5c17d] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-[#e5c17d] focus:ring-offset-2 focus:ring-offset-[#060709]"
         >
           {/* Animated Gold Glow Aura */}
           <div className="absolute -inset-0.5 rounded-full bg-gradient-to-r from-[#e5c17d]/30 to-amber-600/20 blur opacity-60 group-hover:opacity-100 transition duration-500 pointer-events-none" />
 
-          <div className="relative flex items-center justify-center w-7 h-7 rounded-full bg-[#e5c17d]/15 text-[#e5c17d]">
-            {isOpen ? <X className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
+          <div className="relative flex items-center justify-center w-6 h-6 rounded-full bg-[#e5c17d]/15 text-[#e5c17d]">
+            {isOpen ? <X className="w-3.5 h-3.5" /> : <Bot className="w-3.5 h-3.5" />}
           </div>
 
-          <span className="relative text-xs sm:text-sm font-semibold tracking-wide text-slate-200 group-hover:text-white transition-colors">
+          <span className="relative text-xs font-semibold tracking-wide text-slate-200 group-hover:text-white transition-colors">
             {isOpen ? "Close" : "Rithesh's AI"}
           </span>
         </motion.button>
@@ -147,19 +147,19 @@ export function Chatbot({ onNotify }: ChatbotProps) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.96 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
-            className="fixed bottom-18 sm:bottom-20 right-3 sm:right-6 z-40 w-[calc(100vw-1.5rem)] sm:w-[420px] md:w-[450px] h-[520px] sm:h-[580px] max-h-[calc(100dvh-5rem)] flex flex-col bg-[#0c0e15]/95 backdrop-blur-xl border border-white/[0.12] rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.85)] overflow-hidden"
+            className="fixed bottom-[4.25rem] sm:bottom-[4.5rem] right-3 sm:right-5 z-40 w-[calc(100vw-1.5rem)] sm:w-[355px] md:w-[370px] h-[400px] sm:h-[430px] max-h-[calc(100dvh-9rem)] flex flex-col bg-[#0c0e15]/95 backdrop-blur-xl border border-white/[0.12] rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.85)] overflow-hidden"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.08] bg-[#10131d]/90">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[#e5c17d]/15 border border-[#e5c17d]/30 flex items-center justify-center text-[#e5c17d] shadow-sm">
+            <div className="flex items-center justify-between px-3.5 py-2.5 border-b border-white/[0.08] bg-[#10131d]/90">
+              <div className="flex items-center gap-2">
+                <div className="w-7 h-7 rounded-lg bg-[#e5c17d]/15 border border-[#e5c17d]/30 flex items-center justify-center text-[#e5c17d] shadow-sm">
                   <Sparkles className="w-3.5 h-3.5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-slate-100 font-display">
+                  <h3 className="text-xs sm:text-sm font-semibold text-slate-100 font-display leading-tight">
                     Rithesh's AI
                   </h3>
-                  <p className="text-[10px] text-slate-400">Portfolio & Technical Assistant</p>
+                  <p className="text-[10px] text-slate-400 leading-tight">Portfolio & Technical Assistant</p>
                 </div>
               </div>
 
@@ -173,7 +173,7 @@ export function Chatbot({ onNotify }: ChatbotProps) {
             </div>
 
             {/* Message Thread */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-4 text-xs sm:text-sm">
+            <div className="flex-1 overflow-y-auto p-3 space-y-3 text-xs">
               {messages.map((msg) => (
                 <div
                   key={msg.id}
@@ -186,7 +186,7 @@ export function Chatbot({ onNotify }: ChatbotProps) {
                       </div>
                     )}
                     <div
-                      className={`rounded-2xl px-4 py-3 leading-relaxed ${
+                      className={`rounded-2xl px-3.5 py-2.5 leading-relaxed ${
                         msg.sender === 'user'
                           ? 'max-w-[85%] bg-[#e5c17d]/20 text-[#faeed1] border border-[#e5c17d]/35 rounded-br-sm'
                           : msg.isError
@@ -302,7 +302,7 @@ export function Chatbot({ onNotify }: ChatbotProps) {
             </div>
 
             {/* Input Bar */}
-            <div className="p-3 border-t border-white/[0.08] bg-[#10131d]/90">
+            <div className="p-2.5 border-t border-white/[0.08] bg-[#10131d]/90">
               <div className="relative flex items-center">
                 <input
                   ref={inputRef}
@@ -311,15 +311,15 @@ export function Chatbot({ onNotify }: ChatbotProps) {
                   onChange={(e) => setInputMessage(e.target.value)}
                   onKeyDown={handleKeyDown}
                   disabled={isLoading}
-                  placeholder="Ask a question about Ritheshwaran's portfolio..."
+                  placeholder="Ask about Ritheshwaran's portfolio..."
                   aria-label="Ask a question to the AI assistant"
-                  className="w-full bg-[#161a29] text-slate-100 placeholder:text-slate-500 text-xs sm:text-sm rounded-xl pl-3.5 pr-10 py-2.5 border border-white/[0.1] focus:border-[#e5c17d] focus:outline-none focus:ring-1 focus:ring-[#e5c17d] transition-all disabled:opacity-50"
+                  className="w-full bg-[#161a29] text-slate-100 placeholder:text-slate-500 text-xs rounded-xl pl-3 pr-9 py-2 border border-white/[0.1] focus:border-[#e5c17d] focus:outline-none focus:ring-1 focus:ring-[#e5c17d] transition-all disabled:opacity-50"
                 />
                 <button
                   onClick={() => handleSend()}
                   disabled={!inputMessage.trim() || isLoading}
                   aria-label="Send message"
-                  className="absolute right-1.5 p-2 rounded-lg bg-[#e5c17d] hover:bg-[#f3d498] text-[#060709] disabled:opacity-30 disabled:cursor-not-allowed transition-all focus:outline-none focus:ring-2 focus:ring-[#e5c17d]"
+                  className="absolute right-1.5 p-1.5 rounded-lg bg-[#e5c17d] hover:bg-[#f3d498] text-[#060709] disabled:opacity-30 disabled:cursor-not-allowed transition-all focus:outline-none focus:ring-2 focus:ring-[#e5c17d]"
                 >
                   <Send className="w-3.5 h-3.5" />
                 </button>

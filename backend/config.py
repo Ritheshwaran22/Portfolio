@@ -44,7 +44,7 @@ class Settings:
     # RAG Settings
     CHUNK_SIZE: int = int(os.getenv("CHUNK_SIZE", "500"))
     CHUNK_OVERLAP: int = int(os.getenv("CHUNK_OVERLAP", "100"))
-    TOP_K: int = int(os.getenv("TOP_K", "4"))
+    TOP_K: int = int(os.getenv("TOP_K", "6"))
 
     # CORS Settings
     FRONTEND_ORIGINS_RAW: str = os.getenv(

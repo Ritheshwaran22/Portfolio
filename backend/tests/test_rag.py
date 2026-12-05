@@ -268,3 +268,64 @@ def test_embedding_768_dimensional_config():
     assert rag_kwargs["contents"] == "What is Ritheshwaran's background?"
     assert isinstance(rag_kwargs["config"], types.EmbedContentConfig)
     assert rag_kwargs["config"].output_dimensionality == 768
+
+
+def test_chunk_text_preserves_markdown_newlines():
+    md_doc = "\n".join([f"- **Item {i}:** " + " ".join(["detail"] * 12) for i in range(10)])
+    chunks = chunk_text(md_doc, chunk_size=50, overlap=15)
+    assert len(chunks) > 1
+    assert "\n" in chunks[0]
+
+
+def test_rag_chroma_dimension_mismatch_falls_back_to_local_knowledge(test_temp_dir):
+    service = RAGService(persist_dir=test_temp_dir, collection_name="dim_mismatch_col")
+
+    mock_gemini = MagicMock()
+    mock_emb_resp = MagicMock()
+    mock_emb_resp.embeddings = [MagicMock(values=[0.1] * 768)]
+    mock_gemini.models.embed_content.return_value = mock_emb_resp
+    service._gemini_client = mock_gemini
+
+    # Simulate Chroma throwing dimension mismatch InvalidArgumentError
+    service._retrieve_chroma = MagicMock(return_value=([], []))
+
+    with patch.object(settings, "SUPABASE_URL", ""), \
+         patch.object(settings, "SUPABASE_SERVICE_ROLE_KEY", ""):
+        docs, metas = service.retrieve("Tell me about EvalOps")
+        assert len(docs) >= 1
+        assert any("EvalOps" in d for d in docs)
+        assert any(m.get("source") == "project_evalops.md" for m in metas)
+
+
+def test_rag_greeting_response():
+    service = RAGService()
+    service.retrieve = MagicMock(return_value=([], []))
+    with patch.object(settings, "GEMINI_API_KEY", "mock-key"):
+        res = service.answer_query("hi")
+        assert "Rithesh's AI" in res["answer"]
+        assert res.get("error") is None
+
+
+def test_rag_followup_history_expands_retrieval():
+    service = RAGService()
+    service.retrieve = MagicMock(return_value=(
+        ["EvalOps uses Python, FastAPI, Next.js, PostgreSQL, Docker, CI/CD."],
+        [{"source": "project_evalops.md", "section": "projects"}]
+    ))
+
+    mock_client = MagicMock()
+    mock_resp = MagicMock()
+    mock_resp.text = "EvalOps uses Python, FastAPI, Next.js, PostgreSQL, Docker, and CI/CD."
+    mock_client.models.generate_content.return_value = mock_resp
+    service._gemini_client = mock_client
+
+    history = [
+        {"sender": "user", "text": "Tell me about EvalOps"},
+        {"sender": "assistant", "text": "EvalOps is an LLM evaluation platform."}
+    ]
+    with patch.object(settings, "GEMINI_API_KEY", "mock-key"):
+        res = service.answer_query("What tech stack does it use?", history=history)
+        assert "FastAPI" in res["answer"]
+        retrieval_arg = service.retrieve.call_args[0][0]
+        assert "EvalOps" in retrieval_arg
+

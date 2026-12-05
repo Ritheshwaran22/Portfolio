@@ -3,6 +3,11 @@
  * Handles HTTP communication with the FastAPI RAG backend
  */
 
+export interface ChatHistoryTurn {
+  sender: 'user' | 'assistant';
+  text: string;
+}
+
 export interface ChatResponse {
   answer: string;
   sources: string[];
@@ -44,11 +49,22 @@ export async function checkBackendHealth(): Promise<HealthResponse> {
 /**
  * Send user query to the RAG backend endpoint (/api/chat)
  */
-export async function sendChatMessage(message: string): Promise<ChatResponse> {
+export async function sendChatMessage(
+  message: string,
+  history: ChatHistoryTurn[] = []
+): Promise<ChatResponse> {
   const trimmed = message.trim();
   if (!trimmed) {
     throw new Error('Message cannot be empty');
   }
+
+  const recentHistory = history
+    .filter((turn) => turn.text.trim().length > 0)
+    .slice(-6)
+    .map((turn) => ({
+      sender: turn.sender,
+      text: turn.text.slice(0, 8000),
+    }));
 
   const response = await fetch(`${API_BASE_URL}/api/chat`, {
     method: 'POST',
@@ -56,7 +72,10 @@ export async function sendChatMessage(message: string): Promise<ChatResponse> {
       'Content-Type': 'application/json',
       'Accept': 'application/json',
     },
-    body: JSON.stringify({ message: trimmed }),
+    body: JSON.stringify({
+      message: trimmed,
+      history: recentHistory,
+    }),
   });
 
   if (!response.ok) {

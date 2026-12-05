@@ -108,3 +108,27 @@ def test_chat_cors_preflight_and_origin(client):
         )
         assert post_resp.status_code == 200
         assert post_resp.headers.get("access-control-allow-origin") == "https://preview-deploy-123.vercel.app"
+
+
+def test_chat_with_history(client):
+    with patch("backend.main.rag_service.answer_query") as mock_answer:
+        mock_answer.return_value = {
+            "answer": "EvalOps uses FastAPI, Next.js, and PostgreSQL.",
+            "sources": ["project_evalops.md"]
+        }
+        response = client.post(
+            "/api/chat",
+            json={
+                "message": "What tech stack does it use?",
+                "history": [
+                    {"sender": "user", "text": "Tell me about EvalOps"},
+                    {"sender": "assistant", "text": "EvalOps is an LLM evaluation framework."}
+                ]
+            }
+        )
+        assert response.status_code == 200
+        data = response.json()
+        assert "FastAPI" in data["answer"]
+        mock_answer.assert_called_once()
+        _, kwargs = mock_answer.call_args
+        assert len(kwargs["history"]) == 2

@@ -39,22 +39,59 @@ def clean_text(text: str) -> str:
     return "\n".join(cleaned_lines).strip()
 
 def chunk_text(text: str, chunk_size: int = 500, overlap: int = 100) -> List[str]:
-    """Split text into overlapping chunks by words."""
-    words = text.split()
-    if not words:
+    """Split text into overlapping chunks while preserving Markdown structure."""
+    stripped = text.strip()
+    if not stripped:
         return []
+
+    words = stripped.split()
     if len(words) <= chunk_size:
-        return [" ".join(words)]
-    
+        return [stripped]
+
+    # Single-line or unbroken text: word-window chunking with exact overlap
+    if "\n" not in stripped:
+        chunks = []
+        start = 0
+        while start < len(words):
+            end = min(start + chunk_size, len(words))
+            chunks.append(" ".join(words[start:end]))
+            if end >= len(words):
+                break
+            start += max(1, chunk_size - overlap)
+        return chunks
+
+    # Multi-line Markdown: group lines/paragraphs up to chunk_size words
+    lines = stripped.splitlines()
     chunks = []
-    start = 0
-    while start < len(words):
-        end = min(start + chunk_size, len(words))
-        chunk = " ".join(words[start:end])
-        chunks.append(chunk)
-        if end >= len(words):
-            break
-        start += (chunk_size - overlap)
+    current_lines: List[str] = []
+    current_words = 0
+
+    for line in lines:
+        line_words = len(line.split())
+        if current_lines and current_words + line_words > chunk_size:
+            chunks.append("\n".join(current_lines).strip())
+            # Carry trailing lines up to `overlap` words for continuity
+            overlap_lines: List[str] = []
+            overlap_words = 0
+            for prev_line in reversed(current_lines):
+                pw = len(prev_line.split())
+                if overlap_words + pw > overlap and overlap_lines:
+                    break
+                overlap_lines.insert(0, prev_line)
+                overlap_words += pw
+                if overlap_words >= overlap:
+                    break
+            current_lines = overlap_lines
+            current_words = overlap_words
+
+        current_lines.append(line)
+        current_words += line_words
+
+    if current_lines:
+        final_chunk = "\n".join(current_lines).strip()
+        if final_chunk:
+            chunks.append(final_chunk)
+
     return chunks
 
 def load_documents(knowledge_dir: Path) -> List[Dict[str, Any]]:
@@ -93,7 +130,10 @@ def generate_embeddings_batch(
     """Generate vector embeddings for a list of texts using Gemini API."""
     model_name = model or settings.GEMINI_EMBEDDING_MODEL
     dim = output_dimensionality if output_dimensionality is not None else settings.EMBEDDING_DIMENSION
-    config = types.EmbedContentConfig(output_dimensionality=dim)
+    config = types.EmbedContentConfig(
+        output_dimensionality=dim,
+        task_type="RETRIEVAL_DOCUMENT"
+    )
     embeddings = []
     # Process in batches of 10 to stay safely within rate and payload limits
     batch_size = 10

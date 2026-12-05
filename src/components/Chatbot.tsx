@@ -70,7 +70,11 @@ export function Chatbot({ onNotify }: ChatbotProps) {
     setLastFailedMessage(null);
 
     try {
-      const data = await sendChatMessage(text);
+      const recentHistory = messages
+        .filter((m) => m.id !== 'welcome' && !m.isError)
+        .slice(-6)
+        .map((m) => ({ sender: m.sender, text: m.text }));
+      const data = await sendChatMessage(text, recentHistory);
       const assistantMsg: ChatMessage = {
         id: `asst-${Date.now()}`,
         sender: 'assistant',

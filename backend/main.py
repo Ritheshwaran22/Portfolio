@@ -1,6 +1,6 @@
 import time
 from collections import defaultdict
-from typing import List, Optional
+from typing import List, Literal, Optional
 from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
@@ -46,12 +46,22 @@ rate_limiter = IPRateLimiter(
 )
 
 # Request & Response Schemas
+class ChatHistoryItem(BaseModel):
+    sender: Literal["user", "assistant"]
+    text: str = Field(..., min_length=1, max_length=8000)
+
+
 class ChatRequest(BaseModel):
     message: str = Field(
         ...,
         min_length=1,
         max_length=1000,
         description="User question for the portfolio AI assistant"
+    )
+    history: List[ChatHistoryItem] = Field(
+        default_factory=list,
+        max_length=12,
+        description="Optional recent conversation turns for follow-up context"
     )
 
 class ChatResponse(BaseModel):
@@ -103,7 +113,14 @@ async def chat(payload: ChatRequest, request: Request):
         )
 
     try:
-        result = rag_service.answer_query(user_query)
+        history_payload = [
+            {"sender": item.sender, "text": item.text}
+            for item in payload.history[-6:]
+        ]
+        if history_payload:
+            result = rag_service.answer_query(user_query, history=history_payload)
+        else:
+            result = rag_service.answer_query(user_query)
         return ChatResponse(
             answer=result["answer"],
             sources=result.get("sources", []),

@@ -4,8 +4,8 @@
 - **Title**: Stock Market Price Prediction
 - **Category**: Machine Learning · Time Series Forecasting
 - **Tagline**: Machine learning and deep learning application that analyzes historical stock market data and predicts stock price trends using a Bidirectional LSTM (BiLSTM) neural network with interactive Streamlit visualization.
+- **GitHub Repository**: https://github.com/Ritheshwaran22/Stock-Price-Prediction
 - **Technologies Used**: Python, Streamlit, TensorFlow / Keras, BiLSTM, Pandas, NumPy, Matplotlib, yfinance
-- **Repository Status**: Repository link is not yet publicly linked on the portfolio.
 
 ## Purpose & Problem Solved
 Financial stock prices form noisy, non-linear sequential time series where single-point snapshots miss temporal momentum and multi-day trend patterns. This project fetches historical stock market data, models temporal dependencies using a Bidirectional LSTM neural network, and gives users an interactive visual comparison of actual versus predicted price movements.
@@ -38,4 +38,4 @@ Financial stock prices form noisy, non-linear sequential time series where singl
 
 ## Scope & Limitations
 - Built as a machine learning time-series forecasting and visualization project for historical trend analysis, not for live automated trading or financial investment advice.
-- Specific ticker accuracy scores, RMSE/MAE error numbers, and a live deployment or GitHub repository URL are not published in the portfolio records.
+- Specific ticker accuracy scores, RMSE/MAE error numbers, and a live deployment URL are not published in the portfolio records.

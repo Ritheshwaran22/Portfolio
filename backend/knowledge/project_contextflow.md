@@ -4,8 +4,8 @@
 - **Title**: ContextFlow
 - **Category**: AI Engineering · RAG Optimization
 - **Tagline**: Context optimization system for Retrieval-Augmented Generation (RAG) pipelines that scores, reranks, and prunes retrieved context before LLM generation.
+- **GitHub Repository**: https://github.com/Ritheshwaran22/ContextFlow
 - **Technologies Used**: Python, FastAPI, Sentence Transformers, Cross-Encoder, RAG, Pytest, Ruff
-- **Repository Status**: Repository link is not yet publicly linked on the portfolio.
 
 ## Purpose & Problem Solved
 Standard vector search in RAG pipelines often returns noisy, redundant, or marginally relevant chunks alongside useful ones. Sending all retrieved chunks indiscriminately to a language model causes two issues:
@@ -42,4 +42,4 @@ Ritheshwaran built ContextFlow to sit between retrieval and generation in a RAG 
 
 ## Scope & Limitations
 - ContextFlow is a context-optimization and reranking module for RAG pipelines rather than a standalone vector database or end-user chat UI.
-- Exact latency benchmarks, dataset accuracy percentages, and a public GitHub/deployment URL are not claimed because they are not published in the portfolio records.
+- Exact latency benchmarks and dataset accuracy percentages are not claimed because they are not published in the portfolio records.

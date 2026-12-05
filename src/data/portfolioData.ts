@@ -203,6 +203,7 @@ export const PROJECTS: ProjectItem[] = [
     category: "AI Engineering · RAG Optimization",
     description: "ContextFlow is a context optimization system designed to improve Retrieval-Augmented Generation (RAG) pipelines. It identifies and removes less relevant context before sending information to a language model using semantic relevance scoring and Cross-Encoder-based reranking to prioritize useful information and address the lost-in-the-middle problem.",
     technologies: ["Python", "FastAPI", "Sentence Transformers", "Cross-Encoder", "RAG", "Pytest", "Ruff"],
+    githubUrl: "https://github.com/Ritheshwaran22/ContextFlow",
     visualType: "contextflow",
     imageAlt: "ContextFlow RAG context optimization and Cross-Encoder reranking pipeline visual",
     detailedInfo: {
@@ -213,9 +214,6 @@ export const PROJECTS: ProjectItem[] = [
         "Context pruning to remove low-signal chunks from existing RAG pipelines",
         "FastAPI REST API integration with typed request and response schemas",
         "Automated testing with Pytest and code quality checks with Ruff"
-      ],
-      scopeNotes: [
-        "Repository link will be published once made publicly available."
       ]
     }
   },
@@ -291,6 +289,7 @@ export const PROJECTS: ProjectItem[] = [
     category: "Machine Learning · Time Series Forecasting",
     description: "A machine learning project that analyzes historical stock market data and predicts stock price trends using a Bidirectional LSTM (BiLSTM) neural network. It processes historical financial data and visualizes predicted versus actual stock movements.",
     technologies: ["Python", "Streamlit", "TensorFlow / Keras", "BiLSTM", "Pandas", "NumPy", "Matplotlib", "yfinance"],
+    githubUrl: "https://github.com/Ritheshwaran22/Stock-Price-Prediction",
     visualType: "stock-prediction",
     imageAlt: "Stock Market Price Prediction BiLSTM time series forecast and Streamlit visualization visual",
     detailedInfo: {
@@ -303,8 +302,7 @@ export const PROJECTS: ProjectItem[] = [
         "Interactive Streamlit interface for exploring tickers, trends, and model forecasts"
       ],
       scopeNotes: [
-        "Designed for historical trend modeling and educational forecasting rather than live financial trading.",
-        "Repository link will be published once made publicly available."
+        "Designed for historical trend modeling and educational forecasting rather than live financial trading."
       ]
     }
   },

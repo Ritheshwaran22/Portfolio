@@ -10,6 +10,7 @@ Ritheshwaran M. has built eight portfolio projects spanning AI engineering, LLM 
 2. **ContextFlow** (AI Engineering · RAG Optimization)
    - **Summary**: Context optimization system for Retrieval-Augmented Generation (RAG) pipelines that uses semantic relevance scoring (Sentence Transformers) and Cross-Encoder reranking to prune low-relevance chunks and mitigate the lost-in-the-middle problem before LLM generation.
    - **Technologies**: Python, FastAPI, Sentence Transformers, Cross-Encoder, RAG, Pytest, Ruff.
+   - **GitHub**: https://github.com/Ritheshwaran22/ContextFlow
 
 3. **Resume Agent** (AI Application · Full-Stack Development)
    - **Summary**: Full-stack AI resume assistant that analyzes candidate resumes against target job descriptions using Google ADK and Gemini API with strict anti-hallucination prompting, PyMuPDF PDF extraction, Pydantic validation, interview prep questions, and a 4-week learning roadmap.
@@ -29,6 +30,7 @@ Ritheshwaran M. has built eight portfolio projects spanning AI engineering, LLM 
 6. **Stock Market Price Prediction** (Machine Learning · Time Series Forecasting)
    - **Summary**: Machine learning project that retrieves historical stock market data with `yfinance`, models sequential price trends with a TensorFlow/Keras Bidirectional LSTM (BiLSTM) neural network, and visualizes actual versus predicted stock movements in an interactive Streamlit app.
    - **Technologies**: Python, Streamlit, TensorFlow / Keras, BiLSTM, Pandas, NumPy, Matplotlib, yfinance.
+   - **GitHub**: https://github.com/Ritheshwaran22/Stock-Price-Prediction
 
 7. **FoodFlow** (Full-Stack Development · Food Pre-Booking)
    - **Summary**: Street-food pre-booking and order management platform (underlying repository: `Stuff-and-Puff`) for momos, waffles, and savory buns, featuring menu customization, pickup-slot scheduling, and an admin/kitchen dashboard.

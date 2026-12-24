@@ -174,11 +174,13 @@ export default function ChatbotPanel({ isOpen, onClose, onNotify }: ChatbotPanel
     const el = threadRef.current;
     if (!el) return;
     requestAnimationFrame(() => {
-      const asstNodes = el.querySelectorAll('[data-sender="assistant"]');
-      const lastAsst = asstNodes[asstNodes.length - 1] as HTMLElement | undefined;
-      if (lastAsst) {
-        el.scrollTop = Math.max(0, lastAsst.offsetTop - 8);
-      }
+      requestAnimationFrame(() => {
+        const asstNodes = el.querySelectorAll('[data-sender="assistant"]');
+        const lastAsst = asstNodes[asstNodes.length - 1] as HTMLElement | undefined;
+        if (lastAsst) {
+          el.scrollTop = Math.max(0, lastAsst.offsetTop - 8);
+        }
+      });
     });
   };
 
@@ -434,10 +436,15 @@ export default function ChatbotPanel({ isOpen, onClose, onNotify }: ChatbotPanel
       {/* Message Thread */}
       <div
         ref={threadRef}
-        className="flex-1 overflow-y-auto overscroll-contain p-3 space-y-3 text-xs"
+        className="flex-1 overflow-y-auto overscroll-contain p-3 space-y-3 text-xs relative"
       >
         {messages.map((msg) => (
-          <MessageItem key={msg.id} msg={msg} />
+          <div
+            key={msg.id}
+            className={msg.isStreaming ? 'min-h-[calc(100%-0.5rem)]' : undefined}
+          >
+            <MessageItem msg={msg} />
+          </div>
         ))}
 
         {/* Thinking / First-Token Indicator */}

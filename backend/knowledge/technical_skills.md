@@ -1,52 +1,10 @@
 # Technical Skills & Technologies
 
-Ritheshwaran's technical skills are grouped into eight core categories:
+Ritheshwaran's technical skills are organized into six categories matching his projects and coursework:
 
-1. **Programming Languages:**
-   - Python
-   - SQL
-   - JavaScript
-
-2. **AI & LLM Engineering:**
-   - LLM APIs (Google Gemini, OpenAI, Claude API architectures)
-   - Retrieval-Augmented Generation (RAG)
-   - LLM Evaluation & Regression Testing
-   - Deterministic Testing
-   - Prompt Drift Detection
-
-3. **Machine Learning & NLP:**
-   - PyTorch
-   - Scikit-learn
-   - Natural Language Processing (NLP)
-   - Text Classification
-   - TF-IDF Feature Extraction
-   - Sentiment Analysis
-   - Model Evaluation & Cross-Validation
-
-4. **Backend Development:**
-   - Django
-   - Django REST Framework (DRF)
-   - FastAPI
-   - Flask
-   - RESTful APIs
-   - JWT Authentication
-
-5. **Computer Vision:**
-   - OpenCV
-   - MediaPipe (FaceMesh, Hand Landmarker, Pose Estimation)
-
-6. **Data Processing:**
-   - Pandas
-   - NumPy
-   - Matplotlib
-
-7. **Databases:**
-   - PostgreSQL
-   - MySQL
-   - SQLite
-
-8. **DevOps & Developer Tools:**
-   - Docker
-   - Git & GitHub
-   - GitHub Actions (CI/CD)
-   - Pytest
+1. **Programming Languages:** Python, Java, C++, SQL, JavaScript
+2. **AI & Machine Learning:** Machine Learning, NLP, Sentence Transformers, Cross-Encoders, Scikit-learn
+3. **LLM Application Development:** LangGraph, Prompt Engineering, Context Management, LLM Evaluation, Agent Workflows
+4. **Backend Development:** FastAPI, Django, REST API concepts
+5. **Databases:** PostgreSQL, SQLite, Database Management
+6. **Development Tools:** Git, GitHub, Docker, Vercel

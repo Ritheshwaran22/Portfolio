@@ -53,19 +53,21 @@ SYSTEM_INSTRUCTION = (
 
 # Entity/topic routing rules to guarantee exact-match recall alongside vector search
 ENTITY_SOURCE_RULES: List[Tuple[Tuple[str, ...], str]] = [
+    (("agentcore", "agent core", "langgraph", "customer operations", "refund", "cancellation", "reviewer approval", "policy-enforced", "policy enforced", "strongest project", "strongest technical"), "project_agentcore.md"),
     (("evalops", "eval ops", "release gate", "prompt drift"), "project_evalops.md"),
-    (("contextflow", "context flow", "cross-encoder", "cross encoder", "lost-in-the-middle", "lost in the middle", "context pruning", "rerank", "sentence transformer", "rag optimization", "rag pipeline", "focuses on rag", "rag"), "project_contextflow.md"),
+    (("contextflow", "context flow", "cross-encoder", "cross encoder", "lost-in-the-middle", "lost in the middle", "context pruning", "token budget", "rerank", "sentence transformer", "rag optimization", "rag pipeline", "focuses on rag", "rag"), "project_contextflow.md"),
+    (("cariesguard", "caries guard", "caries", "dental", "nhanes", "logistic regression"), "project_cariesguard_ai.md"),
     (("resume agent", "resume-agent", "google adk", "pymupdf", "fitz"), "project_resume_agent.md"),
     (("hallucination mirror", "neural hallucination", "optical flow", "mediapipe", "opencv", "liquid ink", "cosmic drift"), "project_neural_hallucination_mirror.md"),
     (("sentiment", "tf-idf", "tfidf", "naive bayes", "linear svm", "review classifier", "customer classification"), "project_sentiment_classifier.md"),
-    (("stock", "stock market", "stock price", "bilstm", "bidirectional lstm", "lstm", "yfinance", "time series", "forecasting", "streamlit", "tensorflow", "keras"), "project_stock_market_prediction.md"),
-    (("foodflow", "food flow", "stuff-and-puff", "stuff and puff", "momo", "waffle", "pre-booking"), "project_foodflow.md"),
+    (("stock", "stock market", "stock price", "bilstm", "bidirectional lstm", "lstm", "yfinance", "time series", "forecasting", "tensorflow", "keras"), "project_stock_market_prediction.md"),
+    (("foodflow", "food flow", "stuff-and-puff", "stuff and puff", "momo", "waffle", "pre-booking", "pre-order", "pickup slot", "cashfree", "mobile number"), "project_foodflow.md"),
     (("smart file", "file organiser", "file organizer", "shutil", "pathlib"), "project_smart_file_organiser.md"),
-    (("all projects", "list projects", "what projects", "which projects", "his projects", "projects built", "projects has he", "focuses on rag", "difference between"), "projects_overview.md"),
+    (("all projects", "list projects", "what projects", "which projects", "your projects", "his projects", "projects built", "projects has he", "selected projects", "focuses on rag", "difference between"), "projects_overview.md"),
     (("this chatbot", "this assistant", "rithesh's ai", "this portfolio", "this website", "this site", "how were you built", "focuses on rag"), "portfolio_website.md"),
     (("intern", "internship", "internships", "experience", "work history", "internpe", "skiez"), "internships_and_experience.md"),
-    (("skill", "skills", "tech stack", "technologies", "programming language", "frameworks", "databases"), "technical_skills.md"),
-    (("education", "college", "university", "degree", "b.tech", "btech", "peri", "journey", "study"), "education_and_journey.md"),
+    (("skill", "skills", "ai technologies", "tech stack", "technologies", "programming language", "frameworks", "databases"), "technical_skills.md"),
+    (("education", "educational", "diploma", "college", "university", "degree", "b.tech", "btech", "peri", "journey", "study"), "education_and_journey.md"),
     (("certif", "achievement", "coursework", "award", "credential"), "certifications_and_achievements.md"),
     (("contact", "email", "mail", "github", "linkedin", "reach", "hire", "social", "connect"), "contact_and_socials.md"),
     (("who is", "about rithesh", "introduce", "bio", "summary", "background", "overview"), "summary_and_bio.md"),
@@ -440,9 +442,9 @@ class RAGService:
                 "answer": (
                     "Hi! I'm **Rithesh's AI**, Ritheshwaran M.'s portfolio assistant.\n\n"
                     "You can ask me about:\n\n"
-                    "- **AI & Software Projects:** EvalOps, ContextFlow, Resume Agent, Neural Hallucination Mirror, Sentiment Classifier, Stock Market Price Prediction, FoodFlow, or Smart File Organiser\n"
-                    "- **Experience & Education:** His Python internships at InternPe and Skiez Technologies, and his B.Tech in AI & Data Science\n"
-                    "- **Technical Skills & Contact:** His Python/LLM/backend stack, GitHub, LinkedIn, or email"
+                    "- **Five Selected Projects:** AgentCore, ContextFlow, EvalOps, CariesGuard AI, and Food Flow\n"
+                    "- **Education & Journey:** Diploma in Computer Science & Engineering and B.Tech in AI & Data Science\n"
+                    "- **Technical Skills & Contact:** Python, LangGraph, FastAPI, Django, PostgreSQL, GitHub, LinkedIn, or email"
                 ),
                 "sources": []
             }

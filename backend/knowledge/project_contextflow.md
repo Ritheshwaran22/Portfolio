@@ -15,11 +15,12 @@ Standard vector search in RAG pipelines often returns noisy, redundant, or margi
 Ritheshwaran built ContextFlow to sit between retrieval and generation in a RAG pipeline—filtering out low-relevance chunks and placing the highest-signal context at the top before calling the LLM.
 
 ## How It Works & Technical Workflow
-1. **Candidate Context Ingestion**: Accepts a user query and a list of candidate context chunks from an existing RAG retriever via a FastAPI REST endpoint.
-2. **Semantic Relevance Scoring**: Evaluates semantic similarity between the query and candidate chunks using Sentence Transformers.
-3. **Cross-Encoder Reranking**: Passes `(query, chunk)` pairs through a Cross-Encoder model so full cross-attention scores each pair jointly, yielding much sharper relevance ranking than independent bi-encoder embeddings alone.
-4. **Context Pruning**: Filters out chunks falling below relevance thresholds or exceeding context limits so only high-value passages remain.
-5. **Optimized Output Delivery**: Returns the pruned, reranked context ready for clean LLM prompt assembly.
+`Input → Embedding Generation → Relevance Scoring → Token Budget Selection → Optimized Context`
+1. **Candidate Context Ingestion (Input)**: Accepts a user query, candidate context chunks, and token budget constraints via a FastAPI REST endpoint.
+2. **Semantic Relevance Scoring (Embedding Generation)**: Encodes the query and candidate chunks using Sentence Transformers.
+3. **Cross-Encoder Reranking (Relevance Scoring)**: Passes `(query, chunk)` pairs through a Cross-Encoder model so full cross-attention scores each pair jointly, yielding sharper relevance ranking than independent bi-encoder embeddings alone.
+4. **Token-Budget-Aware Context Selection**: Filters out low-signal chunks and selects the highest-value passages that fit within the configured token budget.
+5. **Lost-in-the-Middle Ordering (Optimized Context)**: Orders selected chunks deliberately before sending them to the LLM so crucial facts are not buried in long middle sections.
 
 ## Why Each Technology Was Chosen
 - **Python**: Primary language for modern NLP/ML tooling and backend AI services.

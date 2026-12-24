@@ -2,6 +2,10 @@
 // Leave empty string ("") until ready to provide an image path such as "/profile.png"
 export const PROFILE_IMAGE = "";
 
+// Resume PDF Configuration
+// Place your actual resume PDF at "public/resume.pdf" and set this to "/resume.pdf".
+export const RESUME_URL = "";
+
 // Social Links Configuration
 export const SOCIAL_LINKS = {
   github: "https://github.com/Ritheshwaran22",
@@ -9,29 +13,36 @@ export const SOCIAL_LINKS = {
   email: "ritheshwaran22@gmail.com"
 };
 
+export interface ArchitectureNode {
+  id: string;
+  label: string;
+  role: string;
+  tech?: string;
+}
+
 export interface ProjectItem {
   id: string;
   number: string;
   title: string;
+  shortTitle: string;
   category: string;
   description: string;
+  problemSolved: string;
   technologies: string[];
+  highlights: string[];
   githubUrl?: string;
   liveUrl?: string;
   featured?: boolean;
-  visualType:
-    | 'evalops'
-    | 'contextflow'
-    | 'resume-agent'
-    | 'hallucination-mirror'
-    | 'sentiment-classifier'
-    | 'stock-prediction'
-    | 'foodflow'
-    | 'file-organiser';
+  visualType: 'agentcore' | 'contextflow' | 'evalops' | 'cariesguard' | 'foodflow';
   imageAlt: string;
+  architecture: ArchitectureNode[];
   detailedInfo: {
     overview: string;
-    verifiedCapabilities: string[];
+    problemStatement: string;
+    solution: string;
+    howItWorks: string[];
+    implementationDetails: string[];
+    testingAndVerification: string[];
     scopeNotes?: string[];
   };
 }
@@ -40,6 +51,16 @@ export interface SkillCategory {
   title: string;
   iconName: string;
   skills: string[];
+}
+
+export interface EngineeringHighlight {
+  id: string;
+  title: string;
+  summary: string;
+  evidence: string;
+  projectId: string;
+  projectLabel: string;
+  iconName: string;
 }
 
 export interface JourneyItem {
@@ -55,31 +76,35 @@ export interface JourneyItem {
 export const PERSONAL_INFO = {
   name: "Ritheshwaran M.",
   role: "AI Engineer | LLM Application Developer",
-  eyebrow: "AI ENGINEERING & APPLICATION DEVELOPMENT",
+  eyebrow: "AI ENGINEERING & LLM SYSTEMS",
   headline: "AI Engineer | LLM Application Developer",
-  subheading: "Building Practical AI Applications.",
-  heroDescription: "I build AI-powered applications using Python, LLM APIs, RAG, and backend technologies to solve practical problems.",
-  status: "Open to Opportunities",
+  subheading: "Building reliable AI-powered applications and LLM-based systems.",
+  heroDescription:
+    "I design and build practical AI applications, LangGraph agent workflows, RAG context-optimization services, and Python backend systems with clear validation and testing.",
+  status: "Open to AI/ML Opportunities",
   location: "India",
   aboutHeading: "About Me",
-  aboutDescription: "I'm an Artificial Intelligence and Data Science student focused on AI engineering and application development. I enjoy building practical projects using Python, backend frameworks, and LLM technologies while exploring RAG systems, AI agents, and machine learning applications.",
+  aboutDescription:
+    "I am an Artificial Intelligence and Data Science student with a Diploma in Computer Science and Engineering and an ongoing B.Tech in AI & Data Science at Peri Institute of Technology. My work focuses on AI engineering and LLM application development—building structured agent workflows, context-optimization pipelines, LLM evaluation tooling, and Python backend services backed by relational databases and automated tests.",
+  aboutSecondary:
+    "I prioritize predictable system behaviour over hype: enforcing deterministic policy checks, validating inputs and outputs, keeping architectures inspectable, and verifying applications with real tests.",
   infoCards: [
     {
       title: "Education",
-      primary: "B.Tech — Artificial Intelligence and Data Science",
-      secondary: "Peri Institute of Technology",
+      primary: "B.Tech — Artificial Intelligence & Data Science",
+      secondary: "Peri Institute of Technology · Diploma in Computer Science & Engineering",
       icon: "GraduationCap"
     },
     {
       title: "Focus",
       primary: "AI Engineering & LLM Application Development",
-      secondary: "Building practical LLM tools, RAG pipelines, and agentic workflows",
+      secondary: "Agent workflows, context management, deterministic evaluation, and ML apps",
       icon: "BrainCircuit"
     },
     {
-      title: "Approach",
-      primary: "Hands-on Development & Experimentation",
-      secondary: "Learning through experimentation and building working applications.",
+      title: "Backend & Reliability",
+      primary: "Python Services & Tested Systems",
+      secondary: "FastAPI, Django, PostgreSQL, SQLite, Pytest, and policy-enforced logic",
       icon: "Target"
     }
   ]
@@ -89,110 +114,122 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     title: "Programming Languages",
     iconName: "Code2",
-    skills: [
-      "Python",
-      "SQL",
-      "JavaScript"
-    ]
+    skills: ["Python", "Java", "C++", "SQL", "JavaScript"]
   },
   {
-    title: "AI & LLM Engineering",
-    iconName: "BrainCircuit",
-    skills: [
-      "LLM APIs",
-      "Retrieval-Augmented Generation (RAG)",
-      "LLM Evaluation",
-      "Deterministic Testing",
-      "Prompt Drift Detection"
-    ]
-  },
-  {
-    title: "Machine Learning & NLP",
+    title: "AI & Machine Learning",
     iconName: "Sparkles",
-    skills: [
-      "PyTorch",
-      "Scikit-learn",
-      "Natural Language Processing (NLP)",
-      "Text Classification",
-      "TF-IDF",
-      "Sentiment Analysis",
-      "Model Evaluation",
-      "Cross-Validation"
-    ]
+    skills: ["Machine Learning", "NLP", "Sentence Transformers", "Cross-Encoders", "Scikit-learn"]
+  },
+  {
+    title: "LLM Application Development",
+    iconName: "BrainCircuit",
+    skills: ["LangGraph", "Prompt Engineering", "Context Management", "LLM Evaluation", "Agent Workflows"]
   },
   {
     title: "Backend Development",
     iconName: "Server",
-    skills: [
-      "Django",
-      "Django REST Framework",
-      "FastAPI",
-      "Flask",
-      "REST APIs",
-      "JWT Authentication"
-    ]
-  },
-  {
-    title: "Computer Vision",
-    iconName: "Eye",
-    skills: [
-      "OpenCV",
-      "MediaPipe"
-    ]
-  },
-  {
-    title: "Data Processing",
-    iconName: "BarChart3",
-    skills: [
-      "Pandas",
-      "NumPy",
-      "Matplotlib"
-    ]
+    skills: ["FastAPI", "Django", "REST API concepts"]
   },
   {
     title: "Databases",
     iconName: "Database",
-    skills: [
-      "PostgreSQL",
-      "MySQL",
-      "SQLite"
-    ]
+    skills: ["PostgreSQL", "SQLite", "Database Management"]
   },
   {
-    title: "DevOps & Developer Tools",
+    title: "Development Tools",
     iconName: "Terminal",
-    skills: [
-      "Docker",
-      "Git",
-      "GitHub",
-      "GitHub Actions",
-      "CI/CD",
-      "Pytest"
-    ]
+    skills: ["Git", "GitHub", "Docker", "Vercel"]
   }
 ];
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: "evalops",
+    id: "agentcore",
     number: "01",
-    title: "EvalOps",
-    category: "AI Engineering · LLM Evaluation",
-    description: "An LLM evaluation platform that tests AI application outputs using deterministic assertions and release gates. It helps developers detect regressions, validate model behavior, and make evidence-based release decisions before deployment.",
-    technologies: ["Python", "FastAPI", "Next.js", "PostgreSQL", "Docker", "CI/CD"],
-    githubUrl: "https://github.com/Ritheshwaran22/EvalOps",
+    title: "AgentCore — A Policy-Enforced Customer Operations Agent",
+    shortTitle: "AgentCore",
+    category: "AI Engineering · Agent Workflows",
+    description:
+      "An AI-powered customer operations application that handles refund requests, subscription cancellations, and reviewer approvals through a structured workflow.",
+    problemSolved:
+      "Prevents unrestricted LLM agents from making unauthorized refunds or cancellations by enforcing deterministic policy checks and human reviewer approval before database changes.",
+    technologies: ["Python", "LangGraph", "FastAPI", "PostgreSQL", "REST API"],
+    highlights: [
+      "Multi-step LangGraph workflow for structured customer operations",
+      "Policy enforcement with refund limits and return-window validation",
+      "Human reviewer approval queue for higher-risk requests"
+    ],
     featured: true,
-    visualType: "evalops",
-    imageAlt: "EvalOps LLM evaluation platform dashboard with deterministic assertions and release gates",
+    visualType: "agentcore",
+    imageAlt: "AgentCore policy-enforced customer operations agent workflow preview",
+    architecture: [
+      {
+        id: "frontend",
+        label: "Frontend",
+        role: "Submits customer refund and cancellation requests, and displays status and reviewer approval actions.",
+        tech: "Web UI"
+      },
+      {
+        id: "fastapi",
+        label: "FastAPI Backend",
+        role: "Authenticates requests with secure session handling, validates payloads at the application level, and invokes the workflow.",
+        tech: "FastAPI · Python"
+      },
+      {
+        id: "langgraph",
+        label: "LangGraph Workflow",
+        role: "Orchestrates multi-step state transitions for request triage, context lookup, policy checks, and routing.",
+        tech: "LangGraph"
+      },
+      {
+        id: "policy",
+        label: "Policy Validation",
+        role: "Deterministically checks refund amount limits, return-window eligibility, and escalation thresholds outside the LLM.",
+        tech: "Rule Engine"
+      },
+      {
+        id: "approval",
+        label: "Approval Process",
+        role: "Routes higher-risk or policy-exception requests to a human reviewer before any resolution is finalized.",
+        tech: "Human-in-the-Loop"
+      },
+      {
+        id: "postgres",
+        label: "PostgreSQL",
+        role: "Persists customer requests, workflow state, policy outcomes, session records, and reviewer decisions.",
+        tech: "PostgreSQL"
+      }
+    ],
     detailedInfo: {
-      overview: "Continuous LLM evaluation and regression testing framework that executes deterministic checks without requiring an external LLM API key. Enables automated release gating before deploying model changes.",
-      verifiedCapabilities: [
-        "Deterministic evaluators: exact match, case-insensitive substring checks, required JSON fields, JSON Schema validation",
-        "Token budget estimates and latency threshold assertions",
-        "Baseline regression comparisons with clear run classifications (regression, improvement, unchanged)",
-        "Automated release gates with configurable pass rates and non-zero CI exit codes",
-        "Workspace isolation with bcrypt password hashing and secure session tokens",
-        "Automated test suites with pytest and GitHub Actions CI workflow"
+      overview:
+        "AgentCore is a simulated customer operations application designed to demonstrate how AI agent workflows can safely handle sensitive actions like refund requests and subscription cancellations. It does not process real payments.",
+      problemStatement:
+        "Directly connecting an LLM to customer operations introduces serious risk: probabilistic model outputs can approve invalid refunds, ignore return-window deadlines, or bypass review policies.",
+      solution:
+        "AgentCore wraps customer-operations orchestration inside a structured LangGraph state machine backed by FastAPI and PostgreSQL. Deterministic policy rules validate every request, and higher-risk requests are gated behind human reviewer approval.",
+      howItWorks: [
+        "A user submits a refund or subscription cancellation request through the frontend.",
+        "The FastAPI backend validates the session and request schema before starting the workflow.",
+        "The multi-step LangGraph workflow classifies the request and gathers order context.",
+        "Policy validation verifies refund limits and return-window eligibility deterministically.",
+        "Low-risk eligible cases proceed through the workflow; higher-risk requests pause for human reviewer approval.",
+        "All request records, decisions, and state transitions are persisted in PostgreSQL."
+      ],
+      implementationDetails: [
+        "Multi-step LangGraph workflow separating reasoning from deterministic policy enforcement.",
+        "Refund-limit and return-window checks executed in application code so business rules cannot be bypassed via prompts.",
+        "Dedicated human reviewer approval path for higher-risk or out-of-policy requests.",
+        "Secure session handling and application-level input validation in FastAPI.",
+        "PostgreSQL persistence for auditable request lifecycle tracking."
+      ],
+      testingAndVerification: [
+        "Simulated customer-operations scenarios verifying policy enforcement, return-window boundaries, and approval routing.",
+        "Application-level request and session validation verified across FastAPI endpoints."
+      ],
+      scopeNotes: [
+        "Simulated customer operations application — it does not connect to payment gateways or process real money.",
+        "GitHub repository and live deployment URLs are not yet published on this portfolio."
       ]
     }
   },
@@ -200,155 +237,365 @@ export const PROJECTS: ProjectItem[] = [
     id: "contextflow",
     number: "02",
     title: "ContextFlow",
-    category: "AI Engineering · RAG Optimization",
-    description: "ContextFlow is a context optimization system designed to improve Retrieval-Augmented Generation (RAG) pipelines. It identifies and removes less relevant context before sending information to a language model using semantic relevance scoring and Cross-Encoder-based reranking to prioritize useful information and address the lost-in-the-middle problem.",
-    technologies: ["Python", "FastAPI", "Sentence Transformers", "Cross-Encoder", "RAG", "Pytest", "Ruff"],
+    shortTitle: "ContextFlow",
+    category: "AI Engineering · Context Management",
+    description:
+      "A context management system designed to improve the relevance and organization of information supplied to LLM applications.",
+    problemSolved:
+      "Reduces noisy, irrelevant chunks and mitigates the Lost-in-the-Middle problem so LLMs receive focused, token-budget-aware context.",
+    technologies: ["Python", "FastAPI", "Sentence Transformers", "Cross-Encoder", "Context Management", "Pytest", "Ruff"],
+    highlights: [
+      "Sentence Transformers & Cross-Encoder relevance scoring",
+      "Token-budget-aware context selection and pruning",
+      "Context ordering addressing Lost-in-the-Middle degradation"
+    ],
     githubUrl: "https://github.com/Ritheshwaran22/ContextFlow",
     visualType: "contextflow",
-    imageAlt: "ContextFlow RAG context optimization and Cross-Encoder reranking pipeline visual",
+    imageAlt: "ContextFlow context optimization and Cross-Encoder reranking pipeline preview",
+    architecture: [
+      {
+        id: "input",
+        label: "Input",
+        role: "Receives a user query, candidate context chunks, and token budget constraints via FastAPI.",
+        tech: "FastAPI REST API"
+      },
+      {
+        id: "embedding",
+        label: "Embedding Generation",
+        role: "Encodes the query and candidate passages into dense semantic vectors for initial relevance comparison.",
+        tech: "Sentence Transformers"
+      },
+      {
+        id: "scoring",
+        label: "Relevance Scoring",
+        role: "Runs pairwise Cross-Encoder scoring on query-chunk pairs for sharper precision than cosine similarity alone.",
+        tech: "Cross-Encoder"
+      },
+      {
+        id: "budget",
+        label: "Token Budget Selection",
+        role: "Prunes low-signal passages and selects high-value context that fits inside the target token budget.",
+        tech: "Budget Selector"
+      },
+      {
+        id: "output",
+        label: "Optimized Context",
+        role: "Orders selected chunks deliberately to reduce Lost-in-the-Middle dilution before LLM generation.",
+        tech: "Ordered Output"
+      }
+    ],
     detailedInfo: {
-      overview: "A modular RAG context optimization service that filters noisy retrieved chunks and reranks high-value context before LLM generation, reducing prompt clutter and mitigating the lost-in-the-middle effect.",
-      verifiedCapabilities: [
-        "Semantic relevance-based context selection using Sentence Transformers",
-        "Cross-Encoder pairwise query-context scoring and high-precision reranking",
-        "Context pruning to remove low-signal chunks from existing RAG pipelines",
-        "FastAPI REST API integration with typed request and response schemas",
-        "Automated testing with Pytest and code quality checks with Ruff"
+      overview:
+        "ContextFlow sits between retrieval and generation in LLM/RAG pipelines. It scores, filters, selects within a token budget, and orders context chunks so the language model sees the most useful facts first.",
+      problemStatement:
+        "Raw vector retrieval often pulls in redundant or tangential text. Stuffing too many chunks into a prompt wastes tokens and triggers the Lost-in-the-Middle effect, where LLMs miss relevant facts buried in the middle of long context windows.",
+      solution:
+        "ContextFlow combines semantic relevance scoring (Sentence Transformers) with pairwise Cross-Encoder reranking, token-budget-aware selection, and deliberate context ordering exposed through a FastAPI service.",
+      howItWorks: [
+        "Accepts the user query, candidate text chunks, and optional token budget parameters over a REST endpoint.",
+        "Computes semantic relevance with Sentence Transformers.",
+        "Scores (query, chunk) pairs jointly using a Cross-Encoder for higher-precision ranking.",
+        "Prunes low-relevance chunks and enforces the configured token budget.",
+        "Orders retained chunks with Lost-in-the-Middle considerations and returns optimized context."
+      ],
+      implementationDetails: [
+        "Cross-Encoder pairwise attention evaluates query and passage together instead of independent vectors.",
+        "Token-budget-aware selection trims context deterministically before calling downstream LLMs.",
+        "FastAPI architecture with typed request/response validation for integration into existing RAG pipelines.",
+        "Automated testing with Pytest and linting/code quality checks with Ruff."
+      ],
+      testingAndVerification: [
+        "Automated test suite built with Pytest.",
+        "Static linting and formatting checks configured with Ruff."
+      ],
+      scopeNotes: [
+        "Designed as a modular context-optimization service; no unverified benchmark percentages are claimed here."
       ]
     }
   },
   {
-    id: "resume-agent",
+    id: "evalops",
     number: "03",
-    title: "Resume Agent",
-    category: "AI Application · Full-Stack Development",
-    description: "An AI-assisted resume application that analyzes candidate resumes against target job descriptions using Google ADK and Gemini. It provides structured feedback, qualification-overlap analysis, and interview preparation questions through a web interface.",
-    technologies: ["Django", "Django REST Framework", "React", "Google ADK", "Gemini API", "PyMuPDF", "Pydantic", "PostgreSQL"],
-    githubUrl: "https://github.com/Ritheshwaran22/Resume-Agent",
-    visualType: "resume-agent",
-    imageAlt: "Resume Agent application workspace showing candidate document inspection and requirement overlap",
+    title: "EvalOps",
+    shortTitle: "EvalOps",
+    category: "AI Engineering · LLM Evaluation",
+    description:
+      "An evaluation platform for testing the reliability and quality of LLM-powered applications.",
+    problemSolved:
+      "Catches prompt drift, output regressions, and response-quality issues automatically before deploying LLM changes.",
+    technologies: ["Python", "FastAPI", "PostgreSQL", "Docker", "Pytest", "GitHub Actions"],
+    highlights: [
+      "Deterministic LLM evaluation & hallucination/quality checks",
+      "Evaluation benchmarks and baseline regression testing",
+      "Automated testing workflows using GitHub Actions"
+    ],
+    githubUrl: "https://github.com/Ritheshwaran22/EvalOps",
+    visualType: "evalops",
+    imageAlt: "EvalOps deterministic LLM evaluation and regression testing preview",
+    architecture: [
+      {
+        id: "cases",
+        label: "Test Cases",
+        role: "Structured evaluation datasets and expected assertions covering target LLM application behaviour.",
+        tech: "Datasets"
+      },
+      {
+        id: "engine",
+        label: "Evaluation Engine",
+        role: "Executes deterministic assertions, schema/content validation, and response-quality checks.",
+        tech: "FastAPI · Python"
+      },
+      {
+        id: "metrics",
+        label: "Metrics & Results",
+        role: "Records pass/fail outcomes, benchmark comparisons, and per-run metadata in PostgreSQL.",
+        tech: "PostgreSQL"
+      },
+      {
+        id: "regression",
+        label: "Regression Checks",
+        role: "Compares new runs against baselines and gates releases in automated CI workflows.",
+        tech: "GitHub Actions"
+      }
+    ],
     detailedInfo: {
-      overview: "Full-stack AI resume assistant that inspects candidate resumes against target job postings to deliver structured, evidence-based feedback without hallucinating qualifications.",
-      verifiedCapabilities: [
-        "Google ADK reasoning agent with dedicated tools for entity extraction and requirement overlap",
-        "Strict anti-hallucination prompting: Never invents skills, experiences, or degrees not present in the resume",
-        "PyMuPDF stream-based text extraction with document validation and size limits",
-        "Pydantic schema validation guaranteeing type-safe structured JSON output",
-        "Demonstrated vs. missing skills analysis with informational match indicator",
-        "Categorized interview preparation questions and 4-week learning roadmap",
-        "Per-user data isolation via Django REST Framework Simple JWT authentication"
+      overview:
+        "EvalOps provides repeatable evaluation and regression testing for LLM-powered applications using deterministic assertions, benchmarks, and CI workflows without relying solely on LLM-as-a-judge calls.",
+      problemStatement:
+        "Small changes to prompts, models, or retrieval pipelines can silently break formatting, introduce unsupported claims, or degrade response quality.",
+      solution:
+        "EvalOps runs structured test cases through a deterministic evaluation engine, records results against baselines, and integrates regression checks directly into GitHub Actions.",
+      howItWorks: [
+        "Define structured test cases and expected deterministic assertions for an LLM feature.",
+        "Run the evaluation engine to validate outputs for required content, format, and quality checks.",
+        "Store benchmark outcomes and run histories in PostgreSQL.",
+        "Compare runs against approved baselines to detect regressions automatically via GitHub Actions."
+      ],
+      implementationDetails: [
+        "Deterministic checks (exact/substring match, required JSON fields, schema validation) run reproducibly without external judge APIs.",
+        "Baseline comparison classifies evaluation outcomes to catch regressions early.",
+        "Containerized setup with Docker and automated test execution with Pytest and GitHub Actions."
+      ],
+      testingAndVerification: [
+        "Automated test suites executed with Pytest.",
+        "Continuous integration and regression validation workflows configured with GitHub Actions."
+      ],
+      scopeNotes: [
+        "Only verified capabilities are listed — no fabricated accuracy percentages or speedup metrics are displayed."
       ]
     }
   },
   {
-    id: "neural-hallucination-mirror",
+    id: "cariesguard-ai",
     number: "04",
-    title: "Neural Hallucination Mirror",
-    category: "Computer Vision · Generative Studio",
-    description: "An interactive, motion-responsive generative mirror that transforms real-time webcam video into evolving visual hallucinations using OpenCV, MediaPipe, optical flow advection, and neural person segmentation.",
-    technologies: ["Python", "OpenCV", "MediaPipe", "Computer Vision"],
-    githubUrl: "https://github.com/Ritheshwaran22/Neural-Hallucination-Mirror",
-    visualType: "hallucination-mirror",
-    imageAlt: "Neural Hallucination Mirror real-time generative vision studio visual",
+    title: "CariesGuard AI",
+    shortTitle: "CariesGuard AI",
+    category: "Machine Learning · Healthcare Data",
+    description:
+      "A machine learning application that uses health-related dataset features to estimate dental caries risk.",
+    problemSolved:
+      "Turns structured NHANES 2017–18 health survey features into an accessible, interpretable risk-estimation workflow through Streamlit.",
+    technologies: ["Python", "Scikit-learn", "Logistic Regression", "Streamlit", "NHANES 2017–18"],
+    highlights: [
+      "Trained on the public NHANES 2017–18 dataset",
+      "Interpretable Logistic Regression with L2 regularization",
+      "Interactive Streamlit interface for risk-estimation results"
+    ],
+    visualType: "cariesguard",
+    imageAlt: "CariesGuard AI dental caries risk estimation workflow preview",
+    architecture: [
+      {
+        id: "dataset",
+        label: "Dataset",
+        role: "Uses structured health-related survey and clinical indicators from the NHANES 2017–18 dataset.",
+        tech: "NHANES 2017–18"
+      },
+      {
+        id: "preprocessing",
+        label: "Preprocessing",
+        role: "Cleans records, handles feature preparation, and structures model input columns consistently.",
+        tech: "Python"
+      },
+      {
+        id: "model",
+        label: "Logistic Regression",
+        role: "Applies Logistic Regression with L2 regularization for interpretable, regularized binary risk estimation.",
+        tech: "Scikit-learn"
+      },
+      {
+        id: "prediction",
+        label: "Prediction",
+        role: "Computes estimated dental caries risk from the entered health-related feature values.",
+        tech: "Inference"
+      },
+      {
+        id: "results",
+        label: "Results",
+        role: "Presents the estimated risk output clearly inside an interactive Streamlit web interface.",
+        tech: "Streamlit"
+      }
+    ],
     detailedInfo: {
-      overview: "An interactive digital installation and creative vision studio that fuses dense optical flow, MediaPipe hand tracking, and CPU neural person segmentation to produce fluid visual hallucinations across five custom modes.",
-      verifiedCapabilities: [
-        "Dense optical flow advection combined with neural person segmentation for motion-reactive dynamics",
-        "Real-time 21-point 3D hand landmark tracking and velocity-directed particle dynamics via MediaPipe",
-        "Five curated generative visual modes: Liquid Ink, Cosmic Drift, Neural Glow, Motion Echo, and Mirror Tunnel",
-        "Strictly bounded temporal feedback loops and adaptive facial exposure preservation"
-      ]
-    }
-  },
-  {
-    id: "customer-review-sentiment-classifier",
-    number: "05",
-    title: "Customer Review Sentiment Classifier",
-    category: "Machine Learning · Natural Language Processing",
-    description: "A machine learning project that classifies customer reviews as positive or negative using text preprocessing, TF-IDF feature extraction, and supervised machine-learning models.",
-    technologies: ["Python", "scikit-learn", "Pandas", "TF-IDF", "NLP"],
-    visualType: "sentiment-classifier",
-    imageAlt: "Customer Review Sentiment Classifier model evaluation metrics and classification pipeline",
-    detailedInfo: {
-      overview: "An end-to-end NLP pipeline for binary sentiment classification on customer review data, utilizing classical feature extraction and supervised learning algorithms.",
-      verifiedCapabilities: [
-        "Text preprocessing: tokenization, lowercasing, punctuation cleaning, and stopword removal",
-        "Feature engineering via TF-IDF (Term Frequency-Inverse Document Frequency) vectorization",
-        "Model training and benchmarking across Logistic Regression, Naive Bayes, and Linear SVM",
-        "Evaluation using Accuracy, Precision, Recall, F1-Score, and Confusion Matrix metrics"
+      overview:
+        "CariesGuard AI is a machine learning application exploring dental caries risk estimation from structured health-related features in the NHANES 2017–18 dataset using regularized Logistic Regression.",
+      problemStatement:
+        "Exploring population health risk patterns from raw survey data requires clean preprocessing, an interpretable model, and an interface that non-technical users can actually inspect.",
+      solution:
+        "The project builds a reproducible Scikit-learn pipeline using Logistic Regression with L2 regularization and wraps prediction outputs in a clean Streamlit interface.",
+      howItWorks: [
+        "Loads and prepares selected health-related features from the NHANES 2017–18 dataset.",
+        "Preprocesses inputs so inference features match the training schema.",
+        "Runs the L2-regularized Logistic Regression model to estimate caries risk.",
+        "Displays the prediction result clearly inside the Streamlit interface with appropriate non-clinical disclaimer."
+      ],
+      implementationDetails: [
+        "Uses Logistic Regression with L2 regularization to reduce overfitting and maintain interpretable coefficients.",
+        "Clean separation between preprocessing/model inference and the Streamlit presentation layer."
+      ],
+      testingAndVerification: [
+        "End-to-end input-to-prediction flow verified through the Streamlit results interface."
       ],
       scopeNotes: [
-        "Repository is currently in active development and will be linked upon release."
-      ]
-    }
-  },
-  {
-    id: "stock-market-price-prediction",
-    number: "06",
-    title: "Stock Market Price Prediction",
-    category: "Machine Learning · Time Series Forecasting",
-    description: "A machine learning project that analyzes historical stock market data and predicts stock price trends using a Bidirectional LSTM (BiLSTM) neural network. It processes historical financial data and visualizes predicted versus actual stock movements.",
-    technologies: ["Python", "Streamlit", "TensorFlow / Keras", "BiLSTM", "Pandas", "NumPy", "Matplotlib", "yfinance"],
-    githubUrl: "https://github.com/Ritheshwaran22/Stock-Price-Prediction",
-    visualType: "stock-prediction",
-    imageAlt: "Stock Market Price Prediction BiLSTM time series forecast and Streamlit visualization visual",
-    detailedInfo: {
-      overview: "A time-series forecasting application that retrieves historical market prices via yfinance, trains a Bidirectional LSTM (BiLSTM) sequence model in TensorFlow/Keras, and compares actual versus predicted price movements inside an interactive Streamlit interface.",
-      verifiedCapabilities: [
-        "Historical stock data retrieval and OHLCV preprocessing using yfinance, Pandas, and NumPy",
-        "Sequence window preparation for sequential stock price trend analysis",
-        "Bidirectional LSTM (BiLSTM) neural network modeling with TensorFlow / Keras",
-        "Actual versus predicted stock movement plotting using Matplotlib",
-        "Interactive Streamlit interface for exploring tickers, trends, and model forecasts"
-      ],
-      scopeNotes: [
-        "Designed for historical trend modeling and educational forecasting rather than live financial trading."
+        "Educational risk-estimation project only — it is NOT a clinical diagnostic tool and does not replace professional dental evaluation.",
+        "Unsupported accuracy or ROC-AUC numbers are intentionally omitted.",
+        "GitHub repository and live deployment URLs are not yet published on this portfolio."
       ]
     }
   },
   {
     id: "foodflow",
-    number: "07",
-    title: "FoodFlow",
-    category: "Full-Stack Development · Food Pre-Booking",
-    description: "A food pre-booking and order management platform designed around a street-food business selling momos, waffles, and buns. The concept focuses on menu browsing, order customization, pickup scheduling, and reducing customer waiting time.",
-    technologies: ["Python", "Django", "REST APIs", "PostgreSQL"],
+    number: "05",
+    title: "Food Flow",
+    shortTitle: "Food Flow",
+    category: "Backend & Full-Stack · Django",
+    description:
+      "A Django-based food pre-order and pickup management application that allows customers to place orders and select convenient pickup slots.",
+    problemSolved:
+      "Reduces counter wait times and simplifies queue management with advance ordering, pickup time-slot selection, and mobile-number order lookup.",
+    technologies: ["Python", "Django", "SQLite / PostgreSQL", "Cashfree", "REST API concepts"],
+    highlights: [
+      "Food pre-order and pickup time-slot management",
+      "Mobile-number-based order lookup for quick verification",
+      "Payment integration using Cashfree where configured"
+    ],
     githubUrl: "https://github.com/Ritheshwaran22/Stuff-and-Puff",
     visualType: "foodflow",
-    imageAlt: "FoodFlow street-food ordering and pickup pre-booking concept interface",
+    imageAlt: "Food Flow Django pre-order and pickup slot management preview",
+    architecture: [
+      {
+        id: "order",
+        label: "Customer Order",
+        role: "Customers browse menu items, select quantities, and submit pre-order details.",
+        tech: "Django Views"
+      },
+      {
+        id: "management",
+        label: "Order Management",
+        role: "Validates order items, persists records, and tracks preparation status in Django.",
+        tech: "Django Models"
+      },
+      {
+        id: "slots",
+        label: "Pickup Slot Selection",
+        role: "Assigns orders to convenient pickup time slots to smooth kitchen throughput.",
+        tech: "Slot Logic"
+      },
+      {
+        id: "payment",
+        label: "Payment",
+        role: "Supports Cashfree payment gateway integration where environment credentials are configured.",
+        tech: "Cashfree"
+      },
+      {
+        id: "lookup",
+        label: "Order Lookup",
+        role: "Allows customers to retrieve order status quickly using their mobile number.",
+        tech: "Mobile Lookup"
+      }
+    ],
     detailedInfo: {
-      overview: "FoodFlow is a food pre-booking platform designed for street-food operations to streamline customer orders, manage item options, and reduce on-site waiting times.",
-      verifiedCapabilities: [
-        "Interactive menu browsing with categories, item descriptions, and pricing",
-        "Item customizations and add-on selections during the ordering flow",
-        "Pickup-slot scheduling concept designed to balance kitchen capacity with preparation times",
-        "Administrative dashboard architecture for inventory availability and menu controls"
+      overview:
+        "Food Flow is a Django-based food pre-order and pickup management application designed to streamline ordering, schedule pickup slots, and let customers check their order status with their mobile number.",
+      problemStatement:
+        "Walk-up food counters often face rush-hour bottlenecks when customers place, wait for, and track orders manually.",
+      solution:
+        "Food Flow lets customers place pre-orders ahead of time, choose a pickup time slot, complete payment via Cashfree where configured, and look up their order by mobile number.",
+      howItWorks: [
+        "A customer selects food items and places a pre-order through the Django application.",
+        "The backend stores the order and validates the selected pickup time slot.",
+        "Where configured, payment handling proceeds through Cashfree.",
+        "Customers can check their order details and status anytime using their mobile number."
+      ],
+      implementationDetails: [
+        "Built around Django models, views, and structured order/pickup-slot workflows.",
+        "Mobile-number-based order lookup avoids forcing a full account sign-up flow for quick pickup checks.",
+        "Cashfree payment integration wired conditionally for configured environments."
+      ],
+      testingAndVerification: [
+        "End-to-end ordering, pickup-slot selection, and mobile-number lookup workflows structured and verified in the Django application."
       ],
       scopeNotes: [
-        "Portfolio display name is FoodFlow (associated with the underlying business repository Stuff-and-Puff).",
-        "Online payment gateway integration and live SMS tokens are planned architecture features."
+        "Portfolio display name is Food Flow (underlying GitHub repository: Stuff-and-Puff).",
+        "Payment processing requires valid Cashfree gateway credentials to run live transactions."
       ]
     }
+  }
+];
+
+export const ENGINEERING_HIGHLIGHTS: EngineeringHighlight[] = [
+  {
+    id: "system-architecture",
+    title: "System Architecture",
+    summary: "End-to-end modular design separating frontend UI, API layers, orchestration graphs, policy rules, and relational storage.",
+    evidence: "Interactive architecture flows across all 5 selected projects",
+    projectId: "agentcore",
+    projectLabel: "AgentCore",
+    iconName: "Layers"
   },
   {
-    id: "smart-file-organiser",
-    number: "08",
-    title: "Smart File Organiser",
-    category: "Python · Automation",
-    description: "A Python application that organizes files by identifying their types and moving them into appropriate folders according to predefined rules.",
-    technologies: ["Python", "pathlib", "shutil"],
-    githubUrl: "https://github.com/Ritheshwaran22/smart_file_organiser",
-    visualType: "file-organiser",
-    imageAlt: "Smart File Organiser directory structure categorization and automated sorting rules",
-    detailedInfo: {
-      overview: "A Python automation tool that scans directories, identifies file extensions, and sorts files into systematic folder hierarchies using standard library utilities.",
-      verifiedCapabilities: [
-        "Automatic extension identification across documents, media, archives, and code files",
-        "Directory generation and batch file routing powered by Python's pathlib and shutil",
-        "Conflict handling to avoid accidental file overwrites during organization",
-        "Lightweight script execution with zero external runtime dependencies"
-      ]
-    }
+    id: "api-development",
+    title: "API Development",
+    summary: "Structured REST APIs with request/response validation, session handling, rate limiting, and SSE streaming.",
+    evidence: "FastAPI backends in AgentCore, ContextFlow, EvalOps & this portfolio API",
+    projectId: "contextflow",
+    projectLabel: "ContextFlow",
+    iconName: "Server"
+  },
+  {
+    id: "database-integration",
+    title: "Database Integration",
+    summary: "Relational schema design and persistence for requests, workflow states, evaluation runs, and customer orders.",
+    evidence: "PostgreSQL in AgentCore & EvalOps · Django ORM in Food Flow",
+    projectId: "foodflow",
+    projectLabel: "Food Flow",
+    iconName: "Database"
+  },
+  {
+    id: "ai-workflow-design",
+    title: "AI Workflow Design",
+    summary: "Controlled multi-step agent pipelines combining LangGraph state machines, policy rules, and human approval gates.",
+    evidence: "LangGraph workflow with policy validation & human reviewer queue",
+    projectId: "agentcore",
+    projectLabel: "AgentCore",
+    iconName: "GitBranch"
+  },
+  {
+    id: "llm-evaluation",
+    title: "LLM Evaluation",
+    summary: "Deterministic assertions, benchmark runs, hallucination/quality checks, and baseline regression gating.",
+    evidence: "EvalOps evaluation engine + GitHub Actions CI workflows",
+    projectId: "evalops",
+    projectLabel: "EvalOps",
+    iconName: "ShieldCheck"
+  },
+  {
+    id: "automated-testing",
+    title: "Automated Testing",
+    summary: "Repeatable test suites and linting keeping APIs, RAG retrieval, and ML services reliable across updates.",
+    evidence: "37 passing Pytest tests in this portfolio backend · Pytest & Ruff in ContextFlow",
+    projectId: "evalops",
+    projectLabel: "EvalOps",
+    iconName: "CheckCircle2"
   }
 ];
 
@@ -356,28 +603,41 @@ export const JOURNEY: JourneyItem[] = [
   {
     id: "journey-1",
     number: "01",
-    title: "Education",
-    subtitle: "B.Tech — Artificial Intelligence and Data Science",
-    details: "Peri Institute of Technology. Coursework and foundational study in machine learning principles, algorithms, computational mathematics, and computer science fundamentals.",
-    badge: "01 — Education",
+    title: "Diploma in Computer Science & Engineering",
+    subtitle: "Foundational Computing & Programming",
+    details:
+      "Built core foundations in programming, databases, software fundamentals, and problem-solving through the Diploma in Computer Science and Engineering.",
+    badge: "01 — Foundation",
     type: "education"
   },
   {
     id: "journey-2",
     number: "02",
-    title: "AI Engineering",
-    subtitle: "LLM APIs · RAG Systems · AI Agents · Deterministic Evaluation · ML",
-    details: "Building AI applications and exploring LLM integrations, RAG systems, AI agents, machine learning, and LLM evaluation.",
-    badge: "02 — AI Engineering",
-    type: "ai"
+    title: "B.Tech in Artificial Intelligence & Data Science",
+    subtitle: "Peri Institute of Technology",
+    details:
+      "Continuing undergraduate study focused on machine learning, natural language processing, data science, algorithms, and applied AI engineering.",
+    badge: "02 — Degree",
+    type: "education"
   },
   {
     id: "journey-3",
     number: "03",
-    title: "Software Development",
-    subtitle: "Python · Django · FastAPI · React · REST APIs · PostgreSQL",
-    details: "Building practical web applications, REST APIs, backend services, and database-driven systems using Python and modern web technologies.",
-    badge: "03 — Software Development",
+    title: "Core Backend & ML Milestones",
+    subtitle: "Python · FastAPI · Django · Scikit-learn · SQL",
+    details:
+      "Progressed from classical ML and web applications into structured backend systems, building CariesGuard AI (NHANES 2017–18, Logistic Regression with L2 regularization) and Food Flow (Django pre-order & pickup slot management).",
+    badge: "03 — Engineering",
     type: "tech"
+  },
+  {
+    id: "journey-4",
+    number: "04",
+    title: "LLM Systems & Agent Engineering",
+    subtitle: "AgentCore · ContextFlow · EvalOps",
+    details:
+      "Focused on reliable LLM application development: building AgentCore (policy-enforced LangGraph workflow), ContextFlow (Cross-Encoder context management), and EvalOps (deterministic LLM evaluation & CI).",
+    badge: "04 — AI Systems",
+    type: "ai"
   }
 ];

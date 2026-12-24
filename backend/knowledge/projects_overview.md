@@ -1,43 +1,26 @@
-# Complete Projects Overview
+# Selected Projects Overview (Five Projects)
 
-Ritheshwaran M. has built eight portfolio projects spanning AI engineering, LLM evaluation, RAG optimization, computer vision, machine learning/NLP, time series forecasting, full-stack web development, and Python automation:
+Ritheshwaran M. features five selected projects in the main portfolio:
 
-1. **EvalOps** (Featured Project — AI Engineering · LLM Evaluation)
-   - **Summary**: Continuous LLM evaluation and regression testing framework that executes deterministic assertions, latency/token checks, baseline comparisons, and automated CI/CD release gates without requiring an external LLM judge API.
-   - **Technologies**: Python, FastAPI, Next.js, PostgreSQL, Docker, CI/CD, Pytest, Pydantic, SQLAlchemy.
-   - **GitHub**: https://github.com/Ritheshwaran22/EvalOps
+1. **AgentCore — A Policy-Enforced Customer Operations Agent** (AI Engineering · Agent Workflows — Featured)
+   - **Summary**: Simulated customer operations application handling refund requests, subscription cancellations, and reviewer approvals through a multi-step LangGraph workflow with deterministic policy enforcement (refund limits & return-window checks), FastAPI backend, secure session handling, and PostgreSQL persistence. Does not process real payments.
+   - **Technologies**: Python, LangGraph, FastAPI, PostgreSQL, REST API.
 
-2. **ContextFlow** (AI Engineering · RAG Optimization)
-   - **Summary**: Context optimization system for Retrieval-Augmented Generation (RAG) pipelines that uses semantic relevance scoring (Sentence Transformers) and Cross-Encoder reranking to prune low-relevance chunks and mitigate the lost-in-the-middle problem before LLM generation.
-   - **Technologies**: Python, FastAPI, Sentence Transformers, Cross-Encoder, RAG, Pytest, Ruff.
+2. **ContextFlow** (AI Engineering · Context Management)
+   - **Summary**: Context management system improving the relevance and organization of information supplied to LLM applications using Sentence Transformers, Cross-Encoder relevance scoring, token-budget-aware context selection, and Lost-in-the-Middle context ordering on FastAPI.
+   - **Technologies**: Python, FastAPI, Sentence Transformers, Cross-Encoder, Context Management, Pytest, Ruff.
    - **GitHub**: https://github.com/Ritheshwaran22/ContextFlow
 
-3. **Resume Agent** (AI Application · Full-Stack Development)
-   - **Summary**: Full-stack AI resume assistant that analyzes candidate resumes against target job descriptions using Google ADK and Gemini API with strict anti-hallucination prompting, PyMuPDF PDF extraction, Pydantic validation, interview prep questions, and a 4-week learning roadmap.
-   - **Technologies**: Django, Django REST Framework, React, Google ADK, Gemini API, PyMuPDF, Pydantic, PostgreSQL, Simple JWT.
-   - **GitHub**: https://github.com/Ritheshwaran22/Resume-Agent
+3. **EvalOps** (AI Engineering · LLM Evaluation)
+   - **Summary**: Evaluation platform for testing the reliability and quality of LLM-powered applications with deterministic evaluation, hallucination and response-quality checks, benchmarks, regression testing, and GitHub Actions workflows.
+   - **Technologies**: Python, FastAPI, PostgreSQL, Docker, Pytest, GitHub Actions.
+   - **GitHub**: https://github.com/Ritheshwaran22/EvalOps
 
-4. **Neural Hallucination Mirror** (Computer Vision · Generative Studio)
-   - **Summary**: Real-time interactive generative mirror transforming webcam video into evolving visual effects using dense optical flow (Farneback), CPU neural person segmentation, and MediaPipe 21-point 3D hand tracking across five visual modes (Liquid Ink, Cosmic Drift, Neural Glow, Motion Echo, Mirror Tunnel).
-   - **Technologies**: Python, OpenCV, MediaPipe, NumPy, Computer Vision.
-   - **GitHub**: https://github.com/Ritheshwaran22/Neural-Hallucination-Mirror
+4. **CariesGuard AI** (Machine Learning · Healthcare Data)
+   - **Summary**: Machine learning application using health-related features from the NHANES 2017–18 dataset and Logistic Regression with L2 regularization to estimate dental caries risk via a Streamlit interface. Not a clinical diagnostic tool.
+   - **Technologies**: Python, Scikit-learn, Logistic Regression, Streamlit, NHANES 2017–18.
 
-5. **Customer Review Sentiment Classifier** (Machine Learning · Natural Language Processing)
-   - **Summary**: End-to-end classical NLP pipeline for binary sentiment classification using text preprocessing, TF-IDF (unigrams/bigrams), and benchmarked models (Logistic Regression, Multinomial Naive Bayes, Linear SVM) evaluated with Accuracy, Precision, Recall, F1-Score, and Confusion Matrix.
-   - **Technologies**: Python, Scikit-learn, Pandas, NumPy, TF-IDF, NLP.
-   - **Scope Note**: Repository is currently in active development and will be linked upon release.
-
-6. **Stock Market Price Prediction** (Machine Learning · Time Series Forecasting)
-   - **Summary**: Machine learning project that retrieves historical stock market data with `yfinance`, models sequential price trends with a TensorFlow/Keras Bidirectional LSTM (BiLSTM) neural network, and visualizes actual versus predicted stock movements in an interactive Streamlit app.
-   - **Technologies**: Python, Streamlit, TensorFlow / Keras, BiLSTM, Pandas, NumPy, Matplotlib, yfinance.
-   - **GitHub**: https://github.com/Ritheshwaran22/Stock-Price-Prediction
-
-7. **FoodFlow** (Full-Stack Development · Food Pre-Booking)
-   - **Summary**: Street-food pre-booking and order management platform (underlying repository: `Stuff-and-Puff`) for momos, waffles, and savory buns, featuring menu customization, pickup-slot scheduling, and an admin/kitchen dashboard.
-   - **Technologies**: Python, Django, REST APIs, PostgreSQL, HTML5, CSS3, JavaScript.
+5. **Food Flow** (Backend & Full-Stack · Django)
+   - **Summary**: Django-based food pre-order and pickup management application featuring pickup time-slot selection, mobile-number-based order lookup, and Cashfree payment integration where configured.
+   - **Technologies**: Python, Django, SQLite / PostgreSQL, Cashfree, REST API concepts.
    - **GitHub**: https://github.com/Ritheshwaran22/Stuff-and-Puff
-
-8. **Smart File Organiser** (Python · Desktop Automation)
-   - **Summary**: Lightweight, zero-dependency Python automation utility using `pathlib` and `shutil` to categorize files by extension into organized folders with collision/overwrite prevention.
-   - **Technologies**: Python 3, pathlib, shutil, os.
-   - **GitHub**: https://github.com/Ritheshwaran22/smart_file_organiser

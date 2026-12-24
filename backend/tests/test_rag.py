@@ -333,23 +333,31 @@ def test_rag_followup_history_expands_retrieval():
 def test_new_projects_in_knowledge_base():
     docs = load_documents(KNOWLEDGE_DIR)
     filenames = [d["source"] for d in docs]
+    assert "project_agentcore.md" in filenames
     assert "project_contextflow.md" in filenames
-    assert "project_stock_market_prediction.md" in filenames
+    assert "project_cariesguard_ai.md" in filenames
+
+    agentcore_doc = next(d for d in docs if d["source"] == "project_agentcore.md")
+    assert "LangGraph" in agentcore_doc["content"]
+    assert "PostgreSQL" in agentcore_doc["content"]
+    assert "does not connect to payment gateways or process real payments" in agentcore_doc["content"].lower()
 
     contextflow_doc = next(d for d in docs if d["source"] == "project_contextflow.md")
     assert "Cross-Encoder" in contextflow_doc["content"]
     assert "lost-in-the-middle" in contextflow_doc["content"].lower()
     assert "FastAPI" in contextflow_doc["content"]
 
-    stock_doc = next(d for d in docs if d["source"] == "project_stock_market_prediction.md")
-    assert "BiLSTM" in stock_doc["content"]
-    assert "yfinance" in stock_doc["content"]
-    assert "Streamlit" in stock_doc["content"]
+    caries_doc = next(d for d in docs if d["source"] == "project_cariesguard_ai.md")
+    assert "NHANES 2017–18" in caries_doc["content"]
+    assert "Logistic Regression" in caries_doc["content"]
+    assert "Streamlit" in caries_doc["content"]
 
     overview_doc = next(d for d in docs if d["source"] == "projects_overview.md")
-    assert "1. **EvalOps**" in overview_doc["content"]
+    assert "1. **AgentCore" in overview_doc["content"]
     assert "2. **ContextFlow**" in overview_doc["content"]
-    assert "6. **Stock Market Price Prediction**" in overview_doc["content"]
+    assert "3. **EvalOps**" in overview_doc["content"]
+    assert "4. **CariesGuard AI**" in overview_doc["content"]
+    assert "5. **Food Flow**" in overview_doc["content"]
 
 
 def test_rag_retrieves_contextflow_and_stock_prediction(test_temp_dir):

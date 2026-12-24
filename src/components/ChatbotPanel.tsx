@@ -170,14 +170,14 @@ export default function ChatbotPanel({ isOpen, onClose, onNotify }: ChatbotPanel
   const activeMsgIdRef = useRef<string | null>(null);
   const streamSourcesRef = useRef<string[]>([]);
 
-  const scrollToLastUserMessage = () => {
+  const scrollToLastAssistantMessage = () => {
     const el = threadRef.current;
     if (!el) return;
     requestAnimationFrame(() => {
-      const userNodes = el.querySelectorAll('[data-sender="user"]');
-      const lastUser = userNodes[userNodes.length - 1] as HTMLElement | undefined;
-      if (lastUser) {
-        el.scrollTop = Math.max(0, lastUser.offsetTop - 12);
+      const asstNodes = el.querySelectorAll('[data-sender="assistant"]');
+      const lastAsst = asstNodes[asstNodes.length - 1] as HTMLElement | undefined;
+      if (lastAsst) {
+        el.scrollTop = Math.max(0, lastAsst.offsetTop - 8);
       }
     });
   };
@@ -241,6 +241,7 @@ export default function ChatbotPanel({ isOpen, onClose, onNotify }: ChatbotPanel
         setMessages((prev) => {
           const exists = prev.some((m) => m.id === msgId);
           if (!exists) {
+            scrollToLastAssistantMessage();
             return [
               ...prev,
               {
@@ -306,7 +307,6 @@ export default function ChatbotPanel({ isOpen, onClose, onNotify }: ChatbotPanel
       .map((m) => ({ sender: m.sender, text: m.text }));
 
     setMessages((prev) => [...prev, userMsg]);
-    scrollToLastUserMessage();
     setInputMessage('');
     setIsStreaming(true);
     setIsWaitingFirstChunk(true);

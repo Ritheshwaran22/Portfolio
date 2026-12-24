@@ -66,7 +66,7 @@ export interface JourneyItem {
 export const PERSONAL_INFO = {
   name: "Ritheshwaran M.",
   role: "AI Engineer | LLM Application Developer",
-  eyebrow: "AI ENGINEERING & LLM SYSTEMS",
+  eyebrow: "AI ENGINEERING & APPLICATION DEVELOPMENT",
   headline: "AI Engineer | LLM Application Developer",
   subheading: "Building reliable AI-powered applications and LLM-based systems.",
   heroDescription:

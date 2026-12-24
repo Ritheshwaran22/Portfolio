@@ -8,6 +8,13 @@ interface HeroProps {
   onNotify: (msg: string) => void;
 }
 
+const SERVICES = [
+  'AI/ML Application Development',
+  'LLM Integration',
+  'Full-Stack Web Application Development',
+  'Backend Development',
+];
+
 export const Hero: React.FC<HeroProps> = ({ onNotify }) => {
   const scrollToProjects = () => {
     const el = document.getElementById('projects');
@@ -81,6 +88,18 @@ export const Hero: React.FC<HeroProps> = ({ onNotify }) => {
             <GithubIcon className="w-4 h-4 text-[#e5c17d]" />
             <span>GitHub</span>
           </a>
+        </div>
+
+        {/* Services Offered */}
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-2 max-w-3xl mx-auto">
+          {SERVICES.map((service) => (
+            <span
+              key={service}
+              className="px-3 py-1.5 rounded-full text-xs font-mono bg-[#0d0f17] border border-white/[0.08] text-slate-300"
+            >
+              {service}
+            </span>
+          ))}
         </div>
       </div>
     </section>

@@ -1,5 +1,4 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useMemo, useState } from 'react';
 import {
   Code2,
   BrainCircuit,
@@ -12,16 +11,21 @@ import {
 } from 'lucide-react';
 import { SectionHeading } from './ui/SectionHeading';
 import { SKILL_CATEGORIES } from '../data/portfolioData';
+import { useReveal } from '../hooks/useReveal';
+
+const CATEGORIES = ['All', ...SKILL_CATEGORIES.map((c) => c.title)];
 
 export const Skills: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
+  const { ref, isVisible } = useReveal<HTMLDivElement>();
 
-  const categories = ['All', ...SKILL_CATEGORIES.map((c) => c.title)];
-
-  const filteredCategories =
-    selectedCategory === 'All'
-      ? SKILL_CATEGORIES
-      : SKILL_CATEGORIES.filter((c) => c.title === selectedCategory);
+  const filteredCategories = useMemo(
+    () =>
+      selectedCategory === 'All'
+        ? SKILL_CATEGORIES
+        : SKILL_CATEGORIES.filter((c) => c.title === selectedCategory),
+    [selectedCategory]
+  );
 
   const getCategoryIcon = (iconName: string) => {
     switch (iconName) {
@@ -47,9 +51,9 @@ export const Skills: React.FC = () => {
   };
 
   return (
-    <section id="skills" className="py-20 md:py-28 relative">
+    <section className="py-20 md:py-28 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Section Heading */}
         <SectionHeading
           title="Skills & Technologies"
@@ -58,7 +62,7 @@ export const Skills: React.FC = () => {
 
         {/* Category Filters */}
         <div className="flex flex-wrap items-center gap-2 mb-10" role="toolbar" aria-label="Skill category filter">
-          {categories.map((cat) => {
+          {CATEGORIES.map((cat) => {
             const isSelected = selectedCategory === cat;
             return (
               <button
@@ -78,52 +82,46 @@ export const Skills: React.FC = () => {
           })}
         </div>
 
-        {/* Clean, Uniform Grid without Artificial Counters */}
+        {/* Clean, Uniform Grid */}
         <div
-          className={`grid gap-5 ${
+          ref={ref}
+          className={`grid gap-5 reveal-section ${isVisible ? 'is-visible' : ''} ${
             selectedCategory === 'All'
               ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
               : 'grid-cols-1 sm:grid-cols-2 max-w-2xl'
           }`}
         >
-          <AnimatePresence mode="popLayout">
-            {filteredCategories.map((cat, idx) => (
-              <motion.div
-                key={cat.title}
-                layout
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.35, delay: idx * 0.03 }}
-                className="p-5 sm:p-6 rounded-2xl bg-[#0d0f17] border border-white/[0.08] hover:border-[#e5c17d]/30 hover:bg-[#10121b] transition-all duration-300 flex flex-col justify-between group shadow-[0_4px_20px_rgba(0,0,0,0.25)]"
-                data-category={cat.title}
-              >
-                <div>
-                  {/* Category Header */}
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-xl bg-[#151824] border border-white/[0.08] group-hover:border-[#e5c17d]/30 flex items-center justify-center transition-colors shrink-0">
-                      {getCategoryIcon(cat.iconName)}
-                    </div>
-                    <h3 className="text-base font-bold text-white group-hover:text-[#f3d498] transition-colors leading-snug">
-                      {cat.title}
-                    </h3>
+          {filteredCategories.map((cat) => (
+            <div
+              key={cat.title}
+              className="p-5 sm:p-6 rounded-2xl bg-[#0d0f17] border border-white/[0.08] hover:border-[#e5c17d]/30 hover:bg-[#10121b] transition-all duration-300 flex flex-col justify-between group shadow-[0_4px_20px_rgba(0,0,0,0.25)]"
+              data-category={cat.title}
+            >
+              <div>
+                {/* Category Header */}
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-xl bg-[#151824] border border-white/[0.08] group-hover:border-[#e5c17d]/30 flex items-center justify-center transition-colors shrink-0">
+                    {getCategoryIcon(cat.iconName)}
                   </div>
+                  <h3 className="text-base font-bold text-white group-hover:text-[#f3d498] transition-colors leading-snug">
+                    {cat.title}
+                  </h3>
                 </div>
+              </div>
 
-                {/* Skill Chips */}
-                <div className="flex flex-wrap gap-2 pt-3 border-t border-white/[0.06]">
-                  {cat.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="px-2.5 py-1 rounded-lg text-xs font-mono bg-[#141724] border border-white/[0.06] text-slate-300 group-hover:border-[#e5c17d]/20 hover:text-white hover:border-[#e5c17d]/40 transition-colors"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </AnimatePresence>
+              {/* Skill Chips */}
+              <div className="flex flex-wrap gap-2 pt-3 border-t border-white/[0.06]">
+                {cat.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="px-2.5 py-1 rounded-lg text-xs font-mono bg-[#141724] border border-white/[0.06] text-slate-300 group-hover:border-[#e5c17d]/20 hover:text-white hover:border-[#e5c17d]/40 transition-colors"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
 
       </div>

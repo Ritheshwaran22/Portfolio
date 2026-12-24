@@ -1,10 +1,12 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { GraduationCap, Target, BrainCircuit } from 'lucide-react';
 import { SectionHeading } from './ui/SectionHeading';
 import { PERSONAL_INFO } from '../data/portfolioData';
+import { useReveal } from '../hooks/useReveal';
 
 export const About: React.FC = () => {
+  const { ref, isVisible } = useReveal<HTMLDivElement>();
+
   const getCardIcon = (iconName: string) => {
     switch (iconName) {
       case 'GraduationCap':
@@ -19,9 +21,9 @@ export const About: React.FC = () => {
   };
 
   return (
-    <section id="about" className="py-20 md:py-28 relative">
+    <section className="py-20 md:py-28 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Section Heading */}
         <SectionHeading
           title={PERSONAL_INFO.aboutHeading}
@@ -29,16 +31,14 @@ export const About: React.FC = () => {
         />
 
         {/* Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          
+        <div
+          ref={ref}
+          className={`grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start reveal-section ${
+            isVisible ? 'is-visible' : ''
+          }`}
+        >
           {/* Main Narrative Paragraph */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-6"
-          >
+          <div className="lg:col-span-6">
             <div className="p-6 sm:p-8 md:p-9 rounded-2xl bg-[#0d0f17] border border-white/[0.08] relative overflow-hidden group hover:border-[#e5c17d]/30 transition-all duration-300 shadow-[0_8px_30px_rgba(0,0,0,0.3)]">
               <div className="font-mono text-xs uppercase tracking-widest text-[#e5c17d] mb-4 flex items-center gap-2">
                 <span className="w-2 h-0.5 bg-[#e5c17d]" />
@@ -54,17 +54,13 @@ export const About: React.FC = () => {
                 <span className="text-[#e5c17d]">LLM Application Development</span>
               </div>
             </div>
-          </motion.div>
+          </div>
 
           {/* Three Compact Information Cards: Education, Focus, Approach */}
           <div className="lg:col-span-6 flex flex-col gap-4">
-            {PERSONAL_INFO.infoCards.map((card, index) => (
-              <motion.div
+            {PERSONAL_INFO.infoCards.map((card) => (
+              <div
                 key={card.title}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.45, delay: index * 0.08 }}
                 className="group p-5 sm:p-6 rounded-2xl bg-[#0d0f17] border border-white/[0.07] hover:border-[#e5c17d]/30 hover:bg-[#10121b] transition-all duration-300 relative overflow-hidden"
               >
                 <div className="flex items-start gap-4">
@@ -85,7 +81,7 @@ export const About: React.FC = () => {
                     )}
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
 

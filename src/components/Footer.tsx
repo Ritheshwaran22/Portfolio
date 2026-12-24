@@ -8,7 +8,7 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="border-t border-white/[0.08] bg-[#050608] py-12 relative">
+    <footer className="border-t border-white/[0.08] bg-[#050608] py-12 relative below-fold-section">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
         
         {/* Name & Role */}

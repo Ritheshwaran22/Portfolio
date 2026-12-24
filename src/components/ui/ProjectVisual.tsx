@@ -38,7 +38,7 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ type, featured = f
           {/* Header Bar */}
           <div className="flex items-center justify-between border-b border-white/[0.08] pb-3 mb-3.5">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
               <span className="text-white font-semibold tracking-wide">EvalOps Run #1042</span>
               <span className="text-[10px] text-slate-400 hidden sm:inline">fastapi-engine</span>
             </div>
@@ -267,12 +267,22 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ type, featured = f
         <div className="w-full h-full flex flex-col justify-between rounded-2xl border border-white/[0.08] relative overflow-hidden font-mono text-xs select-none group/visual">
           {/* Background Generative Vision Studio Visual */}
           <div className="absolute inset-0">
-            <img
-              src="/projects/neural-mirror.jpg"
-              alt="Neural Hallucination Mirror real-time generative computer vision studio visual"
-              className="w-full h-full object-cover object-center group-hover/visual:scale-105 transition-transform duration-700"
-              loading="lazy"
-            />
+            <picture>
+              <source
+                type="image/webp"
+                srcSet="/projects/neural-mirror-480w.webp 480w, /projects/neural-mirror-800w.webp 800w"
+                sizes="(max-width: 1024px) 100vw, 42vw"
+              />
+              <img
+                src="/projects/neural-mirror.jpg"
+                alt="Neural Hallucination Mirror real-time generative computer vision studio visual"
+                width={800}
+                height={447}
+                className="w-full h-full object-cover object-center group-hover/visual:scale-105 transition-transform duration-700"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
             {/* Subtle Gradient Overlay for high text contrast */}
             <div className="absolute inset-0 bg-gradient-to-t from-[#090b10] via-[#090b10]/20 to-[#090b10]/60" />
           </div>
@@ -282,7 +292,7 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ type, featured = f
             {/* Top Row */}
             <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-cyan-400" />
                 <span className="text-white font-bold tracking-wide">Generative Vision Studio</span>
               </div>
               <span className="text-[10px] px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-semibold">
@@ -439,12 +449,22 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ type, featured = f
         <div className="w-full h-full flex flex-col justify-between rounded-2xl border border-white/[0.08] relative overflow-hidden font-mono text-xs select-none group/visual">
           {/* Background Food Photography */}
           <div className="absolute inset-0">
-            <img
-              src="/projects/foodflow.jpg"
-              alt="FoodFlow street-food menu with gourmet steamed momos and waffles"
-              className="w-full h-full object-cover object-center group-hover/visual:scale-105 transition-transform duration-700"
-              loading="lazy"
-            />
+            <picture>
+              <source
+                type="image/webp"
+                srcSet="/projects/foodflow-480w.webp 480w, /projects/foodflow-800w.webp 800w"
+                sizes="(max-width: 1024px) 100vw, 42vw"
+              />
+              <img
+                src="/projects/foodflow.jpg"
+                alt="FoodFlow street-food menu with gourmet steamed momos and waffles"
+                width={800}
+                height={447}
+                className="w-full h-full object-cover object-center group-hover/visual:scale-105 transition-transform duration-700"
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
             {/* Gradient Overlay for high text contrast */}
             <div className="absolute inset-0 bg-gradient-to-t from-[#090b10] via-[#090b10]/75 to-[#090b10]/40" />
           </div>
@@ -454,7 +474,7 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ type, featured = f
             {/* Top Row */}
             <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-amber-400" />
                 <span className="text-white font-bold tracking-wide">FoodFlow Kitchen</span>
               </div>
               <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 font-semibold">

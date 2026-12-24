@@ -378,3 +378,27 @@ def test_rag_retrieves_contextflow_and_stock_prediction(test_temp_dir):
         assert "project_contextflow.md" in cmp_sources
 
 
+def test_rag_stream_query_emits_chunks_incrementally():
+    service = RAGService()
+    service.retrieve = MagicMock(return_value=(
+        ["EvalOps provides deterministic release gates."],
+        [{"source": "project_evalops.md", "section": "projects"}]
+    ))
+
+    mock_client = MagicMock()
+    mock_client.models.generate_content_stream.return_value = iter([
+        MagicMock(text="EvalOps "),
+        MagicMock(text="uses deterministic "),
+        MagicMock(text="release gates.")
+    ])
+    service._gemini_client = mock_client
+
+    with patch.object(settings, "GEMINI_API_KEY", "mock-key"):
+        events = list(service.stream_query("Tell me about EvalOps."))
+        assert events[0] == {"event": "meta", "data": {"sources": ["project_evalops.md"]}}
+        chunks = [e["data"]["text"] for e in events if e["event"] == "chunk"]
+        assert chunks == ["EvalOps ", "uses deterministic ", "release gates."]
+        assert events[-1] == {"event": "done", "data": {"sources": ["project_evalops.md"]}}
+
+
+

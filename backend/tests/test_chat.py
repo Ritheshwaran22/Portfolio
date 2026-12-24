@@ -132,3 +132,35 @@ def test_chat_with_history(client):
         mock_answer.assert_called_once()
         _, kwargs = mock_answer.call_args
         assert len(kwargs["history"]) == 2
+
+
+def test_chat_stream_sse(client):
+    def fake_stream(query, history=None):
+        yield {"event": "meta", "data": {"sources": ["project_evalops.md"]}}
+        yield {"event": "chunk", "data": {"text": "EvalOps "}}
+        yield {"event": "chunk", "data": {"text": "uses deterministic gates."}}
+        yield {"event": "done", "data": {"sources": ["project_evalops.md"]}}
+
+    with patch("backend.main.rag_service.stream_query", side_effect=fake_stream):
+        with client.stream(
+            "POST",
+            "/api/chat/stream",
+            json={"message": "Tell me about EvalOps."}
+        ) as response:
+            assert response.status_code == 200
+            assert response.headers["content-type"].startswith("text/event-stream")
+            body = "".join(response.iter_text())
+            assert "event: meta" in body
+            assert "event: chunk" in body
+            assert "EvalOps " in body
+            assert "uses deterministic gates." in body
+            assert "event: done" in body
+
+
+def test_chat_stream_rate_limit(client):
+    with patch("backend.main.rate_limiter.is_allowed", return_value=False):
+        response = client.post(
+            "/api/chat/stream",
+            json={"message": "Hello"}
+        )
+        assert response.status_code == 429

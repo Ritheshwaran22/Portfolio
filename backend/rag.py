@@ -2,7 +2,7 @@ import logging
 import math
 import re
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, Iterator, List, Optional, Tuple
 
 from google import genai
 from google.genai import types
@@ -466,7 +466,7 @@ class RAGService:
                 "answer": (
                     "Hi! I'm **Rithesh's AI**, Ritheshwaran M.'s portfolio assistant.\n\n"
                     "You can ask me about:\n\n"
-                    "- **AI & Software Projects:** EvalOps, Resume Agent, Neural Hallucination Mirror, Sentiment Classifier, FoodFlow, or Smart File Organiser\n"
+                    "- **AI & Software Projects:** EvalOps, ContextFlow, Resume Agent, Neural Hallucination Mirror, Sentiment Classifier, Stock Market Price Prediction, FoodFlow, or Smart File Organiser\n"
                     "- **Experience & Education:** His Python internships at InternPe and Skiez Technologies, and his B.Tech in AI & Data Science\n"
                     "- **Technical Skills & Contact:** His Python/LLM/backend stack, GitHub, LinkedIn, or email"
                 ),
@@ -474,54 +474,49 @@ class RAGService:
             }
         return None
 
-    def answer_query(
+    def _prepare_prompt_and_sources(
         self,
         user_message: str,
         history: Optional[List[Dict[str, str]]] = None
-    ) -> Dict[str, Any]:
-        """End-to-end RAG query flow."""
-        # 1. Check for API key presence
+    ) -> Tuple[Optional[str], List[str], Optional[Dict[str, Any]]]:
+        """Validate credentials, retrieve relevant chunks, and construct the grounded prompt."""
         if not settings.GEMINI_API_KEY:
-            return {
+            return None, [], {
                 "answer": "The AI assistant is currently initializing its backend credentials. Please configure the GEMINI_API_KEY in the backend environment to enable live responses.",
                 "sources": [],
                 "error": "GEMINI_API_KEY_MISSING"
             }
 
-        # 2. Retrieve relevant context (resolving follow-ups if history is provided)
         retrieval_query = self._build_retrieval_query(user_message, history)
         try:
             chunks, metadatas = self.retrieve(retrieval_query)
         except Exception as e:
             logger.error(f"Error during vector retrieval: {e}", exc_info=True)
-            return {
+            return None, [], {
                 "answer": "I encountered an issue searching my portfolio knowledge base. Please try again shortly.",
                 "sources": [],
                 "error": str(e)
             }
 
-        # If no relevant context was found in the index, still handle greetings gracefully
         if not chunks:
             greeting_resp = self._handle_greeting(user_message)
             if greeting_resp is not None:
-                return greeting_resp
+                return None, [], greeting_resp
             logger.warning(f"No relevant context retrieved for query: '{user_message}'")
-            return {
+            return None, [], {
                 "answer": "I don't have enough verified information in my portfolio records to answer that question accurately. You can explore the projects section or reach out directly through the Contact page.",
                 "sources": [],
                 "error": "NO_CONTEXT_RETRIEVED"
             }
 
-        # Extract unique source names
         seen_sources = set()
-        sources = []
+        sources: List[str] = []
         for meta in metadatas:
             src = meta.get("source") or meta.get("title")
             if src and src not in seen_sources:
                 seen_sources.add(src)
                 sources.append(src)
 
-        # Format context block
         context_text = "\n\n---\n\n".join(
             f"[Source: {meta.get('source', 'Unknown')} | Section: {meta.get('section', 'general')}]\n{chunk}"
             for chunk, meta in zip(chunks, metadatas)
@@ -555,8 +550,21 @@ class RAGService:
             f"- If the answer cannot be determined from the documents, state that you don't have enough verified information.\n"
             f"- Do not use meta phrases like 'Based on the context' or 'According to the documents'."
         )
+        return prompt, sources, None
 
-        # 4. Call Gemini Model
+    def answer_query(
+        self,
+        user_message: str,
+        history: Optional[List[Dict[str, str]]] = None
+    ) -> Dict[str, Any]:
+        """End-to-end RAG query flow."""
+        prompt, sources, early_response = self._prepare_prompt_and_sources(user_message, history)
+        if early_response is not None or prompt is None:
+            return early_response or {
+                "answer": "I was unable to generate a response. Please try rephrasing your question.",
+                "sources": []
+            }
+
         try:
             client = self.get_gemini_client()
             response = client.models.generate_content(
@@ -588,6 +596,79 @@ class RAGService:
                 "sources": [],
                 "error": str(e)
             }
+
+    def stream_query(
+        self,
+        user_message: str,
+        history: Optional[List[Dict[str, str]]] = None
+    ) -> Iterator[Dict[str, Any]]:
+        """Stream RAG response chunks incrementally from Gemini."""
+        prompt, sources, early_response = self._prepare_prompt_and_sources(user_message, history)
+        if early_response is not None or prompt is None:
+            err_code = (early_response or {}).get("error")
+            answer_msg = (early_response or {}).get("answer", "")
+            if err_code and err_code != "NO_CONTEXT_RETRIEVED":
+                yield {
+                    "event": "error",
+                    "data": {"error": err_code, "message": answer_msg}
+                }
+                return
+            yield {"event": "meta", "data": {"sources": (early_response or {}).get("sources", [])}}
+            if answer_msg:
+                yield {"event": "chunk", "data": {"text": answer_msg}}
+            yield {"event": "done", "data": {"sources": (early_response or {}).get("sources", [])}}
+            return
+
+        yield {"event": "meta", "data": {"sources": sources}}
+
+        stream = None
+        emitted_any = False
+        try:
+            client = self.get_gemini_client()
+            stream = client.models.generate_content_stream(
+                model=settings.GEMINI_MODEL,
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    system_instruction=SYSTEM_INSTRUCTION,
+                    temperature=0.15,
+                )
+            )
+            for chunk in stream:
+                chunk_text = getattr(chunk, "text", None)
+                if chunk_text:
+                    emitted_any = True
+                    yield {"event": "chunk", "data": {"text": chunk_text}}
+
+            if not emitted_any:
+                yield {
+                    "event": "chunk",
+                    "data": {"text": "I was unable to generate a response. Please try rephrasing your question."}
+                }
+            yield {"event": "done", "data": {"sources": sources}}
+        except APIError as api_err:
+            logger.error(f"Gemini streaming API error: {api_err}")
+            yield {
+                "event": "error",
+                "data": {
+                    "error": "UPSTREAM_API_ERROR",
+                    "message": "The AI assistant is momentarily unavailable due to an upstream API issue. Please try again in a few moments."
+                }
+            }
+        except Exception as e:
+            logger.error(f"Unexpected error in Gemini streaming: {e}", exc_info=True)
+            yield {
+                "event": "error",
+                "data": {
+                    "error": str(e),
+                    "message": "An unexpected error occurred while processing your question. Please try again."
+                }
+            }
+        finally:
+            if stream is not None and hasattr(stream, "close"):
+                try:
+                    stream.close()
+                except Exception:
+                    pass
 
 
 # Singleton instance

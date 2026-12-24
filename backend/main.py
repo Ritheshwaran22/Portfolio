@@ -1,9 +1,12 @@
+import json
 import time
 from collections import defaultdict
-from typing import List, Literal, Optional
+from typing import Dict, List, Literal, Optional, Tuple
 from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
+from starlette.concurrency import iterate_in_threadpool
 
 from backend.config import settings
 from backend.rag import rag_service
@@ -88,11 +91,8 @@ def health_check():
         ready=is_ready
     )
 
-@app.post("/api/chat", response_model=ChatResponse)
-@app.post("/chat", response_model=ChatResponse)
-async def chat(payload: ChatRequest, request: Request):
-    """Chat endpoint for querying Ritheshwaran's portfolio."""
-    # Rate limit check
+def _prepare_chat_request(payload: ChatRequest, request: Request) -> Tuple[str, List[Dict[str, str]]]:
+    """Apply IP rate limiting and input validation consistently across chat endpoints."""
     client_ip = request.client.host if request.client else "unknown"
     forwarded_for = request.headers.get("x-forwarded-for")
     if forwarded_for:
@@ -104,7 +104,6 @@ async def chat(payload: ChatRequest, request: Request):
             detail="Rate limit exceeded. Please wait a moment before sending another message."
         )
 
-    # Sanitize and validate input
     user_query = payload.message.strip()
     if not user_query:
         raise HTTPException(
@@ -112,11 +111,20 @@ async def chat(payload: ChatRequest, request: Request):
             detail="Message cannot be empty or contain only whitespace."
         )
 
+    history_payload = [
+        {"sender": item.sender, "text": item.text}
+        for item in payload.history[-6:]
+    ]
+    return user_query, history_payload
+
+
+@app.post("/api/chat", response_model=ChatResponse)
+@app.post("/chat", response_model=ChatResponse)
+async def chat(payload: ChatRequest, request: Request):
+    """Chat endpoint for querying Ritheshwaran's portfolio."""
+    user_query, history_payload = _prepare_chat_request(payload, request)
+
     try:
-        history_payload = [
-            {"sender": item.sender, "text": item.text}
-            for item in payload.history[-6:]
-        ]
         if history_payload:
             result = rag_service.answer_query(user_query, history=history_payload)
         else:
@@ -126,11 +134,59 @@ async def chat(payload: ChatRequest, request: Request):
             sources=result.get("sources", []),
             error=result.get("error")
         )
-    except Exception as e:
+    except Exception:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="An error occurred while generating the response."
         )
+
+
+def _format_sse(event: str, data: Dict) -> str:
+    return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
+
+
+@app.post("/api/chat/stream")
+@app.post("/chat/stream")
+async def chat_stream(payload: ChatRequest, request: Request):
+    """Server-Sent Events (SSE) streaming chat endpoint."""
+    user_query, history_payload = _prepare_chat_request(payload, request)
+
+    async def event_generator():
+        sync_stream = rag_service.stream_query(
+            user_query,
+            history=history_payload if history_payload else None
+        )
+        try:
+            async for item in iterate_in_threadpool(sync_stream):
+                if await request.is_disconnected():
+                    break
+                event_name = item.get("event", "chunk")
+                event_data = item.get("data", {})
+                yield _format_sse(event_name, event_data)
+        except Exception as exc:
+            yield _format_sse(
+                "error",
+                {
+                    "error": str(exc),
+                    "message": "An unexpected error occurred while streaming the response."
+                }
+            )
+        finally:
+            if hasattr(sync_stream, "close"):
+                try:
+                    sync_stream.close()
+                except Exception:
+                    pass
+
+    return StreamingResponse(
+        event_generator(),
+        media_type="text/event-stream",
+        headers={
+            "Cache-Control": "no-cache, no-transform",
+            "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",
+        },
+    )
 
 if __name__ == "__main__":
     import uvicorn

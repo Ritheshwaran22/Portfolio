@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
@@ -15,34 +14,56 @@ const NAV_ITEMS = [
   { label: 'Journey', href: '#journey' },
 ];
 
+const SECTION_IDS = ['home', 'about', 'skills', 'projects', 'journey', 'contact'];
+
 export const Navbar: React.FC<NavbarProps> = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
+    let ticking = false;
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 30);
-
-      // Simple active section detection
-      const sections = ['home', 'about', 'skills', 'projects', 'journey', 'contact'];
-      const scrollPosition = window.scrollY + 200;
-
-      for (const section of sections) {
-        const el = document.getElementById(section);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(section);
-            break;
-          }
-        }
-      }
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const scrolled = window.scrollY > 30;
+        setIsScrolled((prev) => (prev === scrolled ? prev : scrolled));
+        ticking = false;
+      });
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+
+    const observedElements = SECTION_IDS
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (observedElements.length === 0) return;
+
+    // Track active section without forced reflow reads inside scroll handlers
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+    );
+
+    for (const el of observedElements) {
+      observer.observe(el);
+    }
+
+    return () => observer.disconnect();
   }, []);
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
@@ -52,6 +73,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
     const element = document.getElementById(targetId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
+      setActiveSection(targetId);
     }
   };
 
@@ -59,7 +81,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled
-          ? 'py-3.5 bg-[#060709]/90 backdrop-blur-md border-b border-[#e5c17d]/15 shadow-[0_4px_24px_rgba(0,0,0,0.5)]'
+          ? 'py-3.5 bg-[#060709]/92 backdrop-blur-md border-b border-[#e5c17d]/15 shadow-[0_4px_24px_rgba(0,0,0,0.5)]'
           : 'py-5 bg-transparent'
       }`}
     >
@@ -77,7 +99,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-1 lg:gap-2">
+        <nav className="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Primary navigation">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.href.replace('#', '');
             return (
@@ -85,20 +107,13 @@ export const Navbar: React.FC<NavbarProps> = () => {
                 key={item.label}
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href)}
-                className={`relative px-4 py-2 text-sm font-medium transition-all rounded-full ${
+                className={`relative px-4 py-2 text-sm font-medium transition-colors rounded-full ${
                   isActive
-                    ? 'text-[#e5c17d]'
-                    : 'text-slate-300 hover:text-white hover:bg-white/[0.04]'
+                    ? 'text-[#e5c17d] border border-[#e5c17d]/35 bg-[#e5c17d]/5'
+                    : 'text-slate-300 hover:text-white hover:bg-white/[0.04] border border-transparent'
                 }`}
               >
                 {item.label}
-                {isActive && (
-                  <motion.span
-                    layoutId="navbar-active-indicator"
-                    className="absolute inset-0 rounded-full border border-[#e5c17d]/35 bg-[#e5c17d]/5 -z-10"
-                    transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-                  />
-                )}
               </a>
             );
           })}
@@ -115,7 +130,9 @@ export const Navbar: React.FC<NavbarProps> = () => {
 
         {/* Mobile Hamburger Toggle */}
         <button
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          type="button"
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+          aria-expanded={mobileMenuOpen}
           aria-label="Toggle navigation menu"
           className="md:hidden w-10 h-10 rounded-xl bg-[#12141c] border border-white/10 flex items-center justify-center text-slate-300 hover:text-white transition-colors"
         >
@@ -124,52 +141,44 @@ export const Navbar: React.FC<NavbarProps> = () => {
       </div>
 
       {/* Mobile Menu Overlay */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="md:hidden overflow-hidden bg-[#0a0b10]/98 border-b border-[#e5c17d]/20 backdrop-blur-xl px-6 py-6"
-          >
-            <div className="flex flex-col gap-2">
-              <div className="text-xs font-mono text-[#e5c17d]/70 uppercase tracking-widest px-3 mb-2">
-                Navigation
-              </div>
-              {NAV_ITEMS.map((item) => {
-                const isActive = activeSection === item.href.replace('#', '');
-                return (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    onClick={(e) => handleNavClick(e, item.href)}
-                    className={`px-4 py-3 rounded-xl text-base font-medium transition-colors flex items-center justify-between ${
-                      isActive
-                        ? 'bg-[#e5c17d]/10 text-[#e5c17d] border border-[#e5c17d]/30'
-                        : 'text-slate-300 hover:text-white hover:bg-white/5'
-                    }`}
-                  >
-                    <span>{item.label}</span>
-                    {isActive && <div className="w-1.5 h-1.5 rounded-full bg-[#e5c17d]" />}
-                  </a>
-                );
-              })}
-
-              <div className="pt-4 mt-2 border-t border-white/10">
-                <a
-                  href="#contact"
-                  onClick={(e) => handleNavClick(e, '#contact')}
-                  className="w-full py-3 rounded-xl text-center text-xs font-semibold uppercase tracking-wider text-[#0a0a0c] bg-gradient-to-r from-[#f3d498] via-[#e5c17d] to-[#c79a48] flex items-center justify-center gap-2"
-                >
-                  <span>Let's Talk</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
-              </div>
+      {mobileMenuOpen && (
+        <div className="md:hidden bg-[#0a0b10]/98 border-b border-[#e5c17d]/20 backdrop-blur-md px-6 py-6">
+          <div className="flex flex-col gap-2">
+            <div className="text-xs font-mono text-[#e5c17d]/70 uppercase tracking-widest px-3 mb-2">
+              Navigation
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.href.replace('#', '');
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={(e) => handleNavClick(e, item.href)}
+                  className={`px-4 py-3 rounded-xl text-base font-medium transition-colors flex items-center justify-between ${
+                    isActive
+                      ? 'bg-[#e5c17d]/10 text-[#e5c17d] border border-[#e5c17d]/30'
+                      : 'text-slate-300 hover:text-white hover:bg-white/5'
+                  }`}
+                >
+                  <span>{item.label}</span>
+                  {isActive && <div className="w-1.5 h-1.5 rounded-full bg-[#e5c17d]" />}
+                </a>
+              );
+            })}
+
+            <div className="pt-4 mt-2 border-t border-white/10">
+              <a
+                href="#contact"
+                onClick={(e) => handleNavClick(e, '#contact')}
+                className="w-full py-3 rounded-xl text-center text-xs font-semibold uppercase tracking-wider text-[#0a0a0c] bg-gradient-to-r from-[#f3d498] via-[#e5c17d] to-[#c79a48] flex items-center justify-center gap-2"
+              >
+                <span>Let's Talk</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 };

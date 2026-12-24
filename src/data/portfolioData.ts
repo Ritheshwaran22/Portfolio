@@ -3,8 +3,8 @@
 export const PROFILE_IMAGE = "";
 
 // Resume PDF Configuration
-// Place your actual resume PDF at "public/resume.pdf" and set this to "/resume.pdf".
-export const RESUME_URL = "";
+// Served directly from public/resume.pdf
+export const RESUME_URL = "/resume.pdf";
 
 // Social Links Configuration
 export const SOCIAL_LINKS = {

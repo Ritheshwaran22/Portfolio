@@ -140,7 +140,7 @@ export const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
 
         <SectionHeading
           title="Selected Projects"
-          subtitle="Five focused projects covering policy-enforced AI agents, RAG context optimization, LLM evaluation, machine learning, and Django backend systems."
+          subtitle="A curated collection of software engineering and AI projects showcasing practical problem-solving, intelligent systems, and application development."
         />
 
         <div className="space-y-6 md:space-y-8">

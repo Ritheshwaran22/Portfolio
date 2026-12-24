@@ -5,6 +5,7 @@
 - **Category**: Backend & Full-Stack · Django
 - **Tagline**: Django-based food pre-order and pickup management application that allows customers to place orders, select convenient pickup slots, and look up orders by mobile number.
 - **GitHub Repository**: https://github.com/Ritheshwaran22/Stuff-and-Puff
+- **Live Demo**: https://stuff-and-puff.vercel.app
 - **Technologies Used**: Python, Django, SQLite / PostgreSQL, Cashfree (where configured), REST API concepts
 
 ## Architecture & Workflow

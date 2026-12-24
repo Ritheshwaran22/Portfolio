@@ -28,3 +28,4 @@ Ritheshwaran M. features five selected projects in the main portfolio:
    - **Summary**: Django-based food pre-order and pickup management application featuring pickup time-slot selection, mobile-number-based order lookup, and Cashfree payment integration where configured.
    - **Technologies**: Python, Django, SQLite / PostgreSQL, Cashfree, REST API concepts.
    - **GitHub**: https://github.com/Ritheshwaran22/Stuff-and-Puff
+   - **Live Demo**: https://stuff-and-puff.vercel.app

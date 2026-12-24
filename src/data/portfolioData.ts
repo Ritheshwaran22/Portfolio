@@ -536,6 +536,7 @@ export const PROJECTS: ProjectItem[] = [
       "Payment integration using Cashfree where configured"
     ],
     githubUrl: "https://github.com/Ritheshwaran22/Stuff-and-Puff",
+    liveUrl: "https://stuff-and-puff.vercel.app",
     visualType: "foodflow",
     imageAlt: "Food Flow Django pre-order and pickup slot management preview",
     architecture: [

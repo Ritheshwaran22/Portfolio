@@ -19,41 +19,41 @@ export const Hero: React.FC<HeroProps> = ({ onNotify }) => {
   return (
     <section
       id="home"
-      className="relative min-h-[calc(100dvh-4.5rem)] pt-28 sm:pt-32 md:pt-36 pb-14 sm:pb-16 md:pb-20 flex items-center justify-center overflow-hidden bg-subtle-grid"
+      className="relative min-h-[82dvh] pt-28 sm:pt-32 md:pt-36 pb-16 sm:pb-20 md:pb-24 flex items-center justify-center overflow-hidden bg-subtle-grid"
     >
       {/* Subtle radial ambient glow (no expensive GPU blur pass) */}
-      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] sm:w-[900px] h-[450px] bg-[radial-gradient(ellipse_at_center,rgba(229,193,125,0.08)_0%,rgba(229,193,125,0.02)_45%,transparent_72%)] pointer-events-none" />
+      <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] sm:w-[900px] h-[420px] bg-[radial-gradient(ellipse_at_center,rgba(229,193,125,0.08)_0%,rgba(229,193,125,0.02)_45%,transparent_72%)] pointer-events-none" />
 
-      <div className="relative max-w-[1140px] mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col items-center text-center z-10">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex flex-col items-center text-center z-10">
         {/* Eyebrow & Availability Badge */}
-        <div className="flex flex-col sm:flex-row items-center gap-2.5 mb-5">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#12141c] border border-[#e5c17d]/30 text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[#e5c17d]">
+        <div className="flex flex-wrap items-center justify-center gap-2.5 mb-6">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#12141c] border border-[#e5c17d]/30 text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[#e5c17d]">
             <span>{PERSONAL_INFO.eyebrow}</span>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#10121a] border border-white/10 text-xs font-mono text-slate-300">
-            <span className="inline-flex rounded-full h-2 w-2 bg-emerald-400" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#10121a] border border-white/10 text-xs font-mono text-slate-200">
+            <span className="inline-flex rounded-full h-2 w-2 bg-emerald-400 shrink-0" />
             <span>{PERSONAL_INFO.status}</span>
           </div>
         </div>
 
         {/* Main Headline (renders immediately for fast LCP) */}
-        <h1 className="text-[clamp(1.85rem,4.2vw,3.35rem)] font-display font-extrabold tracking-tight text-white leading-[1.14] w-full max-w-[1140px] mx-auto">
+        <h1 className="text-[clamp(1.75rem,4.4vw,3.4rem)] font-display font-extrabold tracking-tight text-white leading-[1.15] max-w-4xl mx-auto break-words">
           <span className="gold-gradient-text">{PERSONAL_INFO.headline}</span>
         </h1>
 
         {/* Subheading */}
-        <p className="mt-3 text-base sm:text-lg md:text-xl font-display font-medium text-slate-200 tracking-tight">
+        <p className="mt-4 text-base sm:text-lg md:text-xl font-display font-medium text-slate-200 tracking-tight max-w-2xl mx-auto">
           {PERSONAL_INFO.subheading}
         </p>
 
         {/* Concise Introduction */}
-        <p className="mt-4 text-sm sm:text-base md:text-lg text-slate-300/90 leading-relaxed font-light max-w-[680px] mx-auto">
+        <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed font-light max-w-2xl mx-auto">
           {PERSONAL_INFO.heroDescription}
         </p>
 
-        {/* Visually Consistent Action Buttons */}
-        <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full sm:w-auto max-w-xs sm:max-w-none">
+        {/* Consistent Action Buttons */}
+        <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 w-full max-w-[260px] sm:max-w-none">
           <button
             type="button"
             onClick={scrollToProjects}

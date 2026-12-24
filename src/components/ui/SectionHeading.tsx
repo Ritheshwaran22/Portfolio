@@ -17,12 +17,13 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   className = ''
 }) => {
   const { ref, isVisible } = useReveal<HTMLDivElement>();
+  const isCentered = alignment === 'center';
 
   return (
     <div
       ref={ref}
-      className={`mb-12 md:mb-16 reveal-section ${isVisible ? 'is-visible' : ''} ${
-        alignment === 'center' ? 'text-center mx-auto' : 'text-left'
+      className={`mb-10 md:mb-12 reveal-section ${isVisible ? 'is-visible' : ''} ${
+        isCentered ? 'text-center mx-auto' : 'text-left'
       } ${className}`}
     >
       {badge && (
@@ -32,12 +33,16 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
         </div>
       )}
 
-      <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white uppercase break-words">
+      <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-white uppercase break-words leading-tight">
         {title}
       </h2>
 
       {subtitle && (
-        <p className="mt-4 text-slate-400 text-base md:text-lg max-w-2xl leading-relaxed">
+        <p
+          className={`mt-3 text-slate-400 text-sm sm:text-base md:text-lg max-w-2xl leading-relaxed ${
+            isCentered ? 'mx-auto' : ''
+          }`}
+        >
           {subtitle}
         </p>
       )}

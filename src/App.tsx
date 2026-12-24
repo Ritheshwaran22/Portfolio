@@ -13,12 +13,10 @@ const Journey = lazy(() => import('./components/Journey').then((m) => ({ default
 const Contact = lazy(() => import('./components/Contact').then((m) => ({ default: m.Contact })));
 const Footer = lazy(() => import('./components/Footer').then((m) => ({ default: m.Footer })));
 const ProjectDetailModal = lazy(() => import('./components/ProjectDetailModal'));
-const DeveloperTerminal = lazy(() => import('./components/DeveloperTerminal'));
 
 export function App() {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
-  const [terminalOpen, setTerminalOpen] = useState(false);
   const toastTimerRef = useRef<number | null>(null);
 
   const showToast = useCallback((message: string) => {
@@ -43,30 +41,30 @@ export function App() {
   return (
     <div className="min-h-screen bg-[#060709] text-slate-100 flex flex-col selection:bg-[#e5c17d]/30 selection:text-[#faeed1] relative overflow-x-hidden">
       {/* Sticky/Fixed Navigation */}
-      <Navbar onNotify={showToast} onOpenTerminal={() => setTerminalOpen(true)} />
+      <Navbar onNotify={showToast} />
 
-      {/* Main Content Sections */}
+      {/* Main Content — Exactly Six Sections */}
       <main className="flex-1 w-full">
         <Hero onNotify={showToast} />
-        <DeferredSection id="about" minHeight="500px">
+        <DeferredSection id="about" minHeight="440px">
           <About />
         </DeferredSection>
-        <DeferredSection id="skills" minHeight="520px">
+        <DeferredSection id="skills" minHeight="560px">
           <Skills />
         </DeferredSection>
-        <DeferredSection id="projects" minHeight="1200px">
+        <DeferredSection id="projects" minHeight="1100px">
           <Projects onNotify={showToast} onSelectProject={setActiveProject} />
         </DeferredSection>
-        <DeferredSection id="journey" minHeight="680px">
+        <DeferredSection id="journey" minHeight="620px">
           <Journey />
         </DeferredSection>
-        <DeferredSection id="contact" minHeight="380px">
+        <DeferredSection id="contact" minHeight="320px">
           <Contact onNotify={showToast} />
         </DeferredSection>
       </main>
 
       {/* Footer */}
-      <DeferredSection id="footer" minHeight="140px">
+      <DeferredSection id="footer" minHeight="120px">
         <Footer />
       </DeferredSection>
 
@@ -76,16 +74,6 @@ export function App() {
           <ProjectDetailModal
             project={activeProject}
             onClose={() => setActiveProject(null)}
-          />
-        </Suspense>
-      )}
-
-      {/* Optional Lazy-Loaded Developer Terminal */}
-      {terminalOpen && (
-        <Suspense fallback={null}>
-          <DeveloperTerminal
-            isOpen={terminalOpen}
-            onClose={() => setTerminalOpen(false)}
           />
         </Suspense>
       )}

@@ -1,10 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight, Terminal } from 'lucide-react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
 interface NavbarProps {
   onNotify: (msg: string) => void;
-  onOpenTerminal?: () => void;
 }
 
 const NAV_ITEMS = [
@@ -17,7 +16,7 @@ const NAV_ITEMS = [
 
 const SECTION_IDS = ['home', 'about', 'skills', 'projects', 'journey', 'contact'];
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
+export const Navbar: React.FC<NavbarProps> = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
@@ -118,19 +117,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
             );
           })}
 
-          {onOpenTerminal && (
-            <button
-              type="button"
-              onClick={onOpenTerminal}
-              aria-label="Open developer terminal"
-              title="Developer Terminal"
-              className="ml-1.5 inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-mono text-slate-300 hover:text-[#e5c17d] bg-[#10121a] border border-white/10 hover:border-[#e5c17d]/35 transition-colors cursor-pointer"
-            >
-              <Terminal className="w-3.5 h-3.5 text-[#e5c17d]" />
-              <span>CLI</span>
-            </button>
-          )}
-
           <a
             href="#contact"
             onClick={(e) => handleNavClick(e, '#contact')}
@@ -141,18 +127,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
           </a>
         </nav>
 
-        {/* Mobile / Tablet Controls */}
-        <div className="flex lg:hidden items-center gap-2">
-          {onOpenTerminal && (
-            <button
-              type="button"
-              onClick={onOpenTerminal}
-              aria-label="Open developer terminal"
-              className="w-9 h-9 rounded-xl bg-[#12141c] border border-white/10 flex items-center justify-center text-[#e5c17d] hover:border-[#e5c17d]/40 transition-colors"
-            >
-              <Terminal className="w-4 h-4" />
-            </button>
-          )}
+        {/* Mobile / Tablet Menu Button */}
+        <div className="flex lg:hidden items-center">
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -167,11 +143,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
 
       {/* Mobile Menu Overlay */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#0a0b10]/98 border-b border-[#e5c17d]/20 px-6 py-5">
+        <div className="lg:hidden bg-[#0a0b10]/98 border-b border-[#e5c17d]/20 px-4 sm:px-6 py-5">
           <div className="flex flex-col gap-1.5">
-            <div className="text-xs font-mono text-[#e5c17d]/70 uppercase tracking-widest px-3 mb-1">
-              Navigation
-            </div>
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.href.replace('#', '');
               return (

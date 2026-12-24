@@ -8,7 +8,7 @@
 - **Model**: Logistic Regression with L2 regularization (Scikit-learn)
 - **Interface**: Streamlit
 - **Technologies Used**: Python, Scikit-learn, Logistic Regression, Streamlit, NHANES 2017–18
-- **Repository Status**: GitHub repository and live deployment URLs are not yet published on the portfolio.
+- **GitHub Repository**: https://github.com/Ritheshwaran22/CarriesGuard-AI
 
 ## Architecture & Workflow
 `Dataset → Preprocessing → Logistic Regression → Prediction → Results`

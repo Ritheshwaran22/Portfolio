@@ -1,29 +1,21 @@
-import React, { useMemo, useState } from 'react';
+import React from 'react';
 import {
   Code2,
   BrainCircuit,
   Sparkles,
   Server,
   Database,
-  Terminal
+  Terminal,
+  ShieldCheck,
+  Layout,
+  Lock
 } from 'lucide-react';
 import { SectionHeading } from './ui/SectionHeading';
 import { SKILL_CATEGORIES } from '../data/portfolioData';
 import { useReveal } from '../hooks/useReveal';
 
-const CATEGORIES = ['All', ...SKILL_CATEGORIES.map((c) => c.title)];
-
 export const Skills: React.FC = () => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const { ref, isVisible } = useReveal<HTMLDivElement>();
-
-  const filteredCategories = useMemo(
-    () =>
-      selectedCategory === 'All'
-        ? SKILL_CATEGORIES
-        : SKILL_CATEGORIES.filter((c) => c.title === selectedCategory),
-    [selectedCategory]
-  );
 
   const getCategoryIcon = (iconName: string) => {
     switch (iconName) {
@@ -37,6 +29,12 @@ export const Skills: React.FC = () => {
         return <Server className="w-5 h-5 text-[#e5c17d]" />;
       case 'Database':
         return <Database className="w-5 h-5 text-[#e5c17d]" />;
+      case 'ShieldCheck':
+        return <ShieldCheck className="w-5 h-5 text-[#e5c17d]" />;
+      case 'Layout':
+        return <Layout className="w-5 h-5 text-[#e5c17d]" />;
+      case 'Lock':
+        return <Lock className="w-5 h-5 text-[#e5c17d]" />;
       case 'Terminal':
         return <Terminal className="w-5 h-5 text-[#e5c17d]" />;
       default:
@@ -50,41 +48,17 @@ export const Skills: React.FC = () => {
 
         <SectionHeading
           title="Technical Skills"
-          subtitle="Technologies and concepts used across my coursework and selected AI, ML, and backend projects."
+          subtitle="Complete technical stack combining core foundations with technologies verified across my five selected AI, ML, and backend projects."
         />
 
-        {/* Category Filters */}
-        <div className="flex flex-wrap items-center gap-2 mb-8" role="toolbar" aria-label="Skill category filter">
-          {CATEGORIES.map((cat) => {
-            const isSelected = selectedCategory === cat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-mono transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e5c17d] ${
-                  isSelected
-                    ? 'bg-[#e5c17d] text-[#0a0b0f] font-semibold'
-                    : 'bg-[#10121a] text-slate-300 hover:text-white border border-white/[0.08] hover:border-[#e5c17d]/30'
-                }`}
-                aria-pressed={isSelected}
-              >
-                {cat}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Clean 6-category grid (3 columns on desktop) */}
+        {/* All 9 categories visible at once — no hidden tabs or collapsed sections */}
         <div
           ref={ref}
-          className={`grid gap-4 sm:gap-5 reveal-section ${isVisible ? 'is-visible' : ''} ${
-            selectedCategory === 'All'
-              ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
-              : 'grid-cols-1 max-w-xl'
+          className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 reveal-section ${
+            isVisible ? 'is-visible' : ''
           }`}
         >
-          {filteredCategories.map((cat) => (
+          {SKILL_CATEGORIES.map((cat) => (
             <div
               key={cat.title}
               className="p-5 sm:p-6 rounded-2xl bg-[#0d0f17] border border-white/[0.08] hover:border-[#e5c17d]/30 hover:bg-[#10121b] transition-colors duration-300 flex flex-col justify-between"

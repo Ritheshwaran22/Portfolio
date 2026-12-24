@@ -6,7 +6,8 @@
 - **Tagline**: AI-powered customer operations application that handles refund requests, subscription cancellations, and reviewer approvals through a structured LangGraph workflow.
 - **Technologies Used**: Python, LangGraph, FastAPI, PostgreSQL, REST API
 - **Important Note**: AgentCore is a simulated customer operations application. It does not connect to payment gateways or process real payments.
-- **Repository Status**: GitHub repository and live deployment URLs are not yet published on the portfolio.
+- **GitHub Repository**: https://github.com/Ritheshwaran22/AgentFlow
+- **Live Demo**: https://agentcore-swart.vercel.app/
 
 ## Problem & Solution
 - **Problem**: Connecting an unrestricted LLM directly to sensitive operations risks unauthorized refunds, ignored return-window deadlines, and bypassed review policies.

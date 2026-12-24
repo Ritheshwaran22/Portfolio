@@ -5,6 +5,7 @@
 - **Category**: AI Engineering · LLM Evaluation
 - **Tagline**: Continuous LLM evaluation and regression testing framework that executes deterministic checks without requiring an external LLM API key.
 - **GitHub Repository**: https://github.com/Ritheshwaran22/EvalOps
+- **Live Demo**: https://eval-ops-two.vercel.app
 - **Technologies Used**: Python, FastAPI, Next.js, PostgreSQL, Docker, CI/CD, Pytest, Pydantic, SQLAlchemy
 
 ## Problem & Value Proposition

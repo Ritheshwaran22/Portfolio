@@ -9,12 +9,6 @@ import type { ProjectItem } from './data/portfolioData';
 const About = lazy(() => import('./components/About').then((m) => ({ default: m.About })));
 const Skills = lazy(() => import('./components/Skills').then((m) => ({ default: m.Skills })));
 const Projects = lazy(() => import('./components/Projects').then((m) => ({ default: m.Projects })));
-const EngineeringHighlights = lazy(() =>
-  import('./components/EngineeringHighlights').then((m) => ({ default: m.EngineeringHighlights }))
-);
-const RecruiterQuickView = lazy(() =>
-  import('./components/RecruiterQuickView').then((m) => ({ default: m.RecruiterQuickView }))
-);
 const Journey = lazy(() => import('./components/Journey').then((m) => ({ default: m.Journey })));
 const Contact = lazy(() => import('./components/Contact').then((m) => ({ default: m.Contact })));
 const Footer = lazy(() => import('./components/Footer').then((m) => ({ default: m.Footer })));
@@ -62,12 +56,6 @@ export function App() {
         </DeferredSection>
         <DeferredSection id="projects" minHeight="1200px">
           <Projects onNotify={showToast} onSelectProject={setActiveProject} />
-        </DeferredSection>
-        <DeferredSection id="highlights" minHeight="520px">
-          <EngineeringHighlights onSelectProject={setActiveProject} />
-        </DeferredSection>
-        <DeferredSection id="quick-view" minHeight="420px">
-          <RecruiterQuickView onNotify={showToast} onSelectProject={setActiveProject} />
         </DeferredSection>
         <DeferredSection id="journey" minHeight="680px">
           <Journey />

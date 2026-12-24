@@ -53,16 +53,6 @@ export interface SkillCategory {
   skills: string[];
 }
 
-export interface EngineeringHighlight {
-  id: string;
-  title: string;
-  summary: string;
-  evidence: string;
-  projectId: string;
-  projectLabel: string;
-  iconName: string;
-}
-
 export interface JourneyItem {
   id: string;
   number: string;
@@ -114,32 +104,97 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     title: "Programming Languages",
     iconName: "Code2",
-    skills: ["Python", "Java", "C++", "SQL", "JavaScript"]
+    skills: ["Python", "JavaScript", "TypeScript", "Java", "C++", "SQL"]
   },
   {
-    title: "AI & Machine Learning",
+    title: "AI Engineering & Generative AI",
     iconName: "Sparkles",
-    skills: ["Machine Learning", "NLP", "Sentence Transformers", "Cross-Encoders", "Scikit-learn"]
+    skills: [
+      "LLM APIs",
+      "RAG",
+      "AI Agents",
+      "Embeddings",
+      "Vector Databases",
+      "Prompt Engineering",
+      "Context Optimization",
+      "Semantic Relevance Scoring",
+      "Token Budget Management",
+      "Lost-in-the-Middle Handling"
+    ]
   },
   {
-    title: "LLM Application Development",
+    title: "Machine Learning & NLP",
     iconName: "BrainCircuit",
-    skills: ["LangGraph", "Prompt Engineering", "Context Management", "LLM Evaluation", "Agent Workflows"]
+    skills: [
+      "Machine Learning",
+      "NLP",
+      "Text Classification",
+      "Model Evaluation",
+      "Scikit-learn",
+      "Sentence Transformers",
+      "Cross-Encoders",
+      "Logistic Regression",
+      "L2 Regularization",
+      "Data Preprocessing",
+      "NHANES Dataset"
+    ]
   },
   {
-    title: "Backend Development",
+    title: "LLM Frameworks & Evaluation",
+    iconName: "ShieldCheck",
+    skills: [
+      "LangGraph",
+      "MCP",
+      "FastMCP",
+      "PostgresSaver",
+      "Human-in-the-Loop Workflows",
+      "Policy Enforcement",
+      "LLM Evaluation",
+      "Deterministic Evaluation",
+      "Hallucination Detection",
+      "Regression Testing"
+    ]
+  },
+  {
+    title: "Backend Development & APIs",
     iconName: "Server",
-    skills: ["FastAPI", "Django", "REST API concepts"]
+    skills: [
+      "FastAPI",
+      "Django",
+      "Django REST Framework",
+      "REST APIs",
+      "Order Management",
+      "Pickup Slot Management",
+      "Payment Integration",
+      "Cashfree Integration",
+      "Brevo Integration"
+    ]
   },
   {
-    title: "Databases",
+    title: "Frontend Development",
+    iconName: "Layout",
+    skills: ["React", "Next.js", "HTML", "CSS", "Tailwind CSS", "Streamlit"]
+  },
+  {
+    title: "Databases & Data Management",
     iconName: "Database",
-    skills: ["PostgreSQL", "SQLite", "Database Management"]
+    skills: ["PostgreSQL", "MySQL", "SQLite", "SQLAlchemy", "Chroma"]
   },
   {
-    title: "Development Tools",
+    title: "Security & Authentication",
+    iconName: "Lock",
+    skills: [
+      "JWT Authentication",
+      "OIDC Authentication",
+      "JWKS",
+      "CSRF Protection",
+      "Cookie-based Authentication"
+    ]
+  },
+  {
+    title: "DevOps & Development Tools",
     iconName: "Terminal",
-    skills: ["Git", "GitHub", "Docker", "Vercel"]
+    skills: ["Git", "GitHub", "GitHub Actions", "Docker", "Pytest", "Ruff", "Vercel"]
   }
 ];
 
@@ -160,6 +215,8 @@ export const PROJECTS: ProjectItem[] = [
       "Policy enforcement with refund limits and return-window validation",
       "Human reviewer approval queue for higher-risk requests"
     ],
+    githubUrl: "https://github.com/Ritheshwaran22/AgentFlow",
+    liveUrl: "https://agentcore-swart.vercel.app/",
     featured: true,
     visualType: "agentcore",
     imageAlt: "AgentCore policy-enforced customer operations agent workflow preview",
@@ -228,8 +285,7 @@ export const PROJECTS: ProjectItem[] = [
         "Application-level request and session validation verified across FastAPI endpoints."
       ],
       scopeNotes: [
-        "Simulated customer operations application — it does not connect to payment gateways or process real money.",
-        "GitHub repository and live deployment URLs are not yet published on this portfolio."
+        "Simulated customer operations application — it does not connect to payment gateways or process real money."
       ]
     }
   },
@@ -330,6 +386,7 @@ export const PROJECTS: ProjectItem[] = [
       "Automated testing workflows using GitHub Actions"
     ],
     githubUrl: "https://github.com/Ritheshwaran22/EvalOps",
+    liveUrl: "https://eval-ops-two.vercel.app",
     visualType: "evalops",
     imageAlt: "EvalOps deterministic LLM evaluation and regression testing preview",
     architecture: [
@@ -401,6 +458,7 @@ export const PROJECTS: ProjectItem[] = [
       "Interpretable Logistic Regression with L2 regularization",
       "Interactive Streamlit interface for risk-estimation results"
     ],
+    githubUrl: "https://github.com/Ritheshwaran22/CarriesGuard-AI",
     visualType: "cariesguard",
     imageAlt: "CariesGuard AI dental caries risk estimation workflow preview",
     architecture: [
@@ -457,8 +515,7 @@ export const PROJECTS: ProjectItem[] = [
       ],
       scopeNotes: [
         "Educational risk-estimation project only — it is NOT a clinical diagnostic tool and does not replace professional dental evaluation.",
-        "Unsupported accuracy or ROC-AUC numbers are intentionally omitted.",
-        "GitHub repository and live deployment URLs are not yet published on this portfolio."
+        "Unsupported accuracy or ROC-AUC numbers are intentionally omitted."
       ]
     }
   },
@@ -539,63 +596,6 @@ export const PROJECTS: ProjectItem[] = [
         "Payment processing requires valid Cashfree gateway credentials to run live transactions."
       ]
     }
-  }
-];
-
-export const ENGINEERING_HIGHLIGHTS: EngineeringHighlight[] = [
-  {
-    id: "system-architecture",
-    title: "System Architecture",
-    summary: "End-to-end modular design separating frontend UI, API layers, orchestration graphs, policy rules, and relational storage.",
-    evidence: "Interactive architecture flows across all 5 selected projects",
-    projectId: "agentcore",
-    projectLabel: "AgentCore",
-    iconName: "Layers"
-  },
-  {
-    id: "api-development",
-    title: "API Development",
-    summary: "Structured REST APIs with request/response validation, session handling, rate limiting, and SSE streaming.",
-    evidence: "FastAPI backends in AgentCore, ContextFlow, EvalOps & this portfolio API",
-    projectId: "contextflow",
-    projectLabel: "ContextFlow",
-    iconName: "Server"
-  },
-  {
-    id: "database-integration",
-    title: "Database Integration",
-    summary: "Relational schema design and persistence for requests, workflow states, evaluation runs, and customer orders.",
-    evidence: "PostgreSQL in AgentCore & EvalOps · Django ORM in Food Flow",
-    projectId: "foodflow",
-    projectLabel: "Food Flow",
-    iconName: "Database"
-  },
-  {
-    id: "ai-workflow-design",
-    title: "AI Workflow Design",
-    summary: "Controlled multi-step agent pipelines combining LangGraph state machines, policy rules, and human approval gates.",
-    evidence: "LangGraph workflow with policy validation & human reviewer queue",
-    projectId: "agentcore",
-    projectLabel: "AgentCore",
-    iconName: "GitBranch"
-  },
-  {
-    id: "llm-evaluation",
-    title: "LLM Evaluation",
-    summary: "Deterministic assertions, benchmark runs, hallucination/quality checks, and baseline regression gating.",
-    evidence: "EvalOps evaluation engine + GitHub Actions CI workflows",
-    projectId: "evalops",
-    projectLabel: "EvalOps",
-    iconName: "ShieldCheck"
-  },
-  {
-    id: "automated-testing",
-    title: "Automated Testing",
-    summary: "Repeatable test suites and linting keeping APIs, RAG retrieval, and ML services reliable across updates.",
-    evidence: "37 passing Pytest tests in this portfolio backend · Pytest & Ruff in ContextFlow",
-    projectId: "evalops",
-    projectLabel: "EvalOps",
-    iconName: "CheckCircle2"
   }
 ];
 

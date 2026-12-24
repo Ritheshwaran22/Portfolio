@@ -12,11 +12,10 @@ const NAV_ITEMS = [
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Highlights', href: '#highlights' },
   { label: 'Journey', href: '#journey' },
 ];
 
-const SECTION_IDS = ['home', 'about', 'skills', 'projects', 'highlights', 'quick-view', 'journey', 'contact'];
+const SECTION_IDS = ['home', 'about', 'skills', 'projects', 'journey', 'contact'];
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenTerminal }) => {
   const [isScrolled, setIsScrolled] = useState(false);

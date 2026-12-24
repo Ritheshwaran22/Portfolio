@@ -22,9 +22,10 @@ interface ChatbotPanelProps {
 const SUGGESTED_QUESTIONS = [
   "Tell me about your projects.",
   "Explain AgentCore.",
-  "What technologies do you use?",
-  "Explain ContextFlow.",
-  "What is your educational background?"
+  "What AI technologies do you use?",
+  "Explain your strongest technical project.",
+  "What is your educational background?",
+  "How can I contact you?"
 ];
 
 const MARKDOWN_COMPONENTS = {

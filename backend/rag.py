@@ -1,6 +1,7 @@
 import logging
 import math
 import re
+import time
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 
@@ -133,6 +134,7 @@ class RAGService:
         self._collection = None
         self._local_chunks_cache: Optional[Tuple[List[str], List[str], List[Dict[str, Any]]]] = None
         self._local_embeddings_cache: Optional[List[List[float]]] = None
+        self._supabase_cooldown_until: float = 0.0
 
     def get_gemini_client(self) -> genai.Client:
         if self._gemini_client is None:
@@ -239,39 +241,13 @@ class RAGService:
         query_vector: Optional[List[float]],
         top_k: int
     ) -> Tuple[List[str], List[Dict[str, Any]]]:
-        """In-memory hybrid retrieval (embedding cosine + lexical/entity scoring) over local Markdown files."""
+        """Fast in-memory hybrid retrieval (lexical + title + entity routing) over local Markdown files."""
         _, all_chunks, all_metadatas = self._get_local_knowledge()
         if not all_chunks:
             return [], []
 
         query_lower = query.lower()
         query_tokens = _tokenize(query)
-
-        # Compute or reuse local chunk embeddings if Gemini client & query_vector are available
-        chunk_embeddings: Optional[List[List[float]]] = None
-        if query_vector is not None:
-            if self._local_embeddings_cache is not None and len(self._local_embeddings_cache) == len(all_chunks):
-                chunk_embeddings = self._local_embeddings_cache
-            else:
-                try:
-                    client = self.get_gemini_client()
-                    emb_config = types.EmbedContentConfig(
-                        output_dimensionality=settings.EMBEDDING_DIMENSION,
-                        task_type="RETRIEVAL_DOCUMENT"
-                    )
-                    generated: List[List[float]] = []
-                    for i in range(0, len(all_chunks), 10):
-                        resp = client.models.embed_content(
-                            model=settings.GEMINI_EMBEDDING_MODEL,
-                            contents=all_chunks[i:i + 10],
-                            config=emb_config
-                        )
-                        generated.extend([emb.values for emb in resp.embeddings])
-                    if len(generated) == len(all_chunks):
-                        self._local_embeddings_cache = generated
-                        chunk_embeddings = generated
-                except Exception as emb_err:
-                    logger.warning(f"Local fallback embedding skipped, using lexical scoring: {emb_err}")
 
         # Matched entity target sources
         matched_sources = set()
@@ -285,39 +261,24 @@ class RAGService:
             title_lower = (meta.get("title") or "").lower()
             source_name = meta.get("source") or ""
 
-            # 1. Lexical token overlap + title boost
             lexical_hits = sum(1 for tok in query_tokens if tok in chunk_lower)
             title_hits = sum(1 for tok in query_tokens if tok in title_lower)
             lexical_score = (
                 (lexical_hits / max(1, len(query_tokens))) * 0.65
                 + (title_hits / max(1, len(query_tokens))) * 0.35
             )
-
-            # 2. Entity routing boost
             entity_boost = 0.5 if source_name in matched_sources else 0.0
-
-            # 3. Cosine similarity when embeddings are available
-            vec_score = 0.0
-            if chunk_embeddings is not None and query_vector is not None:
-                vec_score = max(0.0, _cosine_similarity(query_vector, chunk_embeddings[idx]))
-
-            total_score = (vec_score * 0.6 + lexical_score * 0.4 + entity_boost) if chunk_embeddings else (lexical_score + entity_boost)
-            scored.append((total_score, idx))
+            scored.append((lexical_score + entity_boost, idx))
 
         scored.sort(key=lambda item: item[0], reverse=True)
         selected_indices = [idx for score, idx in scored[:top_k] if score > 0.05]
 
-        # If query has no strong lexical/vector match (e.g., generic overview question),
-        # fall back to top scored chunks when embeddings exist, else summary + projects overview
         if not selected_indices and scored:
-            if chunk_embeddings is not None:
-                selected_indices = [idx for _, idx in scored[:top_k]]
-            else:
-                default_sources = {"summary_and_bio.md", "projects_overview.md", "technical_skills.md", "internships_and_experience.md"}
-                selected_indices = [
-                    idx for idx, meta in enumerate(all_metadatas)
-                    if meta.get("source") in default_sources
-                ][:top_k]
+            default_sources = {"summary_and_bio.md", "projects_overview.md", "technical_skills.md", "internships_and_experience.md"}
+            selected_indices = [
+                idx for idx, meta in enumerate(all_metadatas)
+                if meta.get("source") in default_sources
+            ][:top_k]
 
         docs = [all_chunks[i] for i in selected_indices]
         metas = [dict(all_metadatas[i]) for i in selected_indices]
@@ -364,6 +325,17 @@ class RAGService:
     def retrieve(self, query: str, top_k: Optional[int] = None) -> Tuple[List[str], List[Dict[str, Any]]]:
         """Generate query embedding and retrieve matching chunks from active vector store."""
         k = top_k or settings.TOP_K
+        use_supabase = (
+            (settings.is_supabase_configured and time.monotonic() >= self._supabase_cooldown_until)
+            or self._supabase_client is not None
+        )
+        use_chroma = HAS_CHROMADB
+
+        # Fast-path: if neither Supabase nor ChromaDB is available (e.g. serverless without pgvector),
+        # avoid an unnecessary embedding API roundtrip and retrieve directly in < 2ms.
+        if not use_supabase and not use_chroma:
+            return self._retrieve_local_hybrid(query, None, k)
+
         client = self.get_gemini_client()
 
         # Embed query text (fall back gracefully if embedding fails transiently)
@@ -387,10 +359,12 @@ class RAGService:
         metas: List[Dict[str, Any]] = []
 
         # 1. Prefer Supabase if configured
-        if settings.is_supabase_configured or self._supabase_client is not None:
+        if use_supabase:
             try:
                 docs, metas = self._retrieve_supabase(query_vector, k)
             except Exception as sb_err:
+                if self._supabase_client is None:
+                    self._supabase_cooldown_until = time.monotonic() + 300.0
                 logger.warning(f"Supabase pgvector retrieval unavailable ({type(sb_err).__name__}: {sb_err}). Falling back to local store.")
 
         # 2. Local ChromaDB fallback

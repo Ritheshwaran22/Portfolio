@@ -161,6 +161,11 @@ export default function ChatbotPanel({ isOpen, onClose, onNotify }: ChatbotPanel
   const isNearBottomRef = useRef(true);
   const inFlightRef = useRef(false);
   const abortControllerRef = useRef<AbortController | null>(null);
+  const pendingBufferRef = useRef('');
+  const streamEndedRef = useRef(false);
+  const rafIdRef = useRef<number | null>(null);
+  const activeMsgIdRef = useRef<string | null>(null);
+  const streamSourcesRef = useRef<string[]>([]);
 
   const scrollThreadToBottom = () => {
     const el = threadRef.current;
@@ -182,14 +187,97 @@ export default function ChatbotPanel({ isOpen, onClose, onNotify }: ChatbotPanel
     }
   }, [isOpen, messages, isWaitingFirstChunk]);
 
+  const stopRaf = () => {
+    if (rafIdRef.current !== null) {
+      cancelAnimationFrame(rafIdRef.current);
+      rafIdRef.current = null;
+    }
+  };
+
   useEffect(() => {
     return () => {
+      stopRaf();
       abortControllerRef.current?.abort();
     };
   }, []);
 
+  const finalizeActiveMessage = () => {
+    const msgId = activeMsgIdRef.current;
+    const sources = streamSourcesRef.current;
+    if (msgId) {
+      setMessages((prev) =>
+        prev.map((m) =>
+          m.id === msgId ? { ...m, isStreaming: false, sources } : m
+        )
+      );
+    }
+    activeMsgIdRef.current = null;
+    inFlightRef.current = false;
+    setIsWaitingFirstChunk(false);
+    setIsStreaming(false);
+  };
+
+  const startDraining = () => {
+    if (rafIdRef.current !== null) return;
+
+    const step = () => {
+      rafIdRef.current = null;
+      const buf = pendingBufferRef.current;
+      const msgId = activeMsgIdRef.current;
+
+      if (buf.length > 0 && msgId) {
+        // Autoregressive-style smooth token cadence: 1 word/token per frame, scaling up if buffer grows
+        let take = buf.length > 140 ? Math.ceil(buf.length / 18) : 4;
+        if (take < buf.length && buf.length <= 140) {
+          const nextSpace = buf.indexOf(' ', take);
+          if (nextSpace !== -1 && nextSpace <= take + 6) {
+            take = nextSpace + 1;
+          }
+        }
+        take = Math.min(take, buf.length);
+        const piece = buf.slice(0, take);
+        pendingBufferRef.current = buf.slice(take);
+
+        setMessages((prev) => {
+          const exists = prev.some((m) => m.id === msgId);
+          if (!exists) {
+            return [
+              ...prev,
+              {
+                id: msgId,
+                sender: 'assistant',
+                text: piece,
+                sources: streamSourcesRef.current,
+                isStreaming: true,
+                timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+              },
+            ];
+          }
+          return prev.map((m) =>
+            m.id === msgId ? { ...m, text: m.text + piece } : m
+          );
+        });
+      }
+
+      if (pendingBufferRef.current.length === 0 && streamEndedRef.current) {
+        finalizeActiveMessage();
+        return;
+      }
+
+      if (pendingBufferRef.current.length > 0 || !streamEndedRef.current) {
+        rafIdRef.current = requestAnimationFrame(step);
+      }
+    };
+
+    rafIdRef.current = requestAnimationFrame(step);
+  };
+
   const handleStop = () => {
+    stopRaf();
+    pendingBufferRef.current = '';
+    streamEndedRef.current = true;
     abortControllerRef.current?.abort();
+    finalizeActiveMessage();
   };
 
   const handleSend = async (messageToSend?: string) => {
@@ -198,6 +286,9 @@ export default function ChatbotPanel({ isOpen, onClose, onNotify }: ChatbotPanel
 
     inFlightRef.current = true;
     isNearBottomRef.current = true;
+    stopRaf();
+    pendingBufferRef.current = '';
+    streamEndedRef.current = false;
 
     const nowLabel = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     const userMsg: ChatMessage = {
@@ -207,6 +298,8 @@ export default function ChatbotPanel({ isOpen, onClose, onNotify }: ChatbotPanel
       timestamp: nowLabel,
     };
     const assistantMsgId = `asst-${Date.now() + 1}`;
+    activeMsgIdRef.current = assistantMsgId;
+    streamSourcesRef.current = [];
 
     const recentHistory = messages
       .filter((m) => m.id !== 'welcome' && !m.isError && m.text.trim().length > 0)
@@ -222,49 +315,29 @@ export default function ChatbotPanel({ isOpen, onClose, onNotify }: ChatbotPanel
     const controller = new AbortController();
     abortControllerRef.current = controller;
 
-    let hasCreatedAssistantBubble = false;
-    let streamSources: string[] = [];
-
     try {
       await streamChatMessage(
         text,
         recentHistory,
         {
           onMeta: (sources) => {
-            streamSources = sources;
+            streamSourcesRef.current = sources;
           },
           onChunk: (chunkText) => {
             setIsWaitingFirstChunk(false);
-            if (!hasCreatedAssistantBubble) {
-              hasCreatedAssistantBubble = true;
-              setMessages((prev) => [
-                ...prev,
-                {
-                  id: assistantMsgId,
-                  sender: 'assistant',
-                  text: chunkText,
-                  sources: streamSources,
-                  isStreaming: true,
-                  timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-                },
-              ]);
-              return;
-            }
-            setMessages((prev) =>
-              prev.map((m) =>
-                m.id === assistantMsgId ? { ...m, text: m.text + chunkText } : m
-              )
-            );
+            pendingBufferRef.current += chunkText;
+            startDraining();
           },
           onDone: (doneSources) => {
-            const finalSources = doneSources.length > 0 ? doneSources : streamSources;
-            setMessages((prev) =>
-              prev.map((m) =>
-                m.id === assistantMsgId
-                  ? { ...m, isStreaming: false, sources: finalSources }
-                  : m
-              )
-            );
+            if (doneSources.length > 0) {
+              streamSourcesRef.current = doneSources;
+            }
+            streamEndedRef.current = true;
+            if (pendingBufferRef.current.length === 0 && rafIdRef.current === null) {
+              finalizeActiveMessage();
+            } else {
+              startDraining();
+            }
           },
         },
         controller.signal
@@ -272,21 +345,20 @@ export default function ChatbotPanel({ isOpen, onClose, onNotify }: ChatbotPanel
     } catch (err: unknown) {
       const isAborted = err instanceof DOMException && err.name === 'AbortError';
       if (isAborted) {
-        if (hasCreatedAssistantBubble) {
-          setMessages((prev) =>
-            prev.map((m) =>
-              m.id === assistantMsgId
-                ? { ...m, isStreaming: false, sources: streamSources }
-                : m
-            )
-          );
+        streamEndedRef.current = true;
+        if (pendingBufferRef.current.length === 0) {
+          finalizeActiveMessage();
         }
       } else {
+        stopRaf();
+        pendingBufferRef.current = '';
+        streamEndedRef.current = true;
         const errorMsg = err instanceof Error ? err.message : 'Unable to connect to the backend.';
         setLastFailedMessage(text);
-        if (hasCreatedAssistantBubble) {
-          setMessages((prev) =>
-            prev.map((m) =>
+        setMessages((prev) => {
+          const hasBubble = prev.some((m) => m.id === assistantMsgId);
+          if (hasBubble) {
+            return prev.map((m) =>
               m.id === assistantMsgId
                 ? {
                     ...m,
@@ -294,10 +366,9 @@ export default function ChatbotPanel({ isOpen, onClose, onNotify }: ChatbotPanel
                     text: `${m.text}\n\n*Stream interrupted: ${errorMsg}*`,
                   }
                 : m
-            )
-          );
-        } else {
-          setMessages((prev) => [
+            );
+          }
+          return [
             ...prev,
             {
               id: `err-${Date.now()}`,
@@ -306,15 +377,16 @@ export default function ChatbotPanel({ isOpen, onClose, onNotify }: ChatbotPanel
               isError: true,
               timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
             },
-          ]);
-        }
+          ];
+        });
+        activeMsgIdRef.current = null;
+        inFlightRef.current = false;
+        setIsWaitingFirstChunk(false);
+        setIsStreaming(false);
         onNotify?.('AI Chat request failed');
       }
     } finally {
       abortControllerRef.current = null;
-      inFlightRef.current = false;
-      setIsWaitingFirstChunk(false);
-      setIsStreaming(false);
     }
   };
 

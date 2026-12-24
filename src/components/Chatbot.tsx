@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Bot, X } from 'lucide-react';
 
 interface ChatbotProps {
@@ -14,6 +14,17 @@ const preloadChatbotPanel = () => {
 export function Chatbot({ onNotify }: ChatbotProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [hasMountedPanel, setHasMountedPanel] = useState(false);
+
+  // Idle-prefetch ChatbotPanel after initial load so opening it feels instantaneous
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if ('requestIdleCallback' in window) {
+      const id = window.requestIdleCallback(preloadChatbotPanel, { timeout: 3000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = globalThis.setTimeout(preloadChatbotPanel, 2500);
+    return () => globalThis.clearTimeout(timer);
+  }, []);
 
   const handleToggle = () => {
     setHasMountedPanel(true);

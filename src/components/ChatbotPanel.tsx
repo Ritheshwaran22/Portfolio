@@ -86,7 +86,10 @@ const MARKDOWN_COMPONENTS = {
 
 const MessageItem = memo(function MessageItem({ msg }: { msg: ChatMessage }) {
   return (
-    <div className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}>
+    <div
+      data-sender={msg.sender}
+      className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
+    >
       <div className={`flex gap-2 max-w-full ${msg.sender === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
         {msg.sender === 'assistant' && (
           <div className="w-6 h-6 rounded-lg bg-[#e5c17d]/15 border border-[#e5c17d]/30 text-[#e5c17d] flex items-center justify-center shrink-0 mt-1 shadow-sm">
@@ -159,7 +162,6 @@ export default function ChatbotPanel({ isOpen, onClose, onNotify }: ChatbotPanel
   const [lastFailedMessage, setLastFailedMessage] = useState<string | null>(null);
 
   const threadRef = useRef<HTMLDivElement>(null);
-  const isNearBottomRef = useRef(true);
   const inFlightRef = useRef(false);
   const abortControllerRef = useRef<AbortController | null>(null);
   const pendingBufferRef = useRef('');
@@ -168,25 +170,17 @@ export default function ChatbotPanel({ isOpen, onClose, onNotify }: ChatbotPanel
   const activeMsgIdRef = useRef<string | null>(null);
   const streamSourcesRef = useRef<string[]>([]);
 
-  const scrollThreadToBottom = () => {
+  const scrollToLastUserMessage = () => {
     const el = threadRef.current;
     if (!el) return;
-    el.scrollTop = el.scrollHeight;
+    requestAnimationFrame(() => {
+      const userNodes = el.querySelectorAll('[data-sender="user"]');
+      const lastUser = userNodes[userNodes.length - 1] as HTMLElement | undefined;
+      if (lastUser) {
+        el.scrollTop = Math.max(0, lastUser.offsetTop - 12);
+      }
+    });
   };
-
-  const handleThreadScroll = () => {
-    const el = threadRef.current;
-    if (!el) return;
-    const distanceFromBottom = el.scrollHeight - el.scrollTop - el.clientHeight;
-    isNearBottomRef.current = distanceFromBottom < 64;
-  };
-
-  useEffect(() => {
-    if (!isOpen) return;
-    if (isNearBottomRef.current) {
-      scrollThreadToBottom();
-    }
-  }, [isOpen, messages, isWaitingFirstChunk]);
 
   const stopRaf = () => {
     if (rafIdRef.current !== null) {
@@ -286,7 +280,6 @@ export default function ChatbotPanel({ isOpen, onClose, onNotify }: ChatbotPanel
     if (!text || inFlightRef.current) return;
 
     inFlightRef.current = true;
-    isNearBottomRef.current = true;
     stopRaf();
     pendingBufferRef.current = '';
     streamEndedRef.current = false;
@@ -308,6 +301,7 @@ export default function ChatbotPanel({ isOpen, onClose, onNotify }: ChatbotPanel
       .map((m) => ({ sender: m.sender, text: m.text }));
 
     setMessages((prev) => [...prev, userMsg]);
+    scrollToLastUserMessage();
     setInputMessage('');
     setIsStreaming(true);
     setIsWaitingFirstChunk(true);
@@ -435,7 +429,6 @@ export default function ChatbotPanel({ isOpen, onClose, onNotify }: ChatbotPanel
       {/* Message Thread */}
       <div
         ref={threadRef}
-        onScroll={handleThreadScroll}
         className="flex-1 overflow-y-auto overscroll-contain p-3 space-y-3 text-xs"
       >
         {messages.map((msg) => (

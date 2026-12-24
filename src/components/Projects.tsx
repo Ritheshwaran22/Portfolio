@@ -21,13 +21,11 @@ const ProjectCard: React.FC<{
   return (
     <article
       ref={ref}
-      className={`group relative rounded-2xl sm:rounded-3xl bg-[#0c0e16] border transition-colors duration-300 overflow-hidden shadow-[0_12px_32px_rgba(0,0,0,0.35)] reveal-section ${
-        isVisible ? 'is-visible' : ''
-      } ${
-        isFeatured
+      className={`group relative rounded-2xl sm:rounded-3xl bg-[#0c0e16] border transition-colors duration-300 overflow-hidden shadow-[0_12px_32px_rgba(0,0,0,0.35)] reveal-section ${isVisible ? 'is-visible' : ''
+        } ${isFeatured
           ? 'border-[#e5c17d]/45 bg-gradient-to-b from-[#111422] via-[#0d0f18] to-[#0a0c13]'
           : 'border-white/[0.08] hover:border-[#e5c17d]/35'
-      }`}
+        }`}
     >
       <div className="p-5 sm:p-7 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
 
@@ -112,10 +110,11 @@ const ProjectCard: React.FC<{
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="h-10 px-5 rounded-full text-xs sm:text-sm font-medium tracking-wide text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/15 border border-emerald-500/30 transition-colors flex items-center justify-center gap-1.5 shrink-0 no-underline"
+                className="group/live h-10 px-5 rounded-full text-xs sm:text-sm font-semibold tracking-wide text-[#04140d] bg-gradient-to-r from-emerald-300 via-emerald-400 to-emerald-500 hover:brightness-110 border border-emerald-200/60 shadow-[0_0_16px_rgba(52,211,153,0.28)] hover:shadow-[0_0_22px_rgba(52,211,153,0.45)] transition-all active:scale-95 flex items-center justify-center gap-2 shrink-0 no-underline"
               >
-                <ExternalLink className="w-3.5 h-3.5" />
+                <span className="w-2 h-2 rounded-full bg-[#04140d]/80 shrink-0" />
                 <span>Live Demo</span>
+                <ExternalLink className="w-3.5 h-3.5 transition-transform group-hover/live:translate-x-0.5 group-hover/live:-translate-y-0.5" />
               </a>
             )}
           </div>

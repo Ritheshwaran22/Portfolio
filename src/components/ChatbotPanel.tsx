@@ -227,9 +227,9 @@ export default function ChatbotPanel({ isOpen, onClose, onNotify }: ChatbotPanel
       const msgId = activeMsgIdRef.current;
 
       if (buf.length > 0 && msgId) {
-        // Autoregressive-style smooth token cadence: 1 word/token per frame, scaling up if buffer grows
-        let take = buf.length > 140 ? Math.ceil(buf.length / 18) : 4;
-        if (take < buf.length && buf.length <= 140) {
+        // Ultra-fast smooth token cadence: snappy progressive streaming without artificial lag
+        let take = buf.length > 60 ? Math.ceil(buf.length / 6) : 14;
+        if (take < buf.length && buf.length <= 60) {
           const nextSpace = buf.indexOf(' ', take);
           if (nextSpace !== -1 && nextSpace <= take + 6) {
             take = nextSpace + 1;

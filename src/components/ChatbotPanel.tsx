@@ -215,18 +215,23 @@ export default function ChatbotPanel({ isOpen, onClose, onNotify }: ChatbotPanel
   const startDraining = () => {
     if (rafIdRef.current !== null) return;
 
-    const step = () => {
+    let lastTick = 0;
+    const step = (now: number) => {
       rafIdRef.current = null;
       const buf = pendingBufferRef.current;
       const msgId = activeMsgIdRef.current;
 
-      if (buf.length > 0 && msgId) {
-        // Ultra-fast smooth token cadence: snappy progressive streaming without artificial lag
-        let take = buf.length > 60 ? Math.ceil(buf.length / 6) : 14;
-        if (take < buf.length && buf.length <= 60) {
-          const nextSpace = buf.indexOf(' ', take);
-          if (nextSpace !== -1 && nextSpace <= take + 6) {
-            take = nextSpace + 1;
+      if (buf.length > 0 && msgId && now - lastTick >= 35) {
+        lastTick = now;
+        // Smooth ChatGPT-like word-by-word cadence
+        let take = buf.indexOf(' ') + 1;
+        if (take <= 0 || take > 16) {
+          take = Math.min(6, buf.length);
+        }
+        if (buf.length > 320) {
+          const secondSpace = buf.indexOf(' ', take);
+          if (secondSpace !== -1 && secondSpace <= 28) {
+            take = secondSpace + 1;
           }
         }
         take = Math.min(take, buf.length);

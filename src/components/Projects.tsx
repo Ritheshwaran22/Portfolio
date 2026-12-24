@@ -110,11 +110,10 @@ const ProjectCard: React.FC<{
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/live h-10 px-5 rounded-full text-xs sm:text-sm font-semibold tracking-wide text-[#04140d] bg-gradient-to-r from-emerald-300 via-emerald-400 to-emerald-500 hover:brightness-110 border border-emerald-200/60 shadow-[0_0_16px_rgba(52,211,153,0.28)] hover:shadow-[0_0_22px_rgba(52,211,153,0.45)] transition-all active:scale-95 flex items-center justify-center gap-2 shrink-0 no-underline"
+                className="h-10 px-5 rounded-full text-xs sm:text-sm font-medium tracking-wide text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/15 border border-emerald-500/30 transition-colors flex items-center justify-center gap-1.5 shrink-0 no-underline"
               >
-                <span className="w-2 h-2 rounded-full bg-[#04140d]/80 shrink-0" />
+                <ExternalLink className="w-3.5 h-3.5" />
                 <span>Live Demo</span>
-                <ExternalLink className="w-3.5 h-3.5 transition-transform group-hover/live:translate-x-0.5 group-hover/live:-translate-y-0.5" />
               </a>
             )}
           </div>
